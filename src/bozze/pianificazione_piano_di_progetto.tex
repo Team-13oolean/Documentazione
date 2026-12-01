@@ -60,7 +60,7 @@ Nella fase iniziale il gruppo si è concentrato sulla definizione delle linee gu
 		\rowcolor[gray]{0.88}
 		\textbf{Data di inizio} & \textbf{Data di fine} \\
 		\hline
-		2026-11-04 &  \\ \hline
+		2026-11-04 & 2027-01-10 \\ \hline
 	\end{tabular}
 	\captionof{table}{Periodo della Requirements and Technology Baseline}
 	\label{tab:periodo_rtb}
@@ -105,7 +105,7 @@ Durante la Requirements and Technology Baseline il gruppo si dedica alla redazio
 	\label{tab:rtb_sprint_1}
 \end{center}
 \subparagraph{Attività pianificate}
-Il primo sprint, dal 2026-11-04 al 2026-11-15, segna l'avvio ufficiale del progetto, a seguito dell'aggiudicazione del capitolato C0 avvenuta il 2026-11-03. Per questo sprint il gruppo ha pianificato le seguenti attività:
+Il primo sprint segna l'avvio ufficiale del progetto, a seguito dell'aggiudicazione del capitolato C0. Per questo sprint il gruppo ha pianificato le seguenti attività:
 \begin{itemize}
 	\item stesura delle \textit{Norme di Progetto} e del \textit{Glossario};
 	\item avvio dell'\textit{Analisi dei Requisiti}, a partire dallo studio individuale del capitolato;
@@ -135,7 +135,7 @@ Il primo contatto con l'azienda proponente è stato invece posticipato allo spri
 	\label{tab:rtb_sprint_2}
 \end{center}
 \subparagraph{Attività pianificate}
-Per il secondo sprint, dal 2026-11-16 al 2026-11-29, il gruppo ha pianificato le seguenti attività:
+Per il secondo sprint il gruppo ha pianificato le seguenti attività:
 \begin{itemize}
 	\item completamento di una prima versione dell'\textit{Analisi dei Requisiti};
 	\item avvio della stesura del \textit{Piano di Progetto} e del \textit{Piano di Qualifica};
@@ -161,11 +161,15 @@ Oltre a quanto pianificato, sul piano organizzativo è stato integrato GitHub Pr
 	\label{tab:rtb_sprint_3}
 \end{center}
 \subparagraph{Attività pianificate}
-Per il terzo sprint, dal 2026-11-30 al 2026-12-13, il gruppo ha pianificato le seguenti attività:
+Per il terzo sprint il gruppo ha pianificato le seguenti attività:
 \begin{itemize}
 	\item raccolta del riscontro dell'azienda proponente sulla prima versione dell'\textit{Analisi dei Requisiti};
 	\item incontro con l'azienda proponente tramite canali diretti, per consolidare i requisiti individuati;
-	\item conclusione della stesura del \textit{Piano di Progetto} e del \textit{Piano di Qualifica}.
+	\item completamento della struttura del \textit{Piano di Progetto} e delle sezioni non legate all'avanzamento degli sprint;
+	\item stesura di una prima versione completa del \textit{Piano di Qualifica}, con la definizione delle metriche e delle strategie di verifica;
+	\item definizione del perimetro del Proof of Concept, ovvero del flusso minimo da dimostrare, da condividere con l'azienda proponente;
+	\item predisposizione del repository del codice e dello scheletro del Proof of Concept, composto da un servizio Spring Boot e da un'interfaccia Angular;
+	\item prove di fattibilità delle singole tecnologie: estrazione di dati strutturati da un testo tramite LLM, riconoscimento OCR di un documento e trascrizione di un file audio.
 \end{itemize}
 
 \subparagraph{Resoconto}
@@ -220,16 +224,125 @@ Per il terzo sprint, dal 2026-11-30 al 2026-12-13, il gruppo ha pianificato le s
 		\rowcolor[gray]{0.88}
 		\textbf{Data di inizio} & \textbf{Data di fine} \\
 		\hline
-		AAAA-MM-GG & AAAA-MM-GG \\ \hline
+		2027-01-11 & 2027-03-19 \\ \hline
 	\end{tabular}
 	\captionof{table}{Periodo della Product Baseline}
 	\label{tab:periodo_pb}
 \end{center}
 
-% TODO: descrizione generale della PB
+Nella Product Baseline le attività del gruppo si concentrano sullo sviluppo del Minimum Viable Product, a partire dai requisiti concordati con il proponente nel corso della Requirements and Technology Baseline. Il lavoro prende avvio da una fase di progettazione, volta a individuare i componenti principali del sistema e le relazioni tra di essi, così da definire un'architettura solida. Segue la fase di codifica, in cui i requisiti e i casi d'uso concordati vengono implementati, accompagnata dalla verifica del codice prodotto. In parallelo viene redatta la documentazione di prodotto, che comprende la \textit{Specifica Tecnica} e il \textit{Manuale Utente}.
+
+La Product Baseline si articola nelle seguenti fasi principali:
+\begin{itemize}
+	\item \textbf{Analisi preliminare della progettazione}: studio iniziale dei principi di progettazione e dei design pattern, con l'obiettivo di individuare l'architettura più adatta al prodotto;
+	\item \textbf{Progettazione logica}: definizione di una visione generale dell'architettura, basata sull'\textit{Analisi dei Requisiti}, con l'individuazione delle componenti principali, delle loro funzionalità essenziali e delle relazioni tra di esse;
+	\item \textbf{Progettazione di dettaglio}: descrizione approfondita delle singole unità architetturali, delle loro funzionalità e delle dipendenze reciproche;
+	\item \textbf{Sviluppo del Minimum Viable Product}: codifica del prodotto secondo l'architettura definita, implementando le funzionalità individuate;
+	\item \textbf{Redazione e aggiornamento della documentazione}: attività svolta in parallelo alle precedenti, affinché il lavoro risulti adeguatamente documentato per il gruppo, per il proponente e per l'utente finale.
+\end{itemize}
 
 \subsubsection{Attività}
-% TODO
+Durante la Product Baseline il gruppo si dedica alle seguenti attività:
+\begin{itemize}
+	\item \textbf{Specifica Tecnica}: descrive l'architettura del prodotto, i design pattern adottati e le tecnologie utilizzate, motivando le scelte progettuali e fornendo una guida per lo sviluppo e la manutenzione del sistema;
+	\item \textbf{Manuale Utente}: illustra all'utente finale come installare, configurare e utilizzare il prodotto, descrivendone le funzionalità;
+	\item \textbf{Minimum Viable Product}: sviluppo e verifica del prodotto, nella sua versione minima che soddisfa i requisiti obbligatori concordati con il proponente;
+	\item \textbf{Aggiornamento della documentazione esistente}: \textit{Analisi dei Requisiti}, \textit{Norme di Progetto}, \textit{Piano di Progetto}, \textit{Piano di Qualifica} e \textit{Glossario} vengono mantenuti aggiornati in base all'avanzamento del progetto e alle osservazioni ricevute nella revisione RTB.
+\end{itemize}
 
 \subsubsection{Periodi}
-% Stessa struttura dei periodi della RTB.
+
+\paragraph{Sprint 6}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2027-01-11 & 2027-01-24 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 6 della PB}
+	\label{tab:pb_sprint_6}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2027-01-11).
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2027-01-24).
+
+\paragraph{Sprint 7}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2027-01-25 & 2027-02-07 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 7 della PB}
+	\label{tab:pb_sprint_7}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2027-01-25).
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2027-02-07).
+
+\paragraph{Sprint 8}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2027-02-08 & 2027-02-21 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 8 della PB}
+	\label{tab:pb_sprint_8}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2027-02-08).
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2027-02-21).
+
+\paragraph{Sprint 9}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2027-02-22 & 2027-03-07 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 9 della PB}
+	\label{tab:pb_sprint_9}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2027-02-22).
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2027-03-07).
+
+\paragraph{Sprint 10}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2027-03-08 & 2027-03-19 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 10 della PB}
+	\label{tab:pb_sprint_10}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2027-03-08).
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2027-03-19).
