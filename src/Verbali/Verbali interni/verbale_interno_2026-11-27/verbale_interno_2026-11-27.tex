@@ -1,0 +1,167 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- CODIFICA, LINGUA E TIPOGRAFIA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype} 
+
+% --- GEOMETRIA E LAYOUT ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+
+% --- COLLEGAMENTI E METADATI PDF ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!70!black,
+    citecolor=black,
+    pdftitle={Verbale Interno N. 5 - 13oolean},
+    pdfauthor={13oolean}
+]{hyperref}
+
+% --- DEFINIZIONE METADATI E COMANDI RIUTILIZZABILI ---
+\newcommand{\GroupName}{13oolean}
+\newcommand{\GroupEmail}{\href{mailto:gruppo13oolean@gmail.com}{gruppo13oolean@gmail.com}}
+\newcommand{\DocTitle}{Verbale Riunione Interna \#7}
+\newcommand{\DocDate}{2026-11-27}
+
+% --- CONFIGURAZIONE INTESTAZIONI E PIÈ DI PAGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{\GroupName}}
+\chead{\DocTitle}
+\rhead{\DocDate}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% FRONTESPIZIO
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    
+    \includegraphics[width=0.45\textwidth]{../../../shared/logo_unipd.png}\par
+    \vspace{0.8cm}
+    
+    {\scshape\large Università degli Studi di Padova\par}
+    {\large Corso di Laurea Triennale in Informatica\par}
+    {\large Corso di Ingegneria del Software -- A.A. 2026/2027\par}
+    
+    \vspace{1cm}
+    \includegraphics[width=0.35\textwidth]{../../../shared/logo_gruppo.jpeg}\par
+    \vspace{0.8cm}
+
+    {\large Gruppo: \textbf{\GroupName}\par}
+    {\large Email: \GroupEmail\par}
+
+    \vfill
+
+    {\Huge\bfseries \DocTitle\par}
+    \vspace{0.3cm}
+    {\large Data: \DocDate\par}
+    
+    \vspace{1.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% INDICE E INIZIO CONTENUTO
+% ------------------------------------------------------------------------------
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Informazioni Generali}
+\begin{itemize}
+    \item \textbf{Luogo / Piattaforma:} Server Discord
+    \item \textbf{Data:} \DocDate
+    \item \textbf{Orario:} 15:30 -- 17:00
+    \item \textbf{Responsabile:} Davide Menegaldo
+    \item \textbf{Verificatore:} Giacomo Lazzarotto
+    \item \textbf{Scriba:} Francesco Cirigliano
+    \item \textbf{Partecipanti:}
+        \begin{itemize}
+            \item Andrea Guerra
+            \item Francesco Cirigliano
+            \item Gabriele Maria D'Amico
+            \item Giacomo Lazzarotto
+            \item Davide Menegaldo
+            \item Michele Tosato
+        \end{itemize}
+\end{itemize}
+\clearpage
+
+
+\section{Ordine del Giorno}
+\begin{enumerate}
+    \item Approvazione analisi dei requisiti
+    \item Stesura piano di progetto
+    \item Assegnazione ruoli per sprint 3
+\end{enumerate}
+
+
+\section{Resoconto della Riunione}
+
+\subsection{Approvazione analisi dei requisiti}
+Il gruppo ha approvato la prima versione dell'Analisi dei Requisiti, che verrà inviata all'azienda proponente per la validazione.
+
+\subsection{Stesura piano di progetto}
+Il gruppo ha assegnato ai membri i compiti per avviare la stesura del Piano di Progetto, definendo le responsabilità di ciascuno.
+
+\subsection{Definizione ruoli per sprint 3}
+Al termine dello Sprint 2, il gruppo ha definito la ripartizione dei ruoli per lo Sprint 3, nominando Andrea Guerra come Responsabile.
+
+\clearpage
+\section{Decisioni Prese}
+
+\begin{table}[htbp]
+\centering
+\caption{Riepilogo delle decisioni assunte durante la riunione}
+\label{tab:decisioni}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Codice} & \textbf{Decisione} \\
+\midrule
+DEC-7.1 & Approvata la prima versione dell'analisi dei requisiti. \\
+DEC-7-2 & Assegnato il ruolo di responsabile per lo sprint 3. \\
+DEC-7.3 & Assegnato il compito di stesura del verbale. \\
+DEC-7.4 & Assegnazione dei capitoli per la stesura del piano di progetto. \\
+DEC-7.5 & Contattare la proponente per inviare l'\textit{Analisi dei Requisiti}. \\
+DEC-7.6 & Prima stesura del \textit{Piano di progetto}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Azioni da Svolgere}
+
+\begin{table}[htbp]
+\centering
+\caption{Elenco delle azioni e task assegnati}
+\label{tab:azioni}
+\begin{tabularx}{\textwidth}{l l X l c}
+\toprule
+\textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
+\midrule
+T-7.1 & DEC-7.3 & Stesura del verbale relativo alla riunione tenuta il 2026-11-27 & Francesco Cirigliano & 2026-12-02 \\
+T-7.2 & DEC-7.6 & Stesura della sezione introduzione del \textit{Piano di progetto} & Francesco Cirigliano  & 2026-12-07 \\
+T-7.3 & DEC-7.6 & Stesura della sezione analisi dei rischi del \textit{Piano di progetto} & Giacomo Lazzarotto & 2026-12-07 \\
+T-7.4 & DEC-7.6 & Stesura della sezione modello di sviluppo del \textit{Piano di progetto} & Gabriele Maria D'Amico & 2026-12-07 \\
+T-7.5 & DEC-7.6 & Stesura della sezione pianificazione del \textit{Piano di progetto} & Michele Tosato & 2026-12-07 \\
+T-7.6 & DEC-7.6 & Contattare l'azienda proponente per l'invio dell'\textit{Analisi dei requisiti} & Davide Menegaldo & 2026-11-27 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
