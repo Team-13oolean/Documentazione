@@ -8,17 +8,17 @@ Durante l'esecuzione di un progetto software è possibile incontrare diverse dif
 
 Questa sezione del Piano di Progetto è stata redatta con l'obiettivo di identificare e gestire le problematiche che potrebbero emergere durante lo sviluppo di AIRA. Considerata la natura del sistema, che prevede l'integrazione di tecnologie di Intelligenza Artificiale, l'elaborazione di dati multimodali e la comunicazione con applicativi aziendali esterni, particolare attenzione è stata riservata ai rischi tecnologici, organizzativi e personali.
 
-In conformità con lo standard \emph{ISO/IEC 31000:2018}\textsubscript{\textit{\textbf{G}}}, il processo di gestione dei rischi si articola in cinque fasi:
+In conformità con lo standard \emph{ISO/IEC 31000:2018}, il processo di gestione dei rischi si articola in cinque fasi:
 
 \begin{itemize}
     \item \textbf{Identificazione dei Rischi}: consiste nell'individuare le possibili fonti di rischio, le aree di impatto e gli eventi che potrebbero influenzare negativamente il progetto. Questa fase permette di ottenere una panoramica delle problematiche potenziali.
-    
+
     \item \textbf{Analisi dei Rischi}: consiste nell'esaminare i rischi individuati, valutandone le caratteristiche e le possibili conseguenze sullo sviluppo del progetto.
-    
+
     \item \textbf{Valutazione dei Rischi}: permette di stabilire quali rischi richiedano maggiore attenzione, considerando la probabilità che si verifichino e la gravità dei loro effetti.
-    
+
     \item \textbf{Gestione dei Rischi}: consiste nella definizione di strategie preventive e di mitigazione, con l'obiettivo di ridurre la probabilità di occorrenza dei rischi e limitarne le conseguenze.
-    
+
     \item \textbf{Monitoraggio e Revisione dei Rischi}: prevede il controllo periodico dei rischi individuati e delle relative strategie di mitigazione, oltre all'identificazione di eventuali nuove problematiche che potrebbero emergere durante il ciclo di vita del progetto.
 \end{itemize}
 
@@ -83,7 +83,7 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
     \textbf{Pericolosità} & Alta \\ \hline
     \textbf{Conseguenze} & Un'estrazione imprecisa potrebbe generare informazioni errate o incomplete, compromettendo le successive fasi di elaborazione. Ad esempio, il sistema potrebbe interpretare erroneamente un codice articolo, una quantità richiesta o i dati relativi a un cliente, causando errori nell'inserimento degli ordini o nella gestione delle richieste aziendali. \\ \hline
-    \textbf{Mitigazioni possibili} & È necessario effettuare test utilizzando differenti tipologie di input e condizioni di qualità variabili. Si possono introdurre controlli sui dati estratti, verifiche di completezza e validazioni rispetto agli schemi previsti. Nei casi in cui il sistema non riesca a raggiungere un livello di affidabilità sufficiente, è opportuno prevedere la segnalazione dell'errore e la possibilità di una verifica manuale da parte di un operatore. \\ \hline
+    \textbf{Mitigazioni possibili} & È necessario effettuare test utilizzando differenti tipologie di input e condizioni di qualità variabili. Si possono introdurre controlli sui dati estratti, verifiche di completezza e validazioni rispetto agli schemi previsti. Nei casi in cui il sistema non riesca a raggiungere un livello di affidabilità sufficiente, la richiesta deve essere segnalata come non riuscita e registrata nei log, evitando che informazioni incerte proseguano nelle fasi successive. Ove prevista, la richiesta può inoltre essere inviata a una coda di revisione umana. \\ \hline
     \end{tabularx}
     \caption{\textbf{RT2}: Errori nell'estrazione dei dati da input multimodali}
 \end{table}
@@ -103,7 +103,7 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
     \textbf{Pericolosità} & Alta \\ \hline
     \textbf{Conseguenze} & Un'interpretazione errata potrebbe comportare la classificazione di una richiesta nella categoria sbagliata, la generazione di dati non corretti o l'associazione di descrizioni a codici articolo non corrispondenti. Poiché AIRA prevede l'esecuzione automatica di azioni successive, tali errori potrebbero propagarsi fino ai sistemi aziendali di destinazione, causando ordini errati, ticket non corretti o notifiche inappropriate. \\ \hline
-    \textbf{Mitigazioni possibili} & È opportuno definire prompt e schemi di output ben strutturati, prevedendo controlli di validazione sui dati generati dal modello. Occorre inoltre realizzare una serie di test con richieste differenti, comprese quelle ambigue o incomplete, per valutare l'affidabilità dell'interpretazione. Per le informazioni caratterizzate da un livello di incertezza elevato, è consigliabile prevedere un meccanismo di verifica prima dell'esecuzione automatica delle operazioni. \\ \hline
+    \textbf{Mitigazioni possibili} & È opportuno definire prompt e schemi di output ben strutturati, prevedendo controlli di validazione sui dati generati dal modello. Occorre inoltre realizzare una serie di test con richieste differenti, comprese quelle ambigue o incomplete, per valutare l'affidabilità dell'interpretazione. Quando il modello non è in grado di interpretare una richiesta con sufficiente affidabilità, questa deve essere segnalata come non riuscita e registrata nei log, evitando l'esecuzione di operazioni basate su informazioni incerte. Ove prevista, la richiesta può inoltre essere inviata a una coda di revisione umana. \\ \hline
     \end{tabularx}
     \caption{\textbf{RT3}: Interpretazione errata delle richieste da parte dei modelli AI}
 \end{table}
@@ -121,7 +121,7 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \multicolumn{2}{|c|}{\textbf{Problemi di integrazione con i sistemi aziendali esterni}} \\ \hline
     \textbf{Descrizione} & AIRA deve comunicare con applicativi aziendali esterni, come portali B2B, ERP e CRM, attraverso servizi API REST. Differenze nelle modalità di autenticazione, nelle strutture dei dati, nei protocolli di comunicazione o nella documentazione delle API potrebbero rendere complessa l'integrazione tra il sistema sviluppato e le piattaforme di destinazione. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
-    \textbf{Pericolosità} & Alta \\ \hline
+    \textbf{Pericolosità} & Media \\ \hline
     \textbf{Conseguenze} & Le difficoltà di integrazione potrebbero impedire o rallentare la trasmissione delle informazioni verso i sistemi esterni. Potrebbero inoltre verificarsi errori durante l'invio delle richieste, duplicazioni delle operazioni o perdite di informazioni, compromettendo il corretto funzionamento dell'intero flusso automatizzato. \\ \hline
     \textbf{Mitigazioni possibili} & È opportuno definire interfacce di comunicazione modulari e ben documentate, separando la logica di elaborazione interna da quella relativa ai singoli sistemi esterni. È inoltre necessario effettuare test di integrazione utilizzando API di prova o ambienti di test, prevedendo opportune strategie di gestione degli errori, dei timeout e dei tentativi di invio. \\ \hline
     \end{tabularx}
@@ -150,7 +150,7 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 
 \newpage
 
-\subsubsection{RT6: Problemi di prestazioni e scalabilità del sistema}
+\subsubsection{RT6: Perdita o interruzione delle richieste durante l'elaborazione}
 \label{sec:RT6}
 
 \begin{table}[h!]
@@ -158,14 +158,34 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \renewcommand{\arraystretch}{1.5}
     \begin{tabularx}{\textwidth}{|X|X|}\hline
     \rowcolor[HTML]{B7D7F0}
-    \multicolumn{2}{|c|}{\textbf{Problemi di prestazioni e scalabilità del sistema}} \\ \hline
-    \textbf{Descrizione} & AIRA è progettato per monitorare continuamente più canali di ingresso ed elaborare richieste contenenti testi, immagini, documenti e file audio. L'aumento del numero di richieste o la presenza di file particolarmente complessi potrebbe generare un carico elevato sulle risorse disponibili, sui servizi AI e sul database relazionale. \\ \hline
+    \multicolumn{2}{|c|}{\textbf{Perdita o interruzione delle richieste durante l'elaborazione}} \\ \hline
+    \textbf{Descrizione} & AIRA deve acquisire le richieste da più canali e gestirne l'elaborazione attraverso una pipeline composta da diverse fasi e componenti. Malfunzionamenti, interruzioni dei servizi, errori durante l'elaborazione o problemi nella comunicazione con sistemi esterni potrebbero causare la perdita di una richiesta oppure lasciare un'elaborazione in uno stato incompleto. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
     \textbf{Pericolosità} & Alta \\ \hline
-    \textbf{Conseguenze} & Un carico eccessivo potrebbe causare rallentamenti nell'elaborazione delle richieste, accumulo di attività in attesa, timeout e indisponibilità temporanea di alcuni servizi. Questo potrebbe compromettere la tempestività delle operazioni automatizzate e rendere difficoltosa la gestione di elevati volumi di dati. \\ \hline
-    \textbf{Mitigazioni possibili} & È opportuno progettare un'architettura modulare e scalabile, separando le diverse fasi della pipeline di elaborazione. È utile effettuare test di carico e monitorare le prestazioni dei componenti principali, prevedendo una gestione efficiente delle richieste concorrenti e delle risorse disponibili. Inoltre, è consigliabile ottimizzare le operazioni di accesso al database e introdurre meccanismi di gestione delle richieste in attesa. \\ \hline
+    \textbf{Conseguenze} & Una richiesta persa o rimasta incompleta potrebbe non raggiungere il sistema aziendale di destinazione, oppure potrebbe essere elaborata solo parzialmente. Ciò potrebbe comportare la mancata gestione di un ordine o di una segnalazione, la necessità di ripetere manualmente alcune operazioni e una perdita di affidabilità del servizio. Eventuali tentativi di elaborazione non controllati potrebbero inoltre generare duplicazioni. \\ \hline
+    \textbf{Mitigazioni possibili} & È opportuno prevedere una gestione esplicita dello stato di ogni richiesta e registrare in modo persistente l'avanzamento delle diverse fasi di elaborazione. Occorre gestire gli errori e le interruzioni prevedendo, ove possibile, tentativi controllati di ripetizione delle operazioni, evitando l'invio duplicato delle stesse richieste. È inoltre necessario monitorare i log e verificare con test specifici che le richieste non vengano perse in caso di malfunzionamenti o interruzioni dei servizi. \\ \hline
     \end{tabularx}
-    \caption{\textbf{RT6}: Problemi di prestazioni e scalabilità del sistema}
+    \caption{\textbf{RT6}: Perdita o interruzione delle richieste durante l'elaborazione}
+\end{table}
+
+\newpage
+
+\subsubsection{RT7: Documentazione tecnica insufficiente}
+\label{sec:RT7}
+
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|X|X|}\hline
+    \rowcolor[HTML]{B7D7F0}
+    \multicolumn{2}{|c|}{\textbf{Documentazione tecnica insufficiente}} \\ \hline
+    \textbf{Descrizione} & Lo sviluppo di AIRA prevede l'utilizzo di tecnologie e librerie per le quali la documentazione disponibile e gli esempi pratici potrebbero essere limitati. In particolare, LangChain4j dispone di un ecosistema di esempi e risorse potenzialmente meno ampio rispetto alla versione Python LangChain. Ciò potrebbe rendere più difficile comprendere alcune funzionalità, individuare soluzioni a problemi specifici e integrare correttamente i componenti basati su modelli linguistici. \\ \hline
+    \textbf{Probabilità di occorrenza} & Media \\ \hline
+    \textbf{Pericolosità} & Media \\ \hline
+    \textbf{Conseguenze} & La difficoltà nel reperire informazioni ed esempi adeguati potrebbe aumentare i tempi di apprendimento e sviluppo, rendere più complessa la risoluzione di problemi tecnici e portare a implementazioni non ottimali o basate su comportamenti non sufficientemente verificati. \\ \hline
+    \textbf{Mitigazioni possibili} & È opportuno consultare prioritariamente la documentazione ufficiale e gli esempi disponibili per le versioni delle librerie effettivamente utilizzate. Le funzionalità più critiche dovrebbero essere verificate tramite prototipi isolati prima di essere integrate nel sistema. È inoltre utile documentare internamente le soluzioni adottate, gli esempi funzionanti e le problematiche riscontrate, così da condividere le conoscenze e ridurre la dipendenza dalla disponibilità di risorse esterne. \\ \hline
+    \end{tabularx}
+    \caption{\textbf{RT7}: Documentazione tecnica insufficiente}
 \end{table}
 
 \newpage
@@ -252,6 +272,46 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \textbf{Mitigazioni possibili} & È opportuno sviluppare e verificare i singoli componenti in modo progressivo, introducendo test di unità e di integrazione durante tutto il ciclo di sviluppo. È inoltre importante definire anticipatamente le interfacce di comunicazione tra i moduli e utilizzare dati di prova condivisi, così da individuare eventuali incompatibilità prima delle fasi finali del progetto. \\ \hline
     \end{tabularx}
     \caption{\textbf{RO4}: Rischi legati all'integrazione e alla verifica del sistema}
+\end{table}
+
+\newpage
+
+\subsubsection{RO5: Dipendenza dalla disponibilità di materiali e supporto del proponente}
+\label{sec:RO5}
+
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|X|X|}\hline
+    \rowcolor[HTML]{B7D7F0}
+    \multicolumn{2}{|c|}{\textbf{Dipendenza dalla disponibilità di materiali e supporto del proponente}} \\ \hline
+    \textbf{Descrizione} & Alcune attività di sviluppo e verifica di AIRA dipendono dalla disponibilità di materiali e informazioni forniti dal proponente, tra cui dataset, dati di esempio, mock e specifiche o accessi alle API dei sistemi aziendali. I tempi di consegna e la completezza di tali materiali non dipendono direttamente dal gruppo di sviluppo. \\ \hline
+    \textbf{Probabilità di occorrenza} & Media \\ \hline
+    \textbf{Pericolosità} & Alta \\ \hline
+    \textbf{Conseguenze} & Un ritardo nella consegna dei materiali o la loro incompletezza potrebbe impedire o rallentare lo sviluppo e la verifica di alcune funzionalità, in particolare quelle relative all'elaborazione dei dati e all'integrazione con i sistemi esterni. Ciò potrebbe generare dipendenze tra attività, rendere meno attendibili le stime e compromettere il rispetto delle scadenze. \\ \hline
+    \textbf{Mitigazioni possibili} & È opportuno richiedere al proponente, con adeguato anticipo, i materiali necessari e concordare, ove possibile, tempi di consegna e modalità di accesso. In attesa dei materiali definitivi, il gruppo può predisporre dati di prova e mock temporanei, chiaramente identificati come tali, per portare avanti lo sviluppo delle componenti non strettamente dipendenti dalle API reali. È inoltre utile monitorare le dipendenze esterne e aggiornare la pianificazione in caso di ritardi. \\ \hline
+    \end{tabularx}
+    \caption{\textbf{RO5}: Dipendenza dalla disponibilità di materiali e supporto del proponente}
+\end{table}
+
+\newpage
+
+\subsubsection{RO6: Ambiguità nella distribuzione delle responsabilità}
+\label{sec:RO6}
+
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|X|X|}\hline
+    \rowcolor[HTML]{B7D7F0}
+    \multicolumn{2}{|c|}{\textbf{Ambiguità nella distribuzione delle responsabilità}} \\ \hline
+    \textbf{Descrizione} & L'organizzazione del gruppo prevede una rotazione dei ruoli con cadenza indicativa di due settimane. Il passaggio delle responsabilità tra i membri potrebbe generare incertezze sull'assegnazione delle attività, sulla gestione delle decisioni già prese o sullo stato di avanzamento dei compiti in corso. \\ \hline
+    \textbf{Probabilità di occorrenza} & Media \\ \hline
+    \textbf{Pericolosità} & Media \\ \hline
+    \textbf{Conseguenze} & Una distribuzione poco chiara delle responsabilità potrebbe causare sovrapposizioni o attività non presidiate, ritardi nelle decisioni e perdita di informazioni durante il passaggio da un responsabile all'altro. Questo potrebbe ridurre l'efficienza del gruppo e rendere più difficoltoso il coordinamento delle attività. \\ \hline
+    \textbf{Mitigazioni possibili} & È opportuno mantenere aggiornata una chiara assegnazione delle responsabilità e documentare lo stato delle attività, le decisioni prese e gli eventuali problemi aperti. In occasione di ogni rotazione dei ruoli, è utile prevedere un passaggio di consegne esplicito, verificando che il nuovo responsabile disponga delle informazioni necessarie per proseguire il lavoro. \\ \hline
+    \end{tabularx}
+    \caption{\textbf{RO6}: Ambiguità nella distribuzione delle responsabilità}
 \end{table}
 
 \newpage
