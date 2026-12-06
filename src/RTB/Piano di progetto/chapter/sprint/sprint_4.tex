@@ -1,0 +1,34 @@
+% ============================================================
+% SPRINT 4
+% Le tabelle di preventivo e consuntivo sono generate dallo script
+% delle ore in chapter/generati/ e incluse solo se presenti.
+% ============================================================
+
+\paragraph{Sprint 4}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2026-12-14 & 2026-12-27 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 4 della RTB}
+	\label{tab:rtb_sprint_4}
+\end{center}
+\subparagraph{Attività pianificate}
+% TODO: da redigere all'inizio dello sprint (2026-12-14).
+
+% Preventivo dello sprint: tabella generata dallo script delle ore
+\IfFileExists{chapter/generati/sprint_4_preventivo.tex}{\input{chapter/generati/sprint_4_preventivo}}{}
+
+\subparagraph{Resoconto}
+% TODO: da redigere al termine dello sprint (2026-12-27).
+
+% Consuntivo e ore residue: tabelle generate dallo script delle ore
+\IfFileExists{chapter/generati/sprint_4_consuntivo.tex}{\input{chapter/generati/sprint_4_consuntivo}}{}
+
+% Da scommentare e redigere al termine dello sprint:
+% \subparagraph{Retrospettiva}
+% Azioni correttive emerse e rischi occorsi (riferimenti alla sezione Analisi dei rischi).
