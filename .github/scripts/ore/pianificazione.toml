@@ -22,9 +22,11 @@ numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/
 [campi]
 sprint = "Sprint"              # Iteration, Sprint 1-10
 ruolo = "Ruolo"                # Single select, 6 ruoli
-ore_stimate = "Estimate"       # Number. Diventerà "Ore stimate" quando il campo sarà rinominato nel Project
-ore_effettive = "Ore effettive" # Number. Campo ancora da creare nel Project
+ore_effettive = "Ore effettive" # Number, unico dato orario richiesto sulle issue
 stato = "Status"
+# Non si stimano le ore delle singole issue: il preventivo è quello della
+# candidatura, riportato in [ruoli]. I campi "Ore preventivate" ed "Estimate"
+# del Project non vengono letti dallo script.
 
 # Cartella in cui lo script scrive i file LaTeX generati (dalla radice del repository)
 [uscita]
@@ -67,9 +69,12 @@ ore_totali = 138
 # ---------------------------------------------------------------------
 #  Membri: login GitHub = nome da riportare nei documenti.
 #  DA VERIFICARE: abbinamento ricavato da issue e verbali.
-#  Il budget individuale per ruolo è ore_totali / 6
-#  (9 Re, 7 Am, 13 An, 16 Pg, 27 Pr, 23 Ve = 95 ore a testa).
+#  Ogni membro si impegna a 95 ore (Preventivo, Impegno formale); la
+#  ripartizione individuale per ruolo non è fissata.
 # ---------------------------------------------------------------------
+[impegno]
+ore_per_membro = 95
+
 [membri]
 TOSAT0 = "Michele Tosato"
 FrancescoCirigliano = "Francesco Cirigliano"
