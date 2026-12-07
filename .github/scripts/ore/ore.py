@@ -23,6 +23,7 @@ Uso, dalla radice del repository:
 """
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -49,6 +50,7 @@ query($org: String!, $num: Int!, $campo: String!, $dopo: String) {
           }
         }
       }
+      views(first: 50) { nodes { name filter } }
       items(first: 100, after: $dopo) {
         pageInfo { hasNextPage endCursor }
         nodes {
@@ -116,11 +118,56 @@ def leggi_project(conf):
                 "assegnatari": [a["login"] for a in cont["assignees"]["nodes"]],
                 "sprint": valori.get(campi["sprint"]), "ruolo": valori.get(campi["ruolo"]),
                 "ore": valori.get(campi["ore_effettive"]),
+                "valori": valori,
             })
         pagine = dati["items"]["pageInfo"]
         if not pagine["hasNextPage"]:
-            return sprint, issue
+            break
         dopo = pagine["endCursor"]
+    # Vista facoltativa ([project] vista): si contano solo le issue del suo filtro
+    nome_vista = p.get("vista")
+    if nome_vista:
+        viste = {v["name"]: v["filter"] or "" for v in dati["views"]["nodes"]}
+        if nome_vista not in viste:
+            sys.exit(f"La vista '{nome_vista}' non esiste nel Project (viste: {', '.join(viste)}).")
+        noti = {k for i in issue for k in i["valori"]}
+        rispetta = filtro_vista(viste[nome_vista], noti)
+        issue = [i for i in issue if rispetta(i)]
+        print(f"Vista '{nome_vista}' (filtro: {viste[nome_vista] or 'nessuno'}): {len(issue)} issue")
+    return sprint, issue
+
+
+def filtro_vista(testo, campi_noti):
+    """Traduce il filtro di una vista del Project in una funzione issue -> bool.
+    Gestisce solo i filtri sui campi: campo:valore (anche "tra virgolette" e
+    con più valori separati da virgola), -campo:valore, no:campo, has:campo,
+    assignee:login. Per il resto si ferma, invece di contare issue sbagliate."""
+    def chiave(nome):
+        return nome.lower().replace(" ", "-")
+
+    condizioni = []
+    for neg, qual, val in re.findall(r'(-?)([\w-]+):("[^"]*"|\S+)', testo):
+        valori = [v.strip('"').lower() for v in re.findall(r'"[^"]*"|[^,]+', val)]
+        condizioni.append((neg == "-", qual.lower(), valori))
+    resto = re.sub(r'-?[\w-]+:("[^"]*"|\S+)', "", testo).strip()
+    noti = {chiave(c) for c in campi_noti} | {"assignee", "no", "has"}
+    if resto or any(q not in noti or any(v.startswith("@") for v in vv) for _, q, vv in condizioni):
+        sys.exit(f"Filtro della vista non gestito dallo script: {testo}")
+
+    def rispetta(i):
+        campi = {chiave(k): str(v).lower() for k, v in i["valori"].items()}
+        for neg, qual, valori in condizioni:
+            if qual == "assignee":
+                ok = any(a.lower() in valori for a in i["assegnatari"])
+            elif qual in ("no", "has"):
+                presenti = [chiave(v) in campi for v in valori]
+                ok = any(presenti) if qual == "has" else not all(presenti)
+            else:
+                ok = campi.get(qual) in valori
+            if ok == neg:
+                return False
+        return True
+    return rispetta
 
 
 # ============================ FORMATTAZIONE ============================

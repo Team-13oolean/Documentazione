@@ -17,6 +17,9 @@
 [project]
 organizzazione = "Team-13oolean"
 numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/projects/1
+# Lo script conta solo le issue che rispettano il filtro di questa vista.
+# Per leggere tutto il Project, togliere la riga (o lasciare vista = "").
+vista = "Ore"
 
 # Nomi dei campi, esattamente come compaiono nel Project
 [campi]
@@ -38,7 +41,7 @@ cartella = "src/RTB/Piano di progetto/chapter/generati"
 # ---------------------------------------------------------------------
 [ruoli.Responsabile]
 sigla = "Re"
-tariffa = 30                   # euro all'ora
+tariffa = 30
 ore_totali = 54
 
 [ruoli.Amministratore]
@@ -97,13 +100,20 @@ rplazzarotto = "Giacomo Lazzarotto"
 #  Servono solo finché quegli sprint non sono ricostruiti nel Project;
 #  poi questa sezione va svuotata, altrimenti le ore sono contate due volte.
 #  Sono conteggiate come svolte entro lo sprint indicato da "sprint".
-#  Formato: una tabella per membro, una riga per ruolo. Esempio:
-#
-#  [ore_iniziali]
-#  sprint = 2
-#
-#  [ore_iniziali.TOSAT0]
-#  Analista = 4.5
-#  Verificatore = 2
 # ---------------------------------------------------------------------
 [ore_iniziali]
+sprint = 2
+
+[ore_iniziali.TOSAT0]
+Analista = 4.5
+Verificatore = 2
+
+[ore_iniziali.FrancescoCirigliano]
+
+[ore_iniziali.AndreaGuerra22]
+
+[ore_iniziali.Gabriele1004]
+
+[ore_iniziali.Mene203]
+
+[ore_iniziali.rplazzarotto]
