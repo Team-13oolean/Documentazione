@@ -1,11 +1,8 @@
-# Default: verifica tecnica
-*                                          @Team-13oolean/verificatori
+# Default (sito, CI, script, README): basta un verificatore
+*                                   @Team-13oolean/verificatori
 
-# Documenti formali: serve il responsabile
-/src/Candidatura/                          @Team-13oolean/responsabile
-/src/RTB/                                  @Team-13oolean/responsabile
-/src/Documentazione\ interna/              @Team-13oolean/responsabile
-/src/Verbali/Verbali\ esterni/             @Team-13oolean/responsabile
+# Tutti i documenti in src/ richiedono il responsabile
+/src/                               @Team-13oolean/responsabile
 
-# Verbali interni: basta il verificatore
-/src/Verbali/Verbali\ interni/             @Team-13oolean/verificatori
+# Eccezione: i verbali interni richiedono solo un verificatore
+/src/Verbali/Verbali\ interni/      @Team-13oolean/verificatori
