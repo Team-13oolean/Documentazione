@@ -96,7 +96,11 @@ rplazzarotto = "Giacomo Lazzarotto"
 #  Ore già consumate negli Sprint 1 e 2, PROVVISORIE.
 #  Servono solo finché quegli sprint non sono ricostruiti nel Project;
 #  poi questa sezione va svuotata, altrimenti le ore sono contate due volte.
+#  Sono conteggiate come svolte entro lo sprint indicato da "sprint".
 #  Formato: una tabella per membro, una riga per ruolo. Esempio:
+#
+#  [ore_iniziali]
+#  sprint = 2
 #
 #  [ore_iniziali.TOSAT0]
 #  Analista = 4.5

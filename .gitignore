@@ -42,5 +42,5 @@ build/
 # Sistema
 .DS_Store
 
-# Uscita di prova del prototipo delle ore (.github/scripts/ore/prototipo.py)
+# Uscita di prova dello script delle ore (.github/scripts/ore/ore.py --uscita esempio_ore)
 esempio_ore/
