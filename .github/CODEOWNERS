@@ -1,2 +1,11 @@
-# Qualsiasi modifica richiede l'approvazione del responsabile
-* @Team-13oolean/responsabile
+# Default: verifica tecnica
+*                                          @Team-13oolean/verificatori
+
+# Documenti formali: serve il responsabile
+/src/Candidatura/                          @Team-13oolean/responsabile
+/src/RTB/                                  @Team-13oolean/responsabile
+/src/Documentazione\ interna/              @Team-13oolean/responsabile
+/src/Verbali/Verbali\ esterni/             @Team-13oolean/responsabile
+
+# Verbali interni: basta il verificatore
+/src/Verbali/Verbali\ interni/             @Team-13oolean/verificatori
