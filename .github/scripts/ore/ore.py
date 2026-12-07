@@ -8,7 +8,7 @@ Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
 (sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
 
 Per lo sprint N scrive, nella cartella indicata in [uscita]:
-  sprint_N_consuntivo.tex  attività svolte, ore e costi dello sprint,
+  sprint_N_consuntivo.tex  ore e costi dello sprint per membro e ruolo,
                            avanzamento per ruolo e tendenza, ore per membro,
                            Burndown di progetto;
   sprint_N_burndown.csv    dati del Burndown (richiede pgfplots nel documento).
@@ -273,18 +273,9 @@ def main():
 
     parti = ["% FILE GENERATO DA .github/scripts/ore/ore.py: non modificare a mano."]
 
-    # 1. Attività svolte
-    ordine_m = {m: k for k, m in enumerate(MEMBRI)}
-    ordine_r = {r: k for k, (r, *_) in enumerate(RUOLI)}
-    attivita.sort(key=lambda x: (ordine_m[x[2]], ordine_r[x[3]], x[0]))
-    righe = [[f"\\#{n} {tex(t)}", MEMBRI[m], SIGLA[r], num(h)] for n, t, m, r, h in attivita]
     totale_sprint = sum(x[4] for x in attivita)
-    righe.append([grassetto("Totale"), "", "", grassetto(num(totale_sprint))])
-    parti += ["\\subparagraph{Attività svolte}",
-              tabella("|p{6.5cm}|l|c|r|", ["Attività", "Membro", "Ruolo", "Ore"], righe,
-                      f"Attività svolte nello Sprint {N}", f"tab:sprint_{N}_attivita", LEGENDA)]
 
-    # 2. Ore e costi dello sprint per membro e ruolo
+    # 1. Ore e costi dello sprint per membro e ruolo
     righe, tot_ruolo = [], defaultdict(float)
     for m, nome in MEMBRI.items():
         riga, tot = [nome], 0
@@ -300,7 +291,7 @@ def main():
               tabella("|l|r|r|r|r|r|r|r|", ["Membro"] + [s for _, s, _, _ in RUOLI] + ["Totale"], righe,
                       f"Ore e costi per membro e ruolo nello Sprint {N}", f"tab:sprint_{N}_ore", LEGENDA)]
 
-    # 3. Avanzamento rispetto al preventivo, per ruolo
+    # 2. Avanzamento rispetto al preventivo, per ruolo
     righe = []
     for r, s, t, o in RUOLI:
         usate = cumulate(N, r=r)
@@ -328,7 +319,7 @@ def main():
         + (", con un ritardo da recuperare negli sprint successivi." if proiezione < tot_prev
            else ", con il rischio di superare il preventivo.")]
 
-    # 4. Ore svolte da ciascun membro dall'inizio del progetto e residuo sulle 95
+    # 3. Ore svolte da ciascun membro dall'inizio del progetto e residuo sulle 95
     righe, col = [], defaultdict(float)
     for m, nome in MEMBRI.items():
         riga, tot = [nome], 0
@@ -344,7 +335,7 @@ def main():
                       f"sulle {ORE_MEMBRO} individuali, al termine dello Sprint {N}",
                       f"tab:sprint_{N}_ore_membro", LEGENDA)]
 
-    # 5. Burndown di progetto
+    # 4. Burndown di progetto
     csv = ["sprint,residue,ideale,proiezione"]
     media = tot_usate / N
     for s in range(0, ULTIMO + 1):
