@@ -4,6 +4,7 @@ le ore effettive dal GitHub Project e i dati fissi da pianificazione.toml.
 
 Modello adottato dal gruppo: sulle issue si registrano SOLO le ore effettive
 (campo "Ore effettive") e il ruolo in cui sono state svolte (campo "Ruolo").
+Si contano solo le issue con il campo "Da rendicontare" impostato a "Sì".
 Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
 (sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
 
@@ -118,6 +119,7 @@ def leggi_project(conf):
                 "assegnatari": [a["login"] for a in cont["assignees"]["nodes"]],
                 "sprint": valori.get(campi["sprint"]), "ruolo": valori.get(campi["ruolo"]),
                 "ore": valori.get(campi["ore_effettive"]),
+                "rendicontare": valori.get(campi["rendicontare"]),
                 "valori": valori,
             })
         pagine = dati["items"]["pageInfo"]
@@ -242,6 +244,11 @@ def main():
         if not i["ore"]:
             continue
         rif = f"#{i['numero']} {i['titolo']}"
+        # Si contano solo le issue con "Da rendicontare" = Sì
+        if not i["rendicontare"]:
+            avvisi.append(f"{rif}: ore senza scelta in '{conf['campi']['rendicontare']}', ignorata"); continue
+        if i["rendicontare"] != conf["campi"]["rendicontare_si"]:
+            continue
         if not i["sprint"]:
             avvisi.append(f"{rif}: ore senza Sprint, ignorata"); continue
         s = int(i["sprint"].split()[-1])

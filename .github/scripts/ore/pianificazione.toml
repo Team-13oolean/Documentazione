@@ -26,6 +26,8 @@ vista = "Ore"
 sprint = "Sprint"              # Iteration, Sprint 1-10
 ruolo = "Ruolo"                # Single select, 6 ruoli
 ore_effettive = "Ore effettive" # Number, unico dato orario richiesto sulle issue
+rendicontare = "Da rendicontare" # Single select: le ore contano solo se vale "Sì"
+rendicontare_si = "Sì"
 stato = "Status"
 # Non si stimano le ore delle singole issue: il preventivo è quello della
 # candidatura, riportato in [ruoli]. I campi "Ore preventivate" ed "Estimate"
