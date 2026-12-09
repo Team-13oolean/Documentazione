@@ -185,7 +185,9 @@ def num(x):
 
 
 def euro(x):
-    return num(x) + " \\texteuro"
+    # Il simbolo è scritto sempre in Latin Modern (come nel preventivo), qualunque
+    # sia il font del documento: con il font T1 predefinito \texteuro ha una forma diversa.
+    return num(x) + " {\\fontfamily{lmr}\\selectfont\\texteuro}"
 
 
 def perc(x):
