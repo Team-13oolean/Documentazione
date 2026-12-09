@@ -4,6 +4,9 @@ le ore effettive dal GitHub Project e i dati fissi da pianificazione.toml.
 
 Modello adottato dal gruppo: sulle issue si registrano SOLO le ore effettive
 (campo "Ore effettive") e il ruolo in cui sono state svolte (campo "Ruolo").
+La verifica non ha un'issue propria: sull'issue verificata si indicano chi
+l'ha svolta (campo "Verificatore") e le sue ore (campo "Ore verifica"), che
+vengono contate al verificatore nel ruolo Verificatore.
 Si contano solo le issue con il campo "Da rendicontare" impostato a "Sì".
 Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
 (sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
@@ -120,6 +123,8 @@ def leggi_project(conf):
                 "sprint": valori.get(campi["sprint"]), "ruolo": valori.get(campi["ruolo"]),
                 "ore": valori.get(campi["ore_effettive"]),
                 "rendicontare": valori.get(campi["rendicontare"]),
+                "verificatore": valori.get(campi["verificatore"]),
+                "ore_verifica": valori.get(campi["ore_verifica"]),
                 "valori": valori,
             })
         pagine = dati["items"]["pageInfo"]
@@ -240,8 +245,9 @@ def main():
     avvisi = []
     ore = defaultdict(float)
     attivita = []  # issue dello sprint N
+    LOGIN = {nome: login for login, nome in MEMBRI.items()}  # nome -> login, per il Verificatore
     for i in ISSUE:
-        if not i["ore"]:
+        if not i["ore"] and not i["ore_verifica"]:
             continue
         rif = f"#{i['numero']} {i['titolo']}"
         # Si contano solo le issue con "Da rendicontare" = Sì
@@ -252,16 +258,36 @@ def main():
         if not i["sprint"]:
             avvisi.append(f"{rif}: ore senza Sprint, ignorata"); continue
         s = int(i["sprint"].split()[-1])
-        if i["ruolo"] not in TARIFFA:
-            avvisi.append(f"{rif}: Ruolo mancante o sconosciuto ({i['ruolo']}), ignorata"); continue
-        if len(i["assegnatari"]) != 1:
-            avvisi.append(f"{rif}: {len(i['assegnatari'])} assegnatari invece di 1, ignorata"); continue
-        m = i["assegnatari"][0]
-        if m not in MEMBRI:
-            avvisi.append(f"{rif}: {m} non è in [membri], ignorata"); continue
-        ore[(s, m, i["ruolo"])] += i["ore"]
-        if s == N:
-            attivita.append((i["numero"], i["titolo"], m, i["ruolo"], i["ore"]))
+
+        # Ore di stesura: all'assegnatario, nel ruolo indicato
+        m = i["assegnatari"][0] if len(i["assegnatari"]) == 1 else None
+        if i["ore"]:
+            if i["ruolo"] not in TARIFFA:
+                avvisi.append(f"{rif}: Ruolo mancante o sconosciuto ({i['ruolo']}), ore di stesura ignorate")
+            elif len(i["assegnatari"]) != 1:
+                avvisi.append(f"{rif}: {len(i['assegnatari'])} assegnatari invece di 1, ore di stesura ignorate")
+            elif m not in MEMBRI:
+                avvisi.append(f"{rif}: {m} non è in [membri], ore di stesura ignorate")
+            else:
+                ore[(s, m, i["ruolo"])] += i["ore"]
+                if s == N:
+                    attivita.append((i["numero"], i["titolo"], m, i["ruolo"], i["ore"]))
+
+        # Ore di verifica: al Verificatore, sempre nel ruolo Verificatore
+        if i["ore_verifica"]:
+            v = LOGIN.get(i["verificatore"])
+            if not i["verificatore"]:
+                avvisi.append(f"{rif}: ore di verifica senza Verificatore, ignorate")
+            elif not v:
+                avvisi.append(f"{rif}: Verificatore '{i['verificatore']}' non è in [membri], ore di verifica ignorate")
+            elif v == m:
+                avvisi.append(f"{rif}: il Verificatore coincide con l'assegnatario, ore di verifica ignorate")
+            elif "Verificatore" not in TARIFFA:
+                avvisi.append("Il ruolo Verificatore manca in [ruoli], ore di verifica ignorate")
+            else:
+                ore[(s, v, "Verificatore")] += i["ore_verifica"]
+                if s == N:
+                    attivita.append((i["numero"], i["titolo"], v, "Verificatore", i["ore_verifica"]))
 
     # Ore provvisorie degli sprint non ricostruiti nel Project
     iniziali = conf.get("ore_iniziali", {})
