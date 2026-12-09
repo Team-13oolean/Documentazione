@@ -1,2 +1,8 @@
-# Qualsiasi modifica richiede l'approvazione del responsabile
-* @Team-13oolean/responsabile
+# Default (sito, CI, script, README): basta un verificatore
+*                                   @Team-13oolean/verificatori
+
+# Tutti i documenti in src/ richiedono il responsabile
+/src/                               @Team-13oolean/responsabile
+
+# Eccezione: i verbali interni richiedono solo un verificatore
+/src/Verbali/Verbali\ interni/      @Team-13oolean/verificatori
