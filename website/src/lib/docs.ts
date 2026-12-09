@@ -12,6 +12,22 @@ export type Doc = {
 };
 
 const DATE_RE = /(\d{4}-\d{2}-\d{2})/;
+const ANALISI_REQUISITI_FILE_RE = /^analisi[\s_-]+(?:dei[\s_-]+)?requisiti(?:\.pdf)?$/i;
+const NORME_PROGETTO_FILE_RE = /^norme[\s_-]+(?:di[\s_-]+)?progetto(?:\.pdf)?$/i;
+
+function isAnalisiDeiRequisiti(doc: Doc): boolean {
+  return (
+    doc.categories.some((c) => c.toLowerCase() === "analisi dei requisiti") ||
+    ANALISI_REQUISITI_FILE_RE.test(doc.name)
+  );
+}
+
+function isNormeDiProgetto(doc: Doc): boolean {
+  return (
+    doc.categories.some((c) => c.toLowerCase() === "norme di progetto") ||
+    NORME_PROGETTO_FILE_RE.test(doc.name)
+  );
+}
 
 export function toDoc(path: string, size: number, root: string): Doc | null {
   if (!path.startsWith(root + "/") || !path.toLowerCase().endsWith(".pdf")) return null;
@@ -46,7 +62,19 @@ export function formatDate(d: string) {
 }
 
 export function sortDocs(docs: Doc[]) {
-  return [...docs].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title));
+  return [...docs].sort(
+    (a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title),
+  );
+}
+
+export function getFeaturedDocs(docs: Doc[]): Doc[] {
+  const analisi = docs.filter(isAnalisiDeiRequisiti);
+  const norme = docs.filter((d) => !isAnalisiDeiRequisiti(d) && isNormeDiProgetto(d));
+  return [...analisi, ...norme];
+}
+
+export function getLatestDocs(docs: Doc[], limit = 4): Doc[] {
+  return sortDocs(docs.filter((d) => d.date !== null)).slice(0, limit);
 }
 
 export function docHref(relOrPath: string) {
