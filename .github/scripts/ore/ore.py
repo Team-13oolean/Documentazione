@@ -291,17 +291,6 @@ def main():
                 if s == N:
                     attivita.append((i["numero"], i["titolo"], v, "Verificatore", i["ore_verifica"]))
 
-    # Ore provvisorie degli sprint non ricostruiti nel Project
-    iniziali = conf.get("ore_iniziali", {})
-    sprint_iniziali = iniziali.get("sprint", 2)
-    for m, per_ruolo in iniziali.items():
-        if m == "sprint":
-            continue
-        for r, h in per_ruolo.items():
-            if m not in MEMBRI or r not in TARIFFA:
-                avvisi.append(f"[ore_iniziali]: {m}/{r} sconosciuto, ignorato"); continue
-            ore[(sprint_iniziali, m, r)] += h
-
     def cumulate(fino_a, m=None, r=None):
         return sum(h for (s, mm, rr), h in ore.items()
                    if s <= fino_a and (m is None or mm == m) and (r is None or rr == r))

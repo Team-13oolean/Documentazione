@@ -3,10 +3,8 @@
 #
 #  Contiene i dati che NON stanno nel GitHub Project: tariffe e ore del
 #  Preventivo, membri del gruppo, Responsabile di ogni sprint.
-#  Si aggiorna man mano, non va svuotato a ogni sprint:
-#    - a ogni nuovo sprint si aggiunge il suo Responsabile in [sprint];
-#    - le ore in [ore_iniziali] si tolgono una volta sola, quando gli
-#      Sprint 1 e 2 sono stati ricostruiti nel Project.
+#  Si aggiorna man mano, non va svuotato a ogni sprint: a ogni nuovo
+#  sprint si aggiunge il suo Responsabile in [sprint].
 #  Le date degli sprint NON vanno qui: lo script le legge dal campo
 #  Sprint (Iteration) del Project.
 #
@@ -98,26 +96,3 @@ rplazzarotto = "Giacomo Lazzarotto"
 1 = "TOSAT0"
 2 = "Mene203"
 3 = "AndreaGuerra22"
-
-# ---------------------------------------------------------------------
-#  Ore già consumate negli Sprint 1 e 2, PROVVISORIE.
-#  Servono solo finché quegli sprint non sono ricostruiti nel Project;
-#  poi questa sezione va svuotata, altrimenti le ore sono contate due volte.
-#  Sono conteggiate come svolte entro lo sprint indicato da "sprint".
-# ---------------------------------------------------------------------
-[ore_iniziali]
-sprint = 2
-
-[ore_iniziali.TOSAT0]
-Analista = 4.5
-Verificatore = 2
-
-[ore_iniziali.FrancescoCirigliano]
-
-[ore_iniziali.AndreaGuerra22]
-
-[ore_iniziali.Gabriele1004]
-
-[ore_iniziali.Mene203]
-
-[ore_iniziali.rplazzarotto]
