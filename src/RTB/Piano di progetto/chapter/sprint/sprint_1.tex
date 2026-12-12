@@ -1,0 +1,43 @@
+% ============================================================
+% SPRINT 1
+% Il consuntivo (ore, avanzamento rispetto al preventivo
+% della candidatura, Burndown) è generato dallo script delle ore in
+% chapter/generati/ e incluso solo se presente.
+% ============================================================
+
+\paragraph{Sprint 1}
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Data di inizio} & \textbf{Data di fine} \\
+		\hline
+		2026-11-04 & 2026-11-15 \\ \hline
+	\end{tabular}
+	\captionof{table}{Sprint 1 della RTB}
+	\label{tab:rtb_sprint_1}
+\end{center}
+\subparagraph{Attività pianificate}
+Il primo sprint segna l'avvio ufficiale del progetto, a seguito dell'aggiudicazione del capitolato C0. Per questo sprint il gruppo ha pianificato le seguenti attività:
+\begin{itemize}
+	\item stesura delle \textit{Norme di Progetto} e del \textit{Glossario};
+	\item avvio dell'\textit{Analisi dei Requisiti}, a partire dallo studio individuale del capitolato;
+	\item avvio dello studio dei linguaggi e delle tecnologie richiesti dal progetto;
+	\item definizione di un ambiente di sviluppo comune a tutti i membri del gruppo;
+	\item primo contatto con l'azienda proponente, Sanmarco Informatica.
+\end{itemize}
+
+\subparagraph{Resoconto}
+Oltre a quanto pianificato, il gruppo ha corretto gli errori segnalati dal docente nella documentazione di candidatura e ha introdotto alcuni miglioramenti organizzativi, volti a rendere più efficace il proprio modo di lavorare. Sono state completate le prime stesure delle \textit{Norme di Progetto}, che definiscono le regole e le procedure condivise dal gruppo, e del \textit{Glossario}, che raccoglie i termini specifici utilizzati nei documenti. L'\textit{Analisi dei Requisiti} è stata avviata come previsto.
+
+È stato inoltre avviato lo studio individuale dei linguaggi e dello stack tecnologico. Considerata l'ampiezza degli argomenti, il gruppo ha scelto di gestirlo come un'attività continuativa, senza una scadenza rigida, dedicando parte delle riunioni periodiche al confronto sui progressi. Per garantire uniformità operativa, è stato definito un ambiente di sviluppo comune basato su Ubuntu in WSL2.
+
+Il primo contatto con l'azienda proponente è stato invece posticipato allo sprint successivo.
+
+% Consuntivo dello sprint: generato dallo script delle ore
+\IfFileExists{chapter/generati/sprint_1_consuntivo.tex}{\input{chapter/generati/sprint_1_consuntivo}}{}
+
+% Da scommentare e redigere al termine dello sprint:
+% \subparagraph{Retrospettiva}
+% Azioni correttive emerse e rischi occorsi (riferimenti alla sezione Analisi dei rischi).

@@ -1,0 +1,98 @@
+# =====================================================================
+#  CONFIGURAZIONE DELLO SCRIPT DELLE ORE
+#
+#  Contiene i dati che NON stanno nel GitHub Project: tariffe e ore del
+#  Preventivo, membri del gruppo, Responsabile di ogni sprint.
+#  Si aggiorna man mano, non va svuotato a ogni sprint: a ogni nuovo
+#  sprint si aggiunge il suo Responsabile in [sprint].
+#  Le date degli sprint NON vanno qui: lo script le legge dal campo
+#  Sprint (Iteration) del Project.
+#
+#  Formato TOML (https://toml.io/it/): righe che iniziano con # = commenti.
+#  Si modifica con una pull request, come i documenti.
+# =====================================================================
+
+[project]
+organizzazione = "Team-13oolean"
+numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/projects/1
+# Lo script conta solo le issue che rispettano il filtro di questa vista.
+# Per leggere tutto il Project, togliere la riga (o lasciare vista = "").
+vista = "Ore"
+
+# Nomi dei campi, esattamente come compaiono nel Project
+[campi]
+sprint = "Sprint"              # Iteration, Sprint 1-10
+ruolo = "Ruolo"                # Single select, 6 ruoli
+ore_effettive = "Ore effettive" # Number, unico dato orario richiesto sulle issue
+rendicontare = "Da rendicontare" # Single select: le ore contano solo se vale "Sì"
+rendicontare_si = "Sì"
+verificatore = "Verificatore"  # Single select con i nomi di [membri]: chi ha verificato l'issue
+ore_verifica = "Ore verifica"  # Number: ore di verifica, contate al Verificatore
+stato = "Status"
+# Non si stimano le ore delle singole issue: il preventivo è quello della
+# candidatura, riportato in [ruoli]. I campi "Ore preventivate" ed "Estimate"
+# del Project non vengono letti dallo script.
+
+# Cartella in cui lo script scrive i file LaTeX generati (dalla radice del repository)
+[uscita]
+cartella = "src/RTB/Piano di progetto/chapter/generati"
+
+# ---------------------------------------------------------------------
+#  Ruoli: dal Preventivo costi e impegni (570 ore, 11.310 euro).
+#  I nomi devono coincidere con le opzioni del campo Ruolo del Project.
+# ---------------------------------------------------------------------
+[ruoli.Responsabile]
+sigla = "Re"
+tariffa = 30
+ore_totali = 54
+
+[ruoli.Amministratore]
+sigla = "Am"
+tariffa = 20
+ore_totali = 42
+
+[ruoli.Analista]
+sigla = "An"
+tariffa = 25
+ore_totali = 78
+
+[ruoli.Progettista]
+sigla = "Pg"
+tariffa = 25
+ore_totali = 96
+
+[ruoli.Programmatore]
+sigla = "Pr"
+tariffa = 15
+ore_totali = 162
+
+[ruoli.Verificatore]
+sigla = "Ve"
+tariffa = 15
+ore_totali = 138
+
+# ---------------------------------------------------------------------
+#  Membri: login GitHub = nome da riportare nei documenti.
+#  DA VERIFICARE: abbinamento ricavato da issue e verbali.
+#  Ogni membro si impegna a 95 ore (Preventivo, Impegno formale); la
+#  ripartizione individuale per ruolo non è fissata.
+# ---------------------------------------------------------------------
+[impegno]
+ore_per_membro = 95
+
+[membri]
+TOSAT0 = "Michele Tosato"
+FrancescoCirigliano = "Francesco Cirigliano"
+AndreaGuerra22 = "Andrea Guerra"
+Gabriele1004 = "Gabriele Maria D'Amico"
+Mene203 = "Davide Menegaldo"
+rplazzarotto = "Giacomo Lazzarotto"
+
+# ---------------------------------------------------------------------
+#  Responsabile di ogni sprint (login GitHub, come in [membri]).
+#  Si aggiunge una riga all'inizio di ogni sprint.
+# ---------------------------------------------------------------------
+[sprint]
+1 = "TOSAT0"
+2 = "Mene203"
+3 = "AndreaGuerra22"
