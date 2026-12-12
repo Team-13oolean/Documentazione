@@ -109,18 +109,26 @@
 
 \section{Ordine del Giorno}
 \begin{enumerate}
-    \item % TODO: primo punto
-    \item % TODO: secondo punto
+    \item Stesura della prima versione del \textit{Piano di Qualifica}.
+    \item Avvio dello sviluppo del \textit{Proof of Concept}.
+    \item Definizione dei ruoli per lo Sprint 4.
 \end{enumerate}
 
 
 \section{Resoconto della Riunione}
 
-% TODO: una sottosezione per ogni punto dell'ordine del giorno
-\subsection{Titolo del primo punto}
+\subsection{Stesura della prima versione del Piano di Qualifica}
+Il gruppo ha deciso di redigere una prima versione del \textit{Piano di Qualifica}. Il documento è stato suddiviso in sezioni, ciascuna assegnata a un membro del gruppo tramite una issue dedicata su GitHub, a partire dal template già predisposto. La stesura dovrà essere completata entro il 2026-12-14.
 
+\subsection{Avvio dello sviluppo del Proof of Concept}
+In attesa dell'incontro di allineamento con l'azienda proponente, il gruppo ha deciso di avviare a partire dalla prossima settimana le attività del \textit{Proof of Concept} che non dipendono dalle sue indicazioni.
 
-\subsection{Titolo del secondo punto}
+Come primo passo verrà definito il workflow di sviluppo: struttura del repository, gestione dei branch e delle Pull Request, convenzioni per il codice e pipeline di integrazione continua tramite GitHub Actions, che a ogni Pull Request compili il progetto ed esegua i test.
+
+Contestualmente verranno pianificate le attività successive, organizzando il sistema in moduli indipendenti (acquisizione, estrazione, interpretazione tramite LLM, integrazione con il servizio B2B), così da poter recepire le indicazioni dell'azienda proponente senza dover rivedere l'intera architettura. Le attività saranno suddivise tra i membri del gruppo tramite issue dedicate.
+
+\subsection{Definizione dei ruoli per lo Sprint 4}
+Al termine dello Sprint 3, il gruppo ha definito la ripartizione dei ruoli per lo Sprint 4, nominando Francesco Cirigliano come Responsabile.
 
 
 \clearpage
@@ -134,9 +142,10 @@
 \toprule
 \textbf{Codice} & \textbf{Decisione} \\
 \midrule
-DEC-9.1 &  \\
-DEC-9.2 &  \\
-DEC-9.3 &  \\
+DEC-9.1 & Redazione della prima versione del \textit{Piano di Qualifica}. \\
+DEC-9.2 & Avvio dello sviluppo del \textit{Proof of Concept}, a partire dalla definizione del workflow di sviluppo e dalla pianificazione delle attività successive. \\
+DEC-9.3 & Assegnato il ruolo di responsabile per lo Sprint 4. \\
+DEC-9.4 & Assegnato il compito di stesura del verbale. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -151,9 +160,13 @@ DEC-9.3 &  \\
 \toprule
 \textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
 \midrule
-T-9.1 & DEC-9. &  &  &  \\
-T-9.2 & DEC-9. &  &  &  \\
-T-9.3 & DEC-9. &  &  &  \\
+T-9.1 & DEC-9.4 & Stesura del verbale relativo alla riunione tenuta il 2026-12-11 & Michele Tosato & 2026-12-12 \\
+T-9.2 & DEC-9.1 & Stesura dell'introduzione e della qualità di processo del \textit{Piano di Qualifica} & Davide Menegaldo & 2026-12-14 \\
+T-9.3 & DEC-9.1 & Stesura della verifica della documentazione del \textit{Piano di Qualifica} & Gabriele Maria D'Amico & 2026-12-14 \\
+T-9.4 & DEC-9.1 & Stesura della strategia di verifica e test e dei test di sistema e di accettazione del \textit{Piano di Qualifica} & Andrea Guerra & 2026-12-14 \\
+T-9.5 & DEC-9.1 & Stesura della qualità di prodotto, del cruscotto e del miglioramento continuo del \textit{Piano di Qualifica} & Giacomo Lazzarotto & 2026-12-14 \\
+T-9.6 & DEC-9.2 & Definizione del workflow di sviluppo del \textit{Proof of Concept} e predisposizione della pipeline di integrazione continua & Michele Tosato & 2026-12-14 \\
+T-9.7 & DEC-9.2 & Pianificazione dei moduli del \textit{Proof of Concept} e creazione delle relative issue & Michele Tosato & 2026-12-14 \\
 \bottomrule
 \end{tabularx}
 \end{table}
