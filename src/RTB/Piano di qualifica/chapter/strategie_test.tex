@@ -1,14 +1,62 @@
 \section{Strategia di verifica e test}\label{sec:test}
-% TODO: modello a V, corrispondenza tra livelli di test e attività di sviluppo.
+
+Il gruppo adotta il \emph{modello a V} per organizzare le attività di verifica e di test.
+Ogni livello di test è associato a una attività di sviluppo e ne verifica gli
+output: a sinistra della V si trovano le attività di analisi e progettazione, a destra i
+corrispondenti livelli di test, eseguiti risalendo dal codice al prodotto completo.
+
+\begin{longtable}{p{0.22\textwidth} p{0.30\textwidth} p{0.38\textwidth}}
+  \caption{Corrispondenza tra livelli di test e attività di sviluppo}\label{tab:modello-v}\\
+  \hline
+  \textbf{Livello di test} & \textbf{Attività di sviluppo} & \textbf{Documento di riferimento} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Livello di test} & \textbf{Attività di sviluppo} & \textbf{Documento di riferimento} \\
+  \hline
+  \endhead
+  Test di unità & Progettazione di dettaglio e codifica & Specifica Tecnica \\
+  Test di integrazione & Progettazione architetturale & Specifica Tecnica \\
+  Test di sistema & Analisi dei requisiti & Analisi dei Requisiti (requisiti funzionali e prestazionali) \\
+  Test di accettazione & Definizione dei casi d'uso e del capitolato & Analisi dei Requisiti (casi d'uso), Capitolato \\
+  \hline
+\end{longtable}
+
+I test di sistema e di accettazione sono descritti nelle apposite sottosezioni di
+questa sezione.
+Test di unità e di integrazione saranno definiti dopo la realizzazione del \emph{PoC}, insieme
+alla Specifica Tecnica.
 
 \subsection{Analisi statica e dinamica}
-% TODO
+
+La verifica si compone di due tipi di analisi complementari.
+
+\paragraph{Analisi statica.}
+Controlla gli artefatti senza eseguirli. Si applica a:
+\begin{itemize}
+  \item \textbf{Documentazione}: verifica manuale svolta dal verificatore durante la
+        revisione della Pull Request, come previsto dalle Norme di Progetto
+        (coerenza di stile, correttezza formale, coerenza dei contenuti);
+  \item \textbf{Codice}: controlli automatici di stile e qualità del codice,
+        integrati nella pipeline di CI. % TODO: indicare gli strumenti dopo il PoC
+\end{itemize}
+
+\paragraph{Analisi dinamica.}
+Controlla il comportamento del sistema eseguendolo. Comprende l'esecuzione dei test
+descritti nelle sottosezioni seguenti e la misura della copertura del codice. % TODO: soglie di copertura dal cruscotto delle metriche
 
 \subsection{Strumenti di test}
 % TODO: da completare dopo il PoC, insieme alla Specifica Tecnica.
 
 \subsection{Stato dei test}
-% TODO: sigle usate nelle tabelle (es. NI, I, S, NS).
+
+Ogni test riportato nelle tabelle di questo documento ha uno stato, indicato con le seguenti sigle:
+\begin{itemize}
+  \item \textbf{NI}: non implementato;
+  \item \textbf{I}: implementato, non ancora eseguito;
+  \item \textbf{S}: eseguito e superato;
+  \item \textbf{NS}: eseguito e non superato.
+\end{itemize}
 
 \subsection{Test di unità}
 % TODO: da completare dopo il PoC (tabella TU-n).
@@ -17,15 +65,423 @@
 % TODO: da completare dopo il PoC (tabella TI-n).
 
 \subsection{Test di sistema}
-% TODO: un test TS-n per ogni requisito funzionale e prestazionale
-% dell'Analisi dei Requisiti, raggruppati per macroarea.
-% Tabella Codice | Descrizione | Requisito | Stato. Se diventa lunga,
-% metterla in un file a parte (es. chapter/test/test_sistema.tex).
+
+Un test di sistema verifica che il sistema nel suo complesso soddisfi un requisito
+funzionale o prestazionale dell'Analisi dei Requisiti. Ogni requisito ha un test,
+identificato dal codice \textbf{TS-n}: i requisiti funzionali da \texttt{R1-F} a
+\texttt{R109-F} corrispondono a \texttt{TS-1}--\texttt{TS-109}, i requisiti prestazionali
+a \texttt{TS-110}--\texttt{TS-112}. I test sono raggruppati per macroarea, come nell'Analisi
+dei Requisiti, e il loro stato iniziale è NI (non implementato), come indicato nella
+sezione \emph{Stato dei test}.
+
+I requisiti \texttt{R12-F-O}, \texttt{R64-F-O} e \texttt{R65-F-O} non producono casi d'uso
+perché esprimono proprietà trasversali del sistema, ma hanno comunque un test di
+sistema dedicato. I requisiti di qualità e di vincolo non rientrano in questa sezione:
+il loro metodo di verifica è descritto nella sezione dedicata.
+
+\subsubsection{Macroarea 1 — Acquisizione delle richieste dai canali}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 1 — Acquisizione delle richieste dai canali}\label{tab:ts-macroarea-1}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-1 & Verifica che le nuove e-mail di una casella configurata siano acquisite con mittente, oggetto, testo e allegati. & R1-F-O & NI \\
+  TS-2 & Verifica che gli allegati PDF e immagine di un'e-mail siano acquisiti e associati alla richiesta. & R2-F-O & NI \\
+  TS-3 & Verifica che una richiesta con allegato non supportato o non leggibile sia marcata come non riuscita e l'anomalia sia registrata nei log. & R3-F-O & NI \\
+  TS-4 & Verifica che i messaggi vocali di un canale WhatsApp configurato siano acquisiti insieme al numero del mittente. & R4-F-O & NI \\
+  TS-5 & Verifica che i messaggi testuali e le immagini ricevuti su WhatsApp siano acquisiti come richieste. & R5-F-D & NI \\
+  TS-6 & Verifica che i nuovi file depositati in una cartella del filesystem monitorata siano acquisiti come richieste. & R6-F-D & NI \\
+  TS-7 & Verifica che un errore di accesso a un canale sia registrato nei log e il monitoraggio riprenda al ciclo successivo senza perdere le richieste già acquisite. & R7-F-O & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 2 — Filtro di sicurezza in ingresso}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 2 — Filtro di sicurezza in ingresso}\label{tab:ts-macroarea-2}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-8 & Verifica che il mittente sia identificato confrontando indirizzo e-mail o numero di telefono con l'anagrafica. & R8-F-O & NI \\
+  TS-9 & Verifica che le richieste di mittenti non presenti in anagrafica siano bloccate e l'evento sia registrato nei log. & R9-F-O & NI \\
+  TS-10 & Verifica che l'autorizzazione del tenant del mittente sia verificata prima dell'elaborazione. & R10-F-O & NI \\
+  TS-11 & Verifica che le richieste di tenant non autorizzati siano bloccate e l'evento sia registrato nei log. & R11-F-O & NI \\
+  TS-12 & Verifica che i dati di ciascun tenant non siano accessibili né mescolati con quelli di altri tenant. & R12-F-O & NI \\
+  TS-13 & Verifica che le e-mail classificate come spam siano scartate e l'evento sia registrato nei log. & R13-F-O & NI \\
+  TS-14 & Verifica che una richiesta con identificativo di messaggio già acquisito sia scartata come duplicata e registrata nei log. & R14-F-O & NI \\
+  TS-15 & Verifica che nomi, e-mail, telefoni e indirizzi siano anonimizzati prima dell'invio al servizio LLM e ripristinati nei dati inoltrati all'applicativo. & R15-F-O & NI \\
+  TS-16 & Verifica che un errore di anonimizzazione renda la richiesta non riuscita e sia registrato nei log. & R16-F-O & NI \\
+  TS-17 & Verifica che l'anagrafica clienti sia aggiornata tramite elaborazione batch dei dati forniti dall'azienda. & R17-F-O & NI \\
+  TS-18 & Verifica che gli errori di formato o contenuto nell'aggiornamento dell'anagrafica siano segnalati senza alterare l'anagrafica esistente. & R18-F-O & NI \\
+  TS-19 & Verifica che l'anagrafica clienti caricata sia consultabile. & R19-F-D & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 3 — Estrazione dei dati multimodale}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 3 — Estrazione dei dati multimodale}\label{tab:ts-macroarea-3}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-20 & Verifica che un messaggio vocale WhatsApp di durata nell'ordine dei secondi sia trascritto in testo. & R20-F-O & NI \\
+  TS-21 & Verifica che una trascrizione fallita o non intelligibile renda la richiesta non riuscita con anomalia registrata nei log. & R21-F-O & NI \\
+  TS-22 & Verifica che il testo sia estratto tramite OCR dalle immagini allegate e dai documenti scansionati. & R22-F-O & NI \\
+  TS-23 & Verifica che il testo sia estratto da fotografie ricevute come messaggi autonomi. & R23-F-D & NI \\
+  TS-24 & Verifica che un errore di estrazione OCR renda la richiesta non riuscita con anomalia registrata nei log. & R24-F-O & NI \\
+  TS-25 & Verifica che il testo sia estratto dai PDF allegati, ricorrendo all'OCR per quelli scansionati. & R25-F-O & NI \\
+  TS-26 & Verifica che un PDF corrotto, protetto o non leggibile renda la richiesta non riuscita con anomalia registrata nei log. & R26-F-O & NI \\
+  TS-27 & Verifica che i dati ottenuti da OCR siano inviati a un LLM per migliorare la scansione o completare l'estrazione. & R27-F-O & NI \\
+  TS-28 & Verifica che un errore del servizio LLM nel raffinamento sia registrato nei log e i dati dell'estrazione iniziale siano mantenuti. & R28-F-O & NI \\
+  TS-29 & Verifica che l'affidabilità dei dati estratti sia confrontata con la soglia di confidenza parametrizzabile. & R29-F-O & NI \\
+  TS-30 & Verifica che una richiesta con dati sotto soglia o insufficienti sia non riuscita e nei log sia indicato l'elemento non estratto. & R30-F-O & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 4 — Elaborazione semantica e strutturazione}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 4 — Elaborazione semantica e strutturazione}\label{tab:ts-macroarea-4}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-31 & Verifica che l'intenzione principale di un messaggio o documento sia identificata tramite LLM, con priorità agli ordini d'acquisto. & R31-F-O & NI \\
+  TS-32 & Verifica che un errore dell'LLM nella classificazione sia registrato e l'elaborazione sia riprogrammata fino al massimo di tentativi configurato, oltre il quale la richiesta sia non riuscita. & R32-F-O & NI \\
+  TS-33 & Verifica che una richiesta con intenzione non determinabile o non supportata sia non riuscita e registrata nei log. & R33-F-O & NI \\
+  TS-34 & Verifica che sia elaborata una sola intenzione principale e le informazioni secondarie o escluse siano tracciate nei log. & R34-F-O & NI \\
+  TS-35 & Verifica che codici articolo, quantità, dati cliente e dati di spedizione di un ordine d'acquisto siano estratti. & R35-F-O & NI \\
+  TS-36 & Verifica che un errore dell'LLM nell'estrazione delle entità sia registrato e l'elaborazione sia riprogrammata fino al massimo di tentativi configurato, oltre il quale la richiesta sia non riuscita. & R36-F-O & NI \\
+  TS-37 & Verifica che i dati dell'ordine siano organizzati in un template JSON validato rispetto allo schema. & R37-F-O & NI \\
+  TS-38 & Verifica che esistano template JSON per ticket di assistenza, appuntamento, opportunità commerciale e documento contabile. & R38-F-D & NI \\
+  TS-39 & Verifica che una richiesta con payload non conforme allo schema sia non riuscita e i campi non conformi siano registrati nei log. & R39-F-O & NI \\
+  TS-40 & Verifica che le informazioni mancanti imputabili al mittente (ad esempio la quantità) siano rilevate e la richiesta non sia inoltrata ma marcata come non riuscita. & R40-F-O & NI \\
+  TS-41 & Verifica che se i dati di acquisto sono sia nel testo sia in allegato, prevalga il testo e l'allegato sia scartato. & R41-F-O & NI \\
+  TS-42 & Verifica che le discrepanze tra testo del messaggio e allegato siano registrate nei log. & R42-F-O & NI \\
+  TS-43 & Verifica che un messaggio con più richieste distinte sia scomposto in richieste indipendenti, tracciando il messaggio di origine. & R43-F-Op & NI \\
+  TS-44 & Verifica che le descrizioni informali degli articoli siano mappate sui codici articolo del catalogo. & R44-F-D & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 5 — Azioni, integrazione e gestione delle anomalie}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 5 — Azioni, integrazione e gestione delle anomalie}\label{tab:ts-macroarea-5}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-45 & Verifica che azioni di notifica ed esecuzione siano avviate in base all'entità rilevata, secondo le regole configurate. & R45-F-O & NI \\
+  TS-46 & Verifica che una richiesta per cui non esiste alcuna regola applicabile sia non riuscita e l'evento sia registrato nei log. & R46-F-O & NI \\
+  TS-47 & Verifica che i dati strutturati siano inoltrati agli applicativi di destinazione tramite chiamate API REST. & R47-F-O & NI \\
+  TS-48 & Verifica che un errore di invocazione delle API REST sia registrato nei log e la richiesta sia in stato di inoltro fallito. & R48-F-O & NI \\
+  TS-49 & Verifica che una richiesta di ordine validata generi automaticamente l'ordine d'acquisto sul portale B2B senza intervento umano. & R49-F-O & NI \\
+  TS-50 & Verifica che una richiesta di assistenza apra un ticket nell'applicativo di ticketing. & R50-F-D & NI \\
+  TS-51 & Verifica che una richiesta di prenotazione registri un appuntamento nell'applicativo di destinazione. & R51-F-D & NI \\
+  TS-52 & Verifica che una segnalazione registri un'opportunità commerciale nel CRM. & R52-F-D & NI \\
+  TS-53 & Verifica che una richiesta di documento contabile o di fatturazione sia inoltrata all'ERP tramite API REST. & R53-F-D & NI \\
+  TS-54 & Verifica che le e-mail di notifica siano inviate in base alle regole configurate. & R54-F-O & NI \\
+  TS-55 & Verifica che un errore di invio e-mail sia registrato nei log e l'invio sia ritentato fino al massimo di tentativi configurato. & R55-F-O & NI \\
+  TS-56 & Verifica che ogni richiesta non elaborabile con sufficiente affidabilità sia marcata come non riuscita, con motivo ed elemento problematico nei log. & R56-F-O & NI \\
+  TS-57 & Verifica che testo estratto, payload JSON e stato di avanzamento di ogni richiesta siano salvati nel database relazionale. & R57-F-O & NI \\
+  TS-58 & Verifica che un errore di persistenza sia registrato e il salvataggio sia ritentato fino al massimo di tentativi configurato, oltre il quale la richiesta sia non riuscita. & R58-F-O & NI \\
+  TS-59 & Verifica che i file originali allegati (PDF, immagini, audio) siano salvati su disco in forma cifrata e restino utilizzabili per l'inoltro e il debugging. & R59-F-O & NI \\
+  TS-60 & Verifica che esiti, anomalie e azioni eseguite di ogni richiesta siano registrati nei log. & R60-F-O & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 6 — Interfaccia amministrativa e profili di accesso}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 6 — Interfaccia amministrativa e profili di accesso}\label{tab:ts-macroarea-6}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-61 & Verifica che l'accesso all'interfaccia amministrativa sia consentito solo a utenti autenticati. & R61-F-O & NI \\
+  TS-62 & Verifica che il fallimento dell'autenticazione sia segnalato all'utente. & R62-F-O & NI \\
+  TS-63 & Verifica che l'utente autenticato possa terminare la propria sessione con il logout. & R63-F-O & NI \\
+  TS-64 & Verifica che siano previsti i tre profili di accesso Amministratore, Gestore e Utente in sola lettura. & R64-F-O & NI \\
+  TS-65 & Verifica che le funzionalità disponibili a ciascun utente siano limitate in base al profilo di accesso. & R65-F-O & NI \\
+  TS-66 & Verifica che l'Amministratore possa creare un utente e assegnargli un profilo di accesso. & R66-F-O & NI \\
+  TS-67 & Verifica che l'Amministratore possa modificare il profilo di accesso di un utente. & R67-F-O & NI \\
+  TS-68 & Verifica che l'Amministratore possa rimuovere un utente. & R68-F-O & NI \\
+  TS-69 & Verifica che gli errori nella gestione degli utenti (identificativo già esistente, profilo non valido) siano segnalati. & R69-F-O & NI \\
+  TS-70 & Verifica che i canali di ingresso configurati e il loro stato siano visualizzabili. & R70-F-O & NI \\
+  TS-71 & Verifica che l'Amministratore possa configurare un nuovo canale di ingresso. & R71-F-O & NI \\
+  TS-72 & Verifica che l'Amministratore possa modificare i parametri di un canale di ingresso. & R72-F-O & NI \\
+  TS-73 & Verifica che l'Amministratore possa rimuovere un canale di ingresso. & R73-F-O & NI \\
+  TS-74 & Verifica che l'Amministratore possa attivare e disattivare un canale di ingresso. & R74-F-O & NI \\
+  TS-75 & Verifica che gli errori di validazione dei parametri di configurazione siano segnalati senza salvare la configurazione. & R75-F-O & NI \\
+  TS-76 & Verifica che le regole di azione e notifica configurate siano visualizzabili. & R76-F-O & NI \\
+  TS-77 & Verifica che il Gestore possa creare regole che associano a una tipologia di richiesta un'azione API REST o e-mail. & R77-F-O & NI \\
+  TS-78 & Verifica che il Gestore possa modificare una regola di azione o notifica. & R78-F-O & NI \\
+  TS-79 & Verifica che il Gestore possa eliminare una regola di azione o notifica. & R79-F-O & NI \\
+  TS-80 & Verifica che l'Amministratore possa configurare gli applicativi di destinazione (indirizzo API, credenziali, tipo). & R80-F-O & NI \\
+  TS-81 & Verifica che l'Amministratore possa configurare e sostituire il modello LLM indicando endpoint compatibile OpenAI e nome del modello. & R81-F-O & NI \\
+  TS-82 & Verifica che l'Amministratore possa configurare i parametri del servizio di posta in uscita. & R82-F-O & NI \\
+  TS-83 & Verifica che l'Amministratore possa impostare il valore della soglia di confidenza. & R83-F-O & NI \\
+  TS-84 & Verifica che lo storico dei log sia consultabile tramite la dashboard di monitoraggio. & R84-F-O & NI \\
+  TS-85 & Verifica che gli errori nel recupero dello storico dei log siano segnalati. & R85-F-O & NI \\
+  TS-86 & Verifica che lo storico dei log sia filtrabile per periodo, canale, tenant, tipologia ed esito. & R86-F-D & NI \\
+  TS-87 & Verifica che le richieste persistite e il loro stato di avanzamento, incluse quelle non riuscite, siano consultabili. & R87-F-O & NI \\
+  TS-88 & Verifica che il dettaglio di una richiesta mostri testo estratto, payload, stato, azioni eseguite e anomalie registrate. & R88-F-O & NI \\
+  TS-89 & Verifica che gli allegati originali conservati siano consultabili a fini di verifica e debugging. & R89-F-D & NI \\
+  TS-90 & Verifica che il Gestore possa ritentare l'inoltro di una richiesta in stato di inoltro fallito. & R90-F-D & NI \\
+  TS-91 & Verifica che l'Amministratore possa eliminare le richieste persistite gestendo la persistenza locale dei dati. & R91-F-O & NI \\
+  TS-92 & Verifica che gli errori nell'eliminazione dei dati persistiti siano segnalati. & R92-F-O & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 7 — Funzionalità opzionali ed estensioni}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: Macroarea 7 — Funzionalità opzionali ed estensioni}\label{tab:ts-macroarea-7}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-93 & Verifica che una richiesta non riuscita possa essere instradata nella coda di revisione umana con motivo ed elemento problematico. & R93-F-Op & NI \\
+  TS-94 & Verifica che la coda delle richieste in revisione umana sia visualizzabile. & R94-F-Op & NI \\
+  TS-95 & Verifica che per ogni richiesta in revisione siano mostrati il motivo dell'anomalia e l'elemento segnalato. & R95-F-Op & NI \\
+  TS-96 & Verifica che i dati di una richiesta in revisione possano essere corretti o completati. & R96-F-Op & NI \\
+  TS-97 & Verifica che una richiesta revisionata possa essere approvata e ne parta l'inoltro automatico. & R97-F-Op & NI \\
+  TS-98 & Verifica che una richiesta in revisione possa essere scartata tracciandone il motivo. & R98-F-Op & NI \\
+  TS-99 & Verifica che la dashboard analitica mostri una visualizzazione sintetica dei flussi di lavoro. & R99-F-Op & NI \\
+  TS-100 & Verifica che la dashboard analitica mostri lo stato delle notifiche. & R100-F-Op & NI \\
+  TS-101 & Verifica che la dashboard analitica mostri le azioni eseguite verso gli applicativi. & R101-F-Op & NI \\
+  TS-102 & Verifica che gli errori di caricamento della dashboard analitica siano segnalati. & R102-F-Op & NI \\
+  TS-103 & Verifica che al mittente sia inviato un messaggio di conferma di ricezione, tramite e-mail o messaggio in base al canale. & R103-F-Op & NI \\
+  TS-104 & Verifica che al mittente sia inviato un messaggio in caso di errore nella ricezione della richiesta. & R104-F-Op & NI \\
+  TS-105 & Verifica che gli errori di invio delle risposte al mittente siano registrati nei log. & R105-F-Op & NI \\
+  TS-106 & Verifica che il mittente sia contattato direttamente via e-mail quando la mancanza di informazioni è a lui imputabile. & R106-F-Op & NI \\
+  TS-107 & Verifica che registrazioni vocali e trascrizioni di meeting con il cliente siano acquisite. & R107-F-Op & NI \\
+  TS-108 & Verifica che ordini, ticket e richieste di assistenza siano estratti dai meeting tramite contestualizzazione complessiva. & R108-F-Op & NI \\
+  TS-109 & Verifica che gli errori di acquisizione e di elaborazione dei meeting siano registrati nei log. & R109-F-Op & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Requisiti prestazionali}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di sistema: requisiti prestazionali}\label{tab:ts-prestazionali}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Requisito} & \textbf{Stato} \\ \hline
+  \endhead
+  TS-110 & Verifica che il sistema gestisca in modo asincrono almeno 100 richieste concorrenti. & R1-P-O & NI \\
+  TS-111 & Verifica che il sistema tolleri tempi di elaborazione di minuti, mezz'ora o più ore per singola richiesta, senza perdere né scartare richieste. & R2-P-O & NI \\
+  TS-112 & Verifica che il sistema elabori messaggi vocali WhatsApp di durata nell'ordine dei secondi. & R3-P-O & NI \\
+  \hline
+\end{longtable}
+
 
 \subsection{Verifica dei requisiti di qualità e di vincolo}
-% TODO: per ogni requisito di qualità e di vincolo, come viene verificato
-% (ispezione, test, metrica).
+
+I requisiti di qualità e di vincolo non sono verificabili con un test funzionale
+e vengono quindi verificati con uno dei seguenti metodi:
+\begin{itemize}
+  \item \textbf{Ispezione}: lettura e controllo diretto di documenti o artefatti;
+  \item \textbf{Test}: esecuzione di una prova con esito misurabile;
+  \item \textbf{Metrica}: confronto di un valore misurato con la soglia definita nelle
+        sezioni sulla qualità di processo e di prodotto.
+\end{itemize}
+
+\begin{longtable}{p{0.12\textwidth} p{0.43\textwidth} p{0.33\textwidth}}
+  \caption{Metodo di verifica dei requisiti di qualità e di vincolo}\label{tab:verifica-qualita}\\
+  \hline
+  \textbf{Requisito} & \textbf{Descrizione} & \textbf{Metodo di verifica} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Requisito} & \textbf{Descrizione} & \textbf{Metodo di verifica} \\
+  \hline
+  \endhead
+  R1-Q-O & Test di unità e di integrazione dell'intera pipeline end-to-end & Ispezione dei test e metrica di copertura \\
+  R2-Q-O & Architettura modulare, estendibile con nuovi canali e funzionalità & Ispezione dell'architettura nella Specifica Tecnica \\
+  R3-Q-O & Architettura scalabile secondo il requisito R1-P-O & Test (vedi TS-110) \\
+  R4-Q-O & Affidabilità del processo prioritaria sulla velocità & Test (vedi TS-111) e ispezione \\
+  R5-Q-O & Configurazioni esternalizzate (JSON o YAML) & Ispezione dei file di configurazione \\
+  R6-Q-O & Sostituzione a caldo del modello LLM senza modificare la logica & Test: cambio del modello ed esecuzione della pipeline \\
+  R7-Q-O & Conformità al GDPR (security by default e by design) & Ispezione con checklist, test su anonimizzazione e cifratura \\
+  R8-Q-O & Documentazione prevista dal progetto & Ispezione dei documenti consegnati \\
+  R9-Q-O & Codice gestito con sistema di versionamento & Ispezione della repository \\
+  R10-Q-O & Test basati sul dataset MOCK della proponente & Ispezione dei casi di test \\
+  R11-Q-O & Registrazioni audio di prova prodotte dal gruppo & Ispezione del dataset audio \\
+  R12-Q-D & Tasso di errore sulle parole (WER) non superiore al 15\% & Metrica: WER sul dataset audio con rumore di fondo \\
+  R1-V-O & Motore di elaborazione in Java con Spring Boot & Ispezione del codice e della configurazione di build \\
+  R2-V-O & Interfaccia amministrativa web con Angular e TypeScript & Ispezione del codice \\
+  R3-V-O & Persistenza su database relazionale & Ispezione dello schema e della configurazione \\
+  R4-V-D & DBMS scelto tra SQLite, MariaDB, PostgreSQL & Ispezione della configurazione \\
+  R5-V-O & Interazione con gli LLM tramite interfaccia compatibile OpenAI & Test di integrazione e ispezione \\
+  R6-V-O & Modelli a pesi aperti eseguiti in locale & Ispezione e test di esecuzione senza servizi cloud \\
+  R7-V-O & Orchestrazione dei modelli con LangChain4j & Ispezione delle dipendenze e del codice \\
+  R8-V-O & Pipeline modulare event-driven con scheduler real-time multi-canale & Ispezione dell'architettura \\
+  R9-V-O & Template JSON definito come estensione delle API aziendali & Ispezione dello schema rispetto alle API fornite \\
+  R10-V-O & Integrazione verificata su mock e API della proponente & Test di integrazione sui mock \\
+  R11-V-D & Strumenti consigliati per trascrizione audio e OCR & Ispezione delle dipendenze \\
+  \hline
+\end{longtable}
 
 \subsection{Test di accettazione}
-% TODO: un test TA-n per ogni caso d'uso di primo livello.
-% Tabella Codice | Descrizione | Caso d'uso | Stato.
+
+I test di accettazione verificano che il prodotto soddisfi le aspettative della
+proponente. Ogni caso d'uso di primo livello (UC 1--UC 70) ha un test, identificato dal
+codice \textbf{TA-n}, dove \texttt{n} coincide con il numero del caso d'uso. Ogni test
+verifica lo scenario principale del caso d'uso indicato: la descrizione riporta il titolo
+del caso d'uso, mentre le estensioni e le inclusioni (UC N.k) sono coperte dai test di
+sistema. A differenza dei livelli precedenti, l'esito non è una verifica interna del gruppo
+ma una validazione condivisa con la proponente.
+% TODO: confermare con il Regolamento del Progetto Didattico come va formalizzata
+% l'accettazione (es. demo con conferma scritta o dichiarazione a verbale esterno).
+
+\subsubsection{Macroarea 1 — Acquisizione delle richieste dai canali}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 1 — Acquisizione delle richieste dai canali}\label{tab:ta-macroarea-1}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-1 & Verifica che l'attore possa eseguire con successo: acquisizione e-mail dalla casella monitorata & UC 1 & NI \\
+  TA-2 & Verifica che l'attore possa eseguire con successo: acquisizione messaggio vocale WhatsApp & UC 2 & NI \\
+  TA-3 & Verifica che l'attore possa eseguire con successo: acquisizione messaggio testuale WhatsApp & UC 3 & NI \\
+  TA-4 & Verifica che l'attore possa eseguire con successo: acquisizione immagine WhatsApp & UC 4 & NI \\
+  TA-5 & Verifica che l'attore possa eseguire con successo: acquisizione file da cartella del filesystem & UC 5 & NI \\
+  TA-6 & Verifica che l'attore possa eseguire con successo: gestione errore di accesso al canale & UC 6 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 2 — Filtro di sicurezza in ingresso}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 2 — Filtro di sicurezza in ingresso}\label{tab:ta-macroarea-2}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-7 & Verifica che l'attore possa eseguire con successo: identificazione del mittente & UC 7 & NI \\
+  TA-8 & Verifica che l'attore possa eseguire con successo: verifica dell'autorizzazione del tenant & UC 8 & NI \\
+  TA-9 & Verifica che l'attore possa eseguire con successo: controllo anti-spam delle e-mail & UC 9 & NI \\
+  TA-10 & Verifica che l'attore possa eseguire con successo: rilevamento delle richieste duplicate & UC 10 & NI \\
+  TA-11 & Verifica che l'attore possa eseguire con successo: anonimizzazione delle informazioni private & UC 11 & NI \\
+  TA-12 & Verifica che l'attore possa eseguire con successo: aggiornamento dell'anagrafica clienti tramite elaborazione batch & UC 12 & NI \\
+  TA-13 & Verifica che l'attore possa eseguire con successo: consultazione dell'anagrafica clienti & UC 13 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 3 — Estrazione dei dati multimodale}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 3 — Estrazione dei dati multimodale}\label{tab:ta-macroarea-3}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-14 & Verifica che l'attore possa eseguire con successo: trascrizione del messaggio vocale & UC 14 & NI \\
+  TA-15 & Verifica che l'attore possa eseguire con successo: estrazione del testo da immagine allegata & UC 15 & NI \\
+  TA-16 & Verifica che l'attore possa eseguire con successo: estrazione del testo da fotografia ricevuta come messaggio autonomo & UC 16 & NI \\
+  TA-17 & Verifica che l'attore possa eseguire con successo: estrazione del testo da allegato PDF & UC 17 & NI \\
+  TA-18 & Verifica che l'attore possa eseguire con successo: raffinamento dell'estrazione tramite LLM & UC 18 & NI \\
+  TA-19 & Verifica che l'attore possa eseguire con successo: valutazione dell'affidabilità rispetto alla soglia di confidenza & UC 19 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 4 — Elaborazione semantica e strutturazione}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 4 — Elaborazione semantica e strutturazione}\label{tab:ta-macroarea-4}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-20 & Verifica che l'attore possa eseguire con successo: identificazione dell'intenzione principale & UC 20 & NI \\
+  TA-21 & Verifica che l'attore possa eseguire con successo: estrazione delle entità dell'ordine d'acquisto & UC 21 & NI \\
+  TA-22 & Verifica che l'attore possa eseguire con successo: strutturazione dei dati dell'ordine in template JSON & UC 22 & NI \\
+  TA-23 & Verifica che l'attore possa eseguire con successo: strutturazione in template JSON per altre tipologie di richiesta & UC 23 & NI \\
+  TA-24 & Verifica che l'attore possa eseguire con successo: applicazione della priorità al testo del messaggio & UC 24 & NI \\
+  TA-25 & Verifica che l'attore possa eseguire con successo: scomposizione di un messaggio in richieste indipendenti & UC 25 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 5 — Azioni, integrazione e gestione delle anomalie}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 5 — Azioni, integrazione e gestione delle anomalie}\label{tab:ta-macroarea-5}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-26 & Verifica che l'attore possa eseguire con successo: avvio automatico di azioni secondo le regole configurate & UC 26 & NI \\
+  TA-27 & Verifica che l'attore possa eseguire con successo: inoltro dei dati strutturati agli applicativi tramite API REST & UC 27 & NI \\
+  TA-28 & Verifica che l'attore possa eseguire con successo: creazione automatica dell'ordine d'acquisto sul portale B2B & UC 28 & NI \\
+  TA-29 & Verifica che l'attore possa eseguire con successo: apertura automatica di un ticket di assistenza & UC 29 & NI \\
+  TA-30 & Verifica che l'attore possa eseguire con successo: registrazione automatica di un appuntamento & UC 30 & NI \\
+  TA-31 & Verifica che l'attore possa eseguire con successo: registrazione automatica di un'opportunità commerciale nel CRM & UC 31 & NI \\
+  TA-32 & Verifica che l'attore possa eseguire con successo: inoltro all'ERP di una richiesta di documento contabile & UC 32 & NI \\
+  TA-33 & Verifica che l'attore possa eseguire con successo: invio automatico di e-mail di notifica & UC 33 & NI \\
+  TA-34 & Verifica che l'attore possa eseguire con successo: marcatura della richiesta come non riuscita & UC 34 & NI \\
+  TA-35 & Verifica che l'attore possa eseguire con successo: persistenza di testo estratto, payload e stato della richiesta & UC 35 & NI \\
+  TA-36 & Verifica che l'attore possa eseguire con successo: cifratura e salvataggio dei file originali allegati & UC 36 & NI \\
+  TA-37 & Verifica che l'attore possa eseguire con successo: registrazione degli eventi della pipeline nei log & UC 37 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 6 — Interfaccia amministrativa e profili di accesso}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 6 — Interfaccia amministrativa e profili di accesso}\label{tab:ta-macroarea-6}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-38 & Verifica che l'attore possa eseguire con successo: autenticazione utente & UC 38 & NI \\
+  TA-39 & Verifica che l'attore possa eseguire con successo: logout utente & UC 39 & NI \\
+  TA-40 & Verifica che l'attore possa eseguire con successo: creazione di un utente con profilo di accesso & UC 40 & NI \\
+  TA-41 & Verifica che l'attore possa eseguire con successo: modifica del profilo di accesso di un utente & UC 41 & NI \\
+  TA-42 & Verifica che l'attore possa eseguire con successo: rimozione di un utente & UC 42 & NI \\
+  TA-43 & Verifica che l'attore possa eseguire con successo: visualizzazione dei canali di ingresso e del loro stato & UC 43 & NI \\
+  TA-44 & Verifica che l'attore possa eseguire con successo: configurazione di un nuovo canale di ingresso & UC 44 & NI \\
+  TA-45 & Verifica che l'attore possa eseguire con successo: modifica dei parametri di un canale di ingresso & UC 45 & NI \\
+  TA-46 & Verifica che l'attore possa eseguire con successo: rimozione di un canale di ingresso & UC 46 & NI \\
+  TA-47 & Verifica che l'attore possa eseguire con successo: attivazione di un canale di ingresso & UC 47 & NI \\
+  TA-48 & Verifica che l'attore possa eseguire con successo: disattivazione di un canale di ingresso & UC 48 & NI \\
+  TA-49 & Verifica che l'attore possa eseguire con successo: visualizzazione delle regole di azione e notifica & UC 49 & NI \\
+  TA-50 & Verifica che l'attore possa eseguire con successo: creazione di una regola di azione o notifica & UC 50 & NI \\
+  TA-51 & Verifica che l'attore possa eseguire con successo: modifica di una regola di azione o notifica & UC 51 & NI \\
+  TA-52 & Verifica che l'attore possa eseguire con successo: eliminazione di una regola di azione o notifica & UC 52 & NI \\
+  TA-53 & Verifica che l'attore possa eseguire con successo: configurazione degli applicativi aziendali di destinazione & UC 53 & NI \\
+  TA-54 & Verifica che l'attore possa eseguire con successo: configurazione e sostituzione del modello LLM & UC 54 & NI \\
+  TA-55 & Verifica che l'attore possa eseguire con successo: configurazione della posta in uscita & UC 55 & NI \\
+  TA-56 & Verifica che l'attore possa eseguire con successo: impostazione della soglia di confidenza & UC 56 & NI \\
+  TA-57 & Verifica che l'attore possa eseguire con successo: consultazione dello storico dei log & UC 57 & NI \\
+  TA-58 & Verifica che l'attore possa eseguire con successo: consultazione delle richieste persistite e del loro stato & UC 58 & NI \\
+  TA-59 & Verifica che l'attore possa eseguire con successo: ritentativo dell'inoltro di una richiesta & UC 59 & NI \\
+  TA-60 & Verifica che l'attore possa eseguire con successo: eliminazione delle richieste persistite & UC 60 & NI \\
+  \hline
+\end{longtable}
+
+\subsubsection{Macroarea 7 — Funzionalità opzionali ed estensioni}
+
+\begin{longtable}{p{0.10\textwidth} p{0.52\textwidth} p{0.17\textwidth} p{0.08\textwidth}}
+  \caption{Test di accettazione: Macroarea 7 — Funzionalità opzionali ed estensioni}\label{tab:ta-macroarea-7}\\
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endfirsthead
+  \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Caso d'uso} & \textbf{Stato} \\ \hline
+  \endhead
+  TA-61 & Verifica che l'attore possa eseguire con successo: instradamento di una richiesta non riuscita nella coda di revisione umana & UC 61 & NI \\
+  TA-62 & Verifica che l'attore possa eseguire con successo: visualizzazione della coda di revisione umana & UC 62 & NI \\
+  TA-63 & Verifica che l'attore possa eseguire con successo: correzione o completamento dei dati di una richiesta in revisione & UC 63 & NI \\
+  TA-64 & Verifica che l'attore possa eseguire con successo: approvazione di una richiesta revisionata & UC 64 & NI \\
+  TA-65 & Verifica che l'attore possa eseguire con successo: scarto di una richiesta in revisione & UC 65 & NI \\
+  TA-66 & Verifica che l'attore possa eseguire con successo: visualizzazione della dashboard analitica & UC 66 & NI \\
+  TA-67 & Verifica che l'attore possa eseguire con successo: invio al mittente della conferma di ricezione & UC 67 & NI \\
+  TA-68 & Verifica che l'attore possa eseguire con successo: invio al mittente di un messaggio di errore di ricezione & UC 68 & NI \\
+  TA-69 & Verifica che l'attore possa eseguire con successo: acquisizione di registrazioni e trascrizioni di meeting & UC 69 & NI \\
+  TA-70 & Verifica che l'attore possa eseguire con successo: estrazione di richieste dai meeting & UC 70 & NI \\
+  \hline
+\end{longtable}
