@@ -1,288 +1,111 @@
-\usepackage{float}
-\section{Qualità di prodotto}
+\section{Miglioramento continuo}\label{sec:miglioramento}
 
-\subsection{Modello di qualità}
+Il gruppo adotta un processo di miglioramento continuo con l'obiettivo di individuare
+tempestivamente eventuali criticità nello svolgimento del progetto e definire
+azioni correttive volte a prevenirne il ripetersi nelle sprint successive.
 
-Per valutare la qualità del prodotto AIRA, il gruppo fa riferimento al modello
-di qualità definito dallo standard ISO/IEC 25010, selezionando le caratteristiche
-ritenute maggiormente rilevanti in relazione alle funzionalità e agli obiettivi
-del sistema.
+A tale scopo, al termine di ogni sprint viene prevista una retrospettiva durante
+la quale i membri del gruppo analizzano l'andamento delle attività, valutano
+l'efficacia degli strumenti e delle modalità organizzative adottate e individuano
+gli aspetti che necessitano di miglioramenti.
 
-AIRA è una piattaforma per l'automazione della gestione delle richieste
-attraverso tecnologie di intelligenza artificiale. Il sistema acquisisce
-informazioni provenienti da diversi canali, ne analizza il contenuto e gli
-eventuali allegati, estrae i dati rilevanti e avvia le azioni previste mediante
-l'integrazione con sistemi esterni. Considerata la natura del prodotto, il
-gruppo individua le seguenti caratteristiche qualitative:
+Il processo di miglioramento continuo si basa sul ciclo PDCA (Plan-Do-Check-Act),
+articolato nelle seguenti fasi:
 
 \begin{itemize}
-    \item \textbf{Adeguatezza funzionale:} il sistema deve fornire le
-    funzionalità necessarie per acquisire le richieste, interpretarne il
-    contenuto, estrarre le informazioni rilevanti e attivare le azioni
-    previste. La qualità viene valutata in relazione alla completezza e alla
-    correttezza delle funzionalità rispetto ai requisiti individuati
-    nell'Analisi dei Requisiti;
-
-    \item \textbf{Affidabilità:} il sistema deve essere in grado di gestire
-    correttamente le richieste anche in presenza di errori durante
-    l'elaborazione, l'accesso agli allegati o la comunicazione con i servizi
-    esterni. È inoltre importante che eventuali malfunzionamenti non
-    compromettano la gestione delle richieste successive;
-
-    \item \textbf{Efficienza prestazionale:} il sistema deve elaborare le
-    richieste e i relativi allegati in tempi adeguati, considerando anche
-    l'interazione con i servizi esterni e i modelli di intelligenza
-    artificiale. Particolare attenzione viene dedicata ai tempi di
-    elaborazione e alla gestione delle risorse impiegate;
-
-    \item \textbf{Usabilità:} l'interfaccia amministrativa deve consentire
-    agli utenti autorizzati di configurare e monitorare il sistema in modo
-    semplice e comprensibile. Le informazioni presentate devono essere
-    organizzate chiaramente e le operazioni principali devono risultare
-    facilmente individuabili;
-
-    \item \textbf{Sicurezza:} il sistema deve proteggere le informazioni
-    trattate e garantire che i dati appartenenti a tenant differenti
-    rimangano isolati. L'accesso alle funzionalità e alle informazioni deve
-    avvenire nel rispetto delle autorizzazioni previste;
-
-    \item \textbf{Manutenibilità:} l'architettura del sistema deve favorire
-    la modifica e l'estensione delle funzionalità, agevolando l'integrazione
-    di nuovi canali di acquisizione, servizi esterni e componenti di
-    elaborazione;
-
-    \item \textbf{Compatibilità:} il sistema deve poter interagire
-    correttamente con i canali di comunicazione e con i sistemi esterni
-    previsti, attraverso le interfacce e i meccanismi di integrazione
-    definiti per il progetto.
+    \item \textbf{Plan:} vengono individuati i problemi riscontrati e pianificate
+    le azioni correttive da intraprendere, definendo le responsabilità e gli
+    obiettivi da raggiungere;
+    
+    \item \textbf{Do:} le azioni pianificate vengono applicate durante lo
+    svolgimento delle attività della sprint successiva;
+    
+    \item \textbf{Check:} al termine della sprint viene verificata l'efficacia
+    delle azioni intraprese, anche attraverso l'analisi delle metriche di
+    processo e di prodotto;
+    
+    \item \textbf{Act:} sulla base delle verifiche effettuate, il gruppo decide
+    se mantenere le soluzioni adottate, modificarle oppure individuare
+    ulteriori interventi.
 \end{itemize}
 
-Le caratteristiche individuate vengono collegate ai requisiti dell'Analisi
-dei Requisiti, in modo da garantire la tracciabilità tra gli obiettivi
-qualitativi e le funzionalità richieste per il prodotto.
+Le decisioni emerse durante le retrospettive vengono registrate nella
+documentazione di progetto, in modo da mantenere traccia delle problematiche
+individuate, delle azioni concordate e dei relativi esiti. Questo consente di
+verificare nel tempo l'effettiva applicazione dei miglioramenti e di garantire
+continuità tra le diverse sprint.
 
-% TODO: integrare il collegamento puntuale tra le caratteristiche ISO/IEC
-% 25010 e gli identificativi dei requisiti dell'Analisi dei Requisiti.
-% Per ciascuna caratteristica riportare i codici dei requisiti pertinenti,
-% evitando di introdurre identificativi non presenti nel documento.
+\subsection{Problemi riscontrati e azioni correttive}
 
-\subsection{Metriche di qualità di prodotto}
-\label{sec:metriche-prodotto}
+Le problematiche individuate durante le attività di progetto vengono analizzate
+dal gruppo e associate, ove possibile, a una o più metriche di qualità. In questo
+modo è possibile monitorare l'impatto delle azioni correttive attraverso il
+confronto dei valori rilevati nelle sprint successive.
 
-Per valutare quantitativamente la qualità del prodotto vengono definite
-specifiche metriche (MPD), associate alle caratteristiche qualitative
-individuate nel modello precedente.
+La seguente tabella riporta le principali tipologie di criticità che il gruppo
+intende monitorare e le relative azioni correttive previste. Le problematiche
+elencate costituiscono casistiche di riferimento e non implicano necessariamente
+che si siano già verificate durante il progetto.
 
-Le metriche considerate riguardano sia la qualità della documentazione
-prodotta sia il grado di soddisfacimento dei requisiti. Le prime possono
-essere rilevate durante le attività di progetto, mentre le seconde richiedono
-la disponibilità di funzionalità implementate e verificabili.
-
-In una fase successiva, con la disponibilità di una versione funzionante
-del sistema, potranno essere introdotte ulteriori metriche per valutare
-aspetti specifici del software, quali l'accuratezza dell'estrazione delle
-informazioni, l'affidabilità dell'elaborazione e la copertura dei test.
-
-\subsubsection{Definizione delle metriche}
-
-Di seguito vengono descritte le metriche individuate per la valutazione
-della qualità del prodotto.
-
-\paragraph{MPD-1: Indice di Gulpease}
-
-Questa metrica misura la leggibilità dei documenti redatti in lingua italiana,
-attraverso una formula che considera il numero di frasi, parole e lettere
-presenti nel testo. Il valore ottenuto è compreso tra 1 e 100: valori più
-elevati indicano una maggiore facilità di lettura.
-
-La formula utilizzata è:
-
-\[
-IG = 89 + \frac{300 \cdot F - 10 \cdot L}{P}
-\]
-
-dove:
-\begin{itemize}
-    \item $F$ rappresenta il numero di frasi;
-    \item $L$ rappresenta il numero di lettere;
-    \item $P$ rappresenta il numero di parole.
-\end{itemize}
-
-La metrica viene applicata alla documentazione prodotta dal gruppo, al fine
-di verificarne la comprensibilità e l'accessibilità.
-
-\paragraph{MPD-2: Errori ortografici}
-
-Questa metrica indica il numero di errori ortografici e grammaticali
-individuati nella documentazione di progetto. La verifica viene effettuata
-attraverso strumenti di controllo automatico e successive revisioni manuali,
-con l'obiettivo di ridurre gli errori e mantenere uniformità nella redazione
-dei documenti.
-
-\paragraph{MPD-3: Requisiti obbligatori soddisfatti}
-
-Questa metrica misura la percentuale di requisiti obbligatori effettivamente
-soddisfatti dal prodotto rispetto al totale dei requisiti obbligatori
-individuati nell'Analisi dei Requisiti.
-
-La formula utilizzata è:
-
-\[
-MPD\text{-}3 =
-\frac{\text{Numero di requisiti obbligatori soddisfatti}}
-{\text{Numero totale di requisiti obbligatori}}
-\cdot 100
-\]
-
-Il valore atteso è pari al 100\%, poiché tutti i requisiti obbligatori
-devono essere soddisfatti.
-
-\paragraph{MPD-4: Requisiti desiderabili soddisfatti}
-
-Questa metrica misura la percentuale di requisiti desiderabili soddisfatti
-rispetto al numero totale di requisiti desiderabili individuati
-nell'Analisi dei Requisiti.
-
-La formula utilizzata è:
-
-\[
-MPD\text{-}4 =
-\frac{\text{Numero di requisiti desiderabili soddisfatti}}
-{\text{Numero totale di requisiti desiderabili}}
-\cdot 100
-\]
-
-Il raggiungimento del 100\% rappresenta l'obiettivo ottimale. Il valore
-accettabile è fissato allo 0\%, in quanto il mancato soddisfacimento dei
-requisiti desiderabili non compromette il rispetto delle funzionalità
-obbligatorie del sistema.
-
-\paragraph{MPD-5: Requisiti opzionali soddisfatti}
-
-Questa metrica misura la percentuale di requisiti opzionali soddisfatti
-rispetto al numero totale di requisiti opzionali individuati
-nell'Analisi dei Requisiti.
-
-La formula utilizzata è:
-
-\[
-MPD\text{-}5 =
-\frac{\text{Numero di requisiti opzionali soddisfatti}}
-{\text{Numero totale di requisiti opzionali}}
-\cdot 100
-\]
-
-Anche in questo caso, il raggiungimento del 100\% rappresenta l'obiettivo
-ottimale, mentre il valore accettabile è fissato allo 0\%, poiché tali
-requisiti non costituiscono funzionalità indispensabili per il prodotto.
-
-\subsubsection{Valori di riferimento}
-
-Per ciascuna metrica vengono definiti un valore minimo accettabile e, ove
-previsto, un valore ottimale. Tali valori costituiscono i riferimenti per
-la valutazione della qualità del prodotto.
-
-La Tabella~\ref{tab:metriche-prodotto} riassume le metriche individuate e
-le relative soglie.
-
-\begin{table}[H]
+\begin{table}[h!]
     \centering
-    \small
-    \begin{tabular}{|c|p{6cm}|c|c|}
+    \begin{tabular}{|p{4cm}|p{7cm}|p{3cm}|}
         \hline
-        \textbf{Codice} & \textbf{Metrica} &
-        \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+        \textbf{Problema} & \textbf{Azione correttiva} & \textbf{Metrica collegata} \\
         \hline
-        MPD-1 & Indice di Gulpease & $\geq 40$ & $\geq 60$ \\
+        Stime delle attività poco accurate
+        & Confrontare le stime iniziali con i consuntivi delle sprint precedenti
+        e utilizzare i dati raccolti per migliorare la pianificazione delle attività.
+        & MPC-1, MPC-2 \\
         \hline
-        MPD-2 & Errori ortografici & $\leq 5$ & $0$ \\
+        Difficoltà nel coordinamento e nella comunicazione tra i membri
+        & Organizzare momenti di confronto periodici e rendere più esplicita
+        l'assegnazione delle responsabilità.
+        & MPC-2 \\
         \hline
-        MPD-3 & Requisiti obbligatori soddisfatti & $100\%$ & $100\%$ \\
+        Conoscenza insufficiente delle tecnologie adottate
+        & Approfondire preventivamente le tecnologie e favorire la condivisione
+        delle conoscenze attraverso attività di confronto e collaborazione.
+        & MPC-2 \\
         \hline
-        MPD-4 & Requisiti desiderabili soddisfatti & $0\%$ & $100\%$ \\
+        Attività pianificate troppo ampie o difficili da monitorare
+        & Suddividere le attività in compiti più piccoli, verificabili e
+        caratterizzati da obiettivi chiari.
+        & MPC-2, MPC-3 \\
         \hline
-        MPD-5 & Requisiti opzionali soddisfatti & $0\%$ & $100\%$ \\
+        Errori e non conformità nella documentazione
+        & Effettuare verifiche periodiche della documentazione utilizzando
+        checklist condivise e strumenti di controllo automatico.
+        & MPD-1, MPD-2 \\
+        \hline
+        Requisiti non soddisfatti o non correttamente implementati
+        & Verificare periodicamente la tracciabilità tra requisiti e
+        funzionalità implementate, dando priorità ai requisiti obbligatori.
+        & MPD-3, MPD-4, MPD-5 \\
         \hline
     \end{tabular}
-    \caption{Metriche di qualità di prodotto e relativi valori di riferimento}
-    \label{tab:metriche-prodotto}
+    \caption{Problemi potenziali e relative azioni correttive}
+    \label{tab:azioni-correttive}
 \end{table}
-
-Le metriche MPD-1 e MPD-2 possono essere rilevate durante la produzione e
-la verifica della documentazione. Le metriche MPD-3, MPD-4 e MPD-5 potranno
-essere misurate quando saranno disponibili funzionalità implementate e
-verificabili rispetto ai requisiti definiti.
-
-Qualora una categoria di requisiti non sia presente nell'Analisi dei
-Requisiti, la relativa metrica non viene applicata.
-
-\subsubsection{Motivazione delle soglie}
-
-Le soglie definite per le metriche di qualità del prodotto sono state
-individuate considerando gli obiettivi qualitativi del progetto e il livello
-di qualità atteso per gli artefatti prodotti e per il sistema finale.
-
-In particolare:
-
-\begin{itemize}
-    \item \textbf{MPD-1 (Indice di Gulpease):} la soglia minima di 40
-    identifica un livello di leggibilità ritenuto accettabile per la
-    documentazione tecnica. Il valore ottimale di 60 costituisce un
-    obiettivo più ambizioso, volto a rendere i documenti maggiormente
-    comprensibili e accessibili;
-
-    \item \textbf{MPD-2 (Errori ortografici):} viene tollerato un massimo
-    di 5 errori nella documentazione, mentre il valore ottimale è pari a
-    zero. L'assenza di errori contribuisce a garantire chiarezza,
-    professionalità e uniformità nella presentazione degli artefatti;
-
-    \item \textbf{MPD-3 (Requisiti obbligatori soddisfatti):} il valore
-    del 100\% è richiesto sia come soglia accettabile sia come obiettivo
-    ottimale, poiché i requisiti obbligatori rappresentano le funzionalità
-    indispensabili per considerare il prodotto conforme alle esigenze
-    individuate;
-
-    \item \textbf{MPD-4 (Requisiti desiderabili soddisfatti):} il valore
-    accettabile dello 0\% indica che il mancato soddisfacimento di tali
-    requisiti non compromette la conformità rispetto alle funzionalità
-    obbligatorie. Il valore ottimale del 100\% rappresenta invece
-    l'obiettivo di completamento di tutte le funzionalità desiderabili;
-
-    \item \textbf{MPD-5 (Requisiti opzionali soddisfatti):} analogamente
-    ai requisiti desiderabili, il valore accettabile è fissato allo 0\%,
-    poiché il loro soddisfacimento non è indispensabile. Il valore
-    ottimale del 100\% rappresenta il completamento di tutte le
-    funzionalità opzionali individuate.
-\end{itemize}
 
 % =====================================================================
 % DA COMPLETARE DOPO LA PoC (PROOF OF CONCEPT)
 %
-% Integrare la sezione con metriche quantitative relative al comportamento
-% del software AIRA, definendo per ciascuna metrica:
-% - codice identificativo e nome;
-% - caratteristica ISO/IEC 25010 di riferimento;
-% - descrizione e modalità di misurazione;
-% - formula di calcolo, se applicabile;
-% - valori accettabili e ottimali, motivandone la scelta.
+% Al termine della PoC, integrare questa sezione con gli elementi emersi
+% dalla sperimentazione, evitando di inserire risultati non ancora verificati.
+% In particolare:
 %
-% Valutare in particolare l'introduzione delle seguenti metriche:
-%
-% - Accuratezza dell'estrazione: percentuale di informazioni estratte
-%   correttamente rispetto a un insieme di dati di riferimento;
-% - Percentuale di test superati: rapporto tra test superati e test
-%   eseguiti, per valutare l'affidabilità delle funzionalità;
-% - Code Coverage: percentuale di codice sorgente coperta dai test;
-% - Tempo di elaborazione: tempo medio necessario per elaborare una
-%   richiesta, considerando anche l'interazione con i servizi AI esterni;
-% - Affidabilità delle integrazioni: percentuale di operazioni completate
-%   correttamente attraverso le API dei sistemi esterni;
-% - Verifica dell'isolamento dei tenant: controllo della corretta
-%   separazione dei dati e delle informazioni appartenenti a tenant
-%   differenti.
-%
-% Le metriche aggiuntive dovranno essere introdotte solo se pertinenti
-% alle funzionalità effettivamente implementate e se sarà possibile
-% raccogliere dati sufficienti per misurarle.
+% - riportare le principali criticità tecniche e organizzative emerse durante
+%   la PoC;
+% - indicare le tecnologie, gli strumenti o le modalità operative che hanno
+%   richiesto modifiche o approfondimenti;
+% - descrivere le azioni correttive effettivamente individuate e le eventuali
+%   modifiche apportate al processo di sviluppo;
+% - aggiornare la tabella dei problemi e delle azioni correttive, distinguendo
+%   le criticità effettivamente riscontrate da quelle soltanto potenziali;
+% - associare, ove possibile, le criticità alle metriche di processo e di
+%   prodotto pertinenti, riportando i valori rilevati e le relative evidenze;
+% - documentare le decisioni prese dal gruppo e gli eventuali miglioramenti
+%   introdotti a seguito della sperimentazione.
 %
 % =====================================================================
