@@ -1,25 +1,32 @@
 \section{Introduzione}
 
 \subsection{Scopo del documento}
-% TODO: a cosa serve il Piano di Qualifica: metriche di processo e di prodotto
-% con le soglie, strategia di verifica e test, cruscotto aggiornato a ogni sprint.
+Il presente documento, denominato \textit{Piano di Qualifica}, definisce la strategia di \textit{Verifica e Validazione} (V\&V) adottata dal gruppo \textbf{13oolean} per l'intero ciclo di vita del progetto. Il suo scopo è stabilire formali obiettivi qualitativi e quantitativi per i processi interni (qualità di processo) e per i prodotti realizzati (qualità di prodotto), definendone le relative metriche e soglie di accettabilità ed ottimalità. A questo fine, il documento delinea le liste di controllo (\textit{checklist}) per la revisione documentale, la pianificazione ed esecuzione dei test (unitari, di integrazione, di sistema e di accettazione) e la struttura del cruscotto di valutazione. Il \textit{Piano di Qualifica} viene aggiornato ad ogni \textit{Sprint} per monitorare le misurazioni e i \textit{trend} di progetto, garantendo il miglioramento continuo e la conformità al capitolato.
 
 \subsection{Scopo del prodotto}
-% TODO: breve descrizione di AIRA, coerente con l'Analisi dei Requisiti.
+Lo scopo del prodotto \textbf{AIRA} (\textit{AI Requests Automation}), relativo al capitolato C0 commissionato da \textbf{Sanmarco Informatica S.p.A.}, è realizzare una piattaforma aziendale per l'automazione dell'elaborazione di richieste B2B non strutturate provenienti da e-mail (PDF e immagini via OCR) e note vocali WhatsApp. Tramite una pipeline guidata dall'Intelligenza Artificiale (che combina Speech-to-Text, OCR e modelli LLM locali orchestrati via LangChain4j), AIRA interpreta il significato semantico delle comunicazioni, estrae le entità rilevanti e le converte in formato JSON strutturato. Tali dati vengono inoltrati in modo automatico ed asincrono ai sistemi gestionali target (ERP, CRM, ticketing) tramite API REST, abbattendo i tempi operativi e i rischi di errore manuale.
 
-\subsection{Maturità del documento}
-% TODO: spiegare che il documento cresce in modo incrementale e che alcune
-% sezioni (test di unità e integrazione, metriche sul software) verranno
-% completate dopo il PoC e la Specifica Tecnica.
+\subsection{Maturità del documento} 
+Il \textit{Piano di Qualifica} è un documento dinamico a maturità incrementale, aggiornato lungo l'intero ciclo di vita del progetto. La versione corrente costituisce la baseline formale per la revisione \textit{Requirements and Technology Baseline} (RTB). In questa fase, il documento definisce la struttura generale della qualità, le metriche di processo e di prodotto con le relative soglie, e la strategia di V\&V. Sezioni quali le specifiche dettagliate dei test di unità e integrazione, le misurazioni consuntive sul codice e il popolamento finale del cruscotto verranno completate nella \textit{Product Baseline} (PB), a seguito dello sviluppo del Proof of Concept (PoC) e della \textit{Specifica Tecnica}.
 
 \subsection{Glossario}
-% TODO: stesso testo usato negli altri documenti (pedice G, rimando al Glossario).
+Per prevenire ambiguità relative alla terminologia tecnica, il gruppo ha redatto il documento esterno \textit{Glossario}. In conformità con le \textit{Norme di Progetto}, ciascun termine ivi definito è evidenziato in corsivo e contrassegnato dal pedice G alla sua prima occorrenza all'interno di ogni sezione del documento.
 
 \subsection{Riferimenti}
 \subsubsection{Normativi}
-% TODO: capitolato C0, regolamento del progetto, Norme di Progetto,
-% standard ISO/IEC 25010 e ISO/IEC/IEEE 12207.
+\begin{itemize}
+    \item \href{https://www.math.unipd.it/\~tullio/IS-1/2026/Progetto/C0-AIRA.pdf}{\textbf{Capitolato C0 -- AIRA: AI Requests Automation}}, Sanmarco Informatica S.p.A.;
+    \item \href{https://www.math.unipd.it/\~tullio/IS-1/2026/Dispense/PD1.pdf}{\textbf{Regolamento del Progetto Didattico}}, Corso di Ingegneria del Software A.A. 2026/2027;
+    \item \href{https://13oolean-documentazione.vercel.app/documenti/Documentazione%20interna/Norme%20di%20progetto/norme_di_progetto.pdf}{\textbf{\textit{Norme di Progetto}}}, Gruppo 13oolean;
+    \item \href{https://www.iso.org/standard/35733.html}{ \textbf{Standard ISO/IEC 25010:2011}} -- \textit{Systems and software Quality Requirements and Evaluation (SQuaRE)};
+    \item \href{https://www.iso.org/standard/21208.html}{\textbf{Standard ISO/IEC 12207:1995}} -- \textit{Information Technology -- Software Life Cycle Processes}.
+\end{itemize}
 
 \subsubsection{Informativi}
-% TODO: slide del corso su qualità e verifica, Analisi dei Requisiti,
-% Piano di Progetto, Glossario, linee guida della proponente.
+\begin{itemize}
+    \item \href{https://13oolean-documentazione.vercel.app/documenti/RTB/Analisi\%20dei\%20requisiti/analisi_requisiti.pdf}{\textbf{\textit{Analisi dei Requisiti}}}, Gruppo 13oolean;
+    \item \href{https://13oolean-documentazione.vercel.app/documenti/RTB/Piano\%20di\%20progetto/piano_di_progetto.pdf}{\textbf{\textit{Piano di Progetto}}}, Gruppo 13oolean;
+    \item \href{https://13oolean-documentazione.vercel.app/documenti/Documentazione\%20interna/Glossario/glossario.pdf}{\textbf{\textit{Glossario}}}, Gruppo 13oolean;
+    \item \href{https://13oolean-documentazione.vercel.app/documenti/Verbali/Verbali\%20esterni/verbale_esterno_2026-10-21/verbale_esterno_2026-10-21.pdf}{\textbf{\textit{Verbale Riunione Esterna \#1}}} del 2026-10-21 (Sanmarco Informatica S.p.A.).
+    \item \textbf{Slide del corso di Ingegneria del Software}, A.A. 2026/2027 (in particolare i moduli \textit{T07}, \textit{T08}, \textit{T09}, \textit{T10}, \textit{T11});
+\end{itemize}
