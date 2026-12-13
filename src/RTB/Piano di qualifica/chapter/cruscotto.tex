@@ -1,17 +1,194 @@
+
 \section{Cruscotto di valutazione della qualità}\label{sec:cruscotto}
-% TODO: valori delle metriche misurati a fine sprint, con l'esito rispetto
-% alle soglie (es. O ottimale, A accettabile, N non accettabile).
+
+Il cruscotto di valutazione della qualità ha lo scopo di fornire una visione
+complessiva dell'andamento del progetto, attraverso il monitoraggio periodico
+delle metriche di processo e di prodotto definite nel presente Piano di
+Qualifica.
+
+Le metriche di processo vengono monitorate al termine di ogni sprint, al fine
+di individuare eventuali scostamenti rispetto alla pianificazione iniziale e
+valutare l'efficienza nello svolgimento delle attività. Le metriche di prodotto
+consentono invece di verificare il livello di qualità della documentazione
+prodotta e, una volta disponibile un prodotto eseguibile, il grado di
+soddisfacimento dei requisiti.
+
+I valori rilevati vengono confrontati con le rispettive soglie di accettabilità
+e, ove previste, con quelle ottimali. L'esito delle misurazioni viene utilizzato
+per individuare eventuali criticità e definire le opportune azioni correttive,
+in accordo con il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
 
 \subsection{Metriche di processo}
-% TODO: tabella Codice | Metrica | Sprint 1 | Sprint 2 | ...
-% I dati sulle ore si ricavano dai consuntivi del Piano di Progetto
-% (cartella chapter/generati).
+
+Le metriche di processo (MPC) vengono rilevate periodicamente, principalmente
+al termine di ogni sprint. I dati necessari al loro calcolo vengono ricavati
+dai preventivi e dai consuntivi delle attività, nonché dallo stato di
+avanzamento del progetto.
+
+La Tabella~\ref{tab:cruscotto-processo} riporta le metriche di processo
+individuate e i valori da rilevare durante le diverse sprint. Per ciascuna
+metrica viene indicato il valore misurato e il relativo esito rispetto alle
+soglie definite nella sezione dedicata alla qualità di processo.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabular}{|c|p{5.5cm}|c|c|}
+        \hline
+        \textbf{Codice} & \textbf{Metrica} &
+        \textbf{Valore rilevato} & \textbf{Esito} \\
+        \hline
+        MPC-1 & Varianza di Budget & N.D. & N.D. \\
+        \hline
+        MPC-2 & Varianza dell'impegno orario & N.D. & N.D. \\
+        \hline
+        MPC-3 & Earned Value & N.D. & N.D. \\
+        \hline
+        MPC-4 & Actual Cost & N.D. & N.D. \\
+        \hline
+        MPC-5 & Planned Value & N.D. & N.D. \\
+        \hline
+        MPC-6 & Cost Variance & N.D. & N.D. \\
+        \hline
+        MPC-7 & Schedule Variance & N.D. & N.D. \\
+        \hline
+        MPC-8 & Cost Performance Index & N.D. & N.D. \\
+        \hline
+        MPC-9 & Schedule Performance Index & N.D. & N.D. \\
+        \hline
+        MPC-10 & Estimate to Complete & N.D. & N.D. \\
+        \hline
+        MPC-11 & Estimate at Completion & N.D. & N.D. \\
+        \hline
+        MPC-12 & Budget at Completion & N.D. & N.D. \\
+        \hline
+        MPC-13 & Code Coverage & N.D. & N.D. \\
+        \hline
+        MPC-14 & Misure di mitigazione insufficienti & N.D. & N.D. \\
+        \hline
+        MPC-15 & Rischi inattesi & N.D. & N.D. \\
+        \hline
+    \end{tabular}
+    \caption{Riepilogo delle metriche di qualità di processo}
+    \label{tab:cruscotto-processo}
+\end{table}
+
+Il valore N.D. (Non Disponibile) indica che la metrica non è ancora stata
+rilevata oppure che non sono attualmente disponibili i dati necessari per
+calcolarla. Tale indicazione non rappresenta un esito negativo della metrica,
+ma segnala l'assenza di una misurazione.
+
+Per le metriche per cui sono definite soglie di accettabilità e valori ottimali,
+l'esito viene classificato secondo le seguenti categorie:
+
+\begin{itemize}
+    \item \textbf{O (Ottimale):} il valore rilevato raggiunge o supera la soglia
+    ottimale prevista;
+    \item \textbf{A (Accettabile):} il valore rilevato rispetta la soglia minima
+    di accettabilità, senza raggiungere quella ottimale;
+    \item \textbf{N (Non accettabile):} il valore rilevato non rispetta la
+    soglia minima prevista.
+\end{itemize}
+
+Le metriche per le quali non sono previste soglie quantitative vengono
+monitorate riportandone il valore rilevato, senza assegnare una classificazione
+non pertinente.
 
 \subsection{Andamento delle ore}
-% TODO: grafico delle ore residue rispetto all'andamento ideale (pgfplots).
+
+L'andamento dell'impegno orario viene monitorato attraverso il confronto tra
+le ore preventivate e quelle effettivamente consuntivate durante le sprint.
+Questa analisi permette di individuare eventuali scostamenti dalla
+pianificazione e valutare l'accuratezza delle stime effettuate dal gruppo.
+
+Particolare attenzione viene dedicata alla metrica MPC-2, relativa alla
+varianza dell'impegno orario, che esprime la differenza percentuale tra le ore
+consuntivate e quelle preventivate. Il suo andamento nel tempo consente di
+individuare eventuali difficoltà nella stima delle attività e verificare
+l'efficacia delle azioni correttive adottate.
+
+% TODO: inserire il grafico dell'andamento delle ore preventivate e
+% consuntivate per ciascuna sprint, oppure delle ore residue rispetto
+% all'andamento ideale, utilizzando i dati effettivamente raccolti.
+% I dati devono essere ricavati dai consuntivi del Piano di Progetto.
 
 \subsection{Metriche di prodotto}
-% TODO: da completare quando le metriche di prodotto saranno misurabili.
+
+Le metriche di prodotto (MPD) consentono di valutare la qualità degli artefatti
+realizzati e il livello di soddisfacimento dei requisiti individuati per il
+progetto.
+
+Alcune metriche possono essere applicate alla documentazione già prodotta,
+mentre quelle relative al soddisfacimento dei requisiti richiedono la
+disponibilità di funzionalità implementate e verificabili. Per questo motivo,
+i valori non ancora misurabili vengono indicati come N.D. e saranno aggiornati
+quando saranno disponibili le evidenze necessarie.
+
+La Tabella~\ref{tab:cruscotto-prodotto} riporta il riepilogo delle metriche
+di qualità del prodotto e dei relativi valori rilevati.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabular}{|c|p{5.5cm}|c|c|}
+        \hline
+        \textbf{Codice} & \textbf{Metrica} &
+        \textbf{Valore rilevato} & \textbf{Esito} \\
+        \hline
+        MPD-1 & Indice di Gulpease & N.D. & N.D. \\
+        \hline
+        MPD-2 & Errori ortografici & N.D. & N.D. \\
+        \hline
+        MPD-3 & Requisiti obbligatori soddisfatti & N.D. & N.D. \\
+        \hline
+        MPD-4 & Requisiti desiderabili soddisfatti & N.D. & N.D. \\
+        \hline
+        MPD-5 & Requisiti opzionali soddisfatti & N.D. & N.D. \\
+        \hline
+    \end{tabular}
+    \caption{Riepilogo delle metriche di qualità di prodotto}
+    \label{tab:cruscotto-prodotto}
+\end{table}
+
+Le metriche MPD-1 e MPD-2 possono essere rilevate mediante l'analisi della
+documentazione, verificandone rispettivamente la leggibilità e la correttezza
+ortografica. Le metriche MPD-3, MPD-4 e MPD-5 verranno invece aggiornate
+quando sarà possibile verificare le funzionalità realizzate rispetto ai
+requisiti obbligatori, desiderabili e opzionali.
 
 \subsection{Considerazioni}
-% TODO: commento sui valori e rimando alle azioni correttive.
+
+Il cruscotto costituisce uno strumento di supporto al controllo della qualità
+durante l'intero ciclo di vita del progetto. La raccolta periodica dei dati
+permette di individuare tempestivamente eventuali scostamenti rispetto agli
+obiettivi prefissati e di valutare l'andamento delle attività nel corso delle
+sprint.
+
+I valori rilevati vengono analizzati dal gruppo per individuare le cause di
+eventuali risultati non soddisfacenti e stabilire le azioni correttive
+necessarie. Tali interventi vengono successivamente monitorati nelle sprint
+seguenti, secondo il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
+
+% =====================================================================
+% DA COMPLETARE DOPO LA PoC (PROOF OF CONCEPT)
+%
+% Integrare il cruscotto con i risultati effettivamente ottenuti durante
+% la sperimentazione. In particolare:
+%
+% - aggiornare la tabella delle metriche di processo con i valori rilevati
+%   al termine di ciascuna sprint e i relativi esiti;
+% - inserire i grafici relativi alla varianza dell'impegno orario e,
+%   se disponibili i dati necessari, all'andamento delle ore residue;
+% - riportare i valori delle metriche di prodotto effettivamente misurabili;
+% - verificare il soddisfacimento dei requisiti obbligatori, desiderabili
+%   e opzionali sulla base delle funzionalità effettivamente realizzate;
+% - inserire eventuali grafici sull'andamento delle metriche nel tempo;
+% - commentare i risultati ottenuti, evidenziando gli scostamenti dalle
+%   soglie e le eventuali criticità;
+% - collegare le criticità rilevate alle azioni correttive individuate
+%   nella sezione sul miglioramento continuo.
+%
+% =====================================================================
+
