@@ -1,50 +1,121 @@
 \section{Qualità di processo}
-% TODO: standard di riferimento (ISO/IEC/IEEE 12207) e da dove arrivano i dati
-% (GitHub Project, gli stessi del consuntivo del Piano di Progetto).
+Il gruppo \textbf{13oolean} adotta lo standard \textbf{ISO/IEC 12207:1995} per la classificazione e la gestione dei processi del ciclo di vita del software. La qualità di processo misura l'efficacia e l'efficienza delle attività svolte durante lo sviluppo della piattaforma \textbf{AIRA}. I dati per il monitoraggio derivano dal tracciamento delle attività su \textbf{GitHub Projects}, dalle \textit{issue}, dalle \textit{Pull Request} e dalla rendicontazione oraria, in accordo con i dati di preventivo e consuntivo del \textit{Piano di Progetto}.
 
 \subsection{Processi primari}
 \subsubsection{Fornitura}
-% TODO
+Il processo di fornitura comprende le attività gestionali volte a consegnare il prodotto \textbf{AIRA} alla proponente \textbf{Sanmarco Informatica S.p.A.} e ai committenti universitari. Il \textit{Responsabile} controlla il rispetto delle scadenze e il consumo del budget orario ed economico (570 ore totali e 11.310 \texteuro, suddivise in 95 ore a persona). L'avanzamento si avvale delle tecniche di \textit{Earned Value Management} (EVM) per rilevare tempestivamente eventuali scostamenti.
 
 \subsubsection{Sviluppo}
-% TODO
+Il processo di sviluppo definisce le attività d'ingegneria del software necessarie a realizzare la piattaforma:
+\begin{itemize}
+    \item \textbf{Analisi dei requisiti} -- Rilevamento delle necessità della proponente, modellazione dei casi d'uso e classificazione dei requisiti all'interno dell'\textit{Analisi dei Requisiti};
+    \item \textbf{Progettazione architetturale e di dettaglio} -- Definizione della struttura del sistema con backend Java e Spring Boot, orchestrazione LLM tramite LangChain4j e interfaccia Angular;
+    \item \textbf{Codifica e Integrazione} -- Sviluppo del sorgente secondo le \textit{Norme di Progetto}, realizzazione del \textit{Proof of Concept} (PoC) per la baseline RTB e del \textit{Minimum Viable Product} (MVP) per la baseline PB;
+    \item \textbf{Testing} -- Esecuzione dei test di unità, di integrazione e di sistema per garantire l'affidabilità delle pipeline di elaborazione.
+\end{itemize}
 
 \subsection{Processi di supporto}
 \subsubsection{Documentazione}
-% TODO
+Il processo di documentazione disciplina la redazione, la revisione e la pubblicazione di tutti gli artefatti scritti del gruppo, svolte in formato LaTeX secondo i template delle \textit{Norme di Progetto}. L'integrazione continua è gestita tramite \textbf{GitHub Actions}: ad ogni \textit{push} o \textit{Pull Request}, un workflow automatizzato inserisce dinamicamente i rimandi al \textit{Glossario} e compila i documenti in PDF. La leggibilità e l'integrità del testo vengono controllate dal \textit{Verificatore}.
 
 \subsubsection{Gestione della configurazione}
-% TODO
+Garantisce la tracciabilità e l'integrità del codice sorgente e della documentazione tramite il sistema di versionamento \textbf{Git} e la piattaforma \textbf{GitHub}. Il ramo \texttt{main} è protetto e modificabile solo tramite \textit{Pull Request}. Il team adotta un \textit{branching model} basato su \textit{feature branch} associati alle singole \textit{issue}. I messaggi di \textit{commit} seguono la specifica \textbf{Conventional Commits v1.0.0}.
 
 \subsubsection{Verifica}
-% TODO: come si verifica una PR, rimando alla sezione di verifica della documentazione.
+Accerta che l'esecuzione delle attività non introduca errori e che gli artefatti siano conformi alle specifiche. Ogni \textit{Pull Request} richiede l'approvazione obbligatoria di un \textit{Verificatore} diverso dall'autore della modifica (\textit{peer review}). Per la documentazione si applica l'analisi statica tramite liste di controllo (\textit{checklist}) formali. Per il codice, la verifica combina analisi statica e test dinamici automatici di unità e di integrazione.
 
 \subsubsection{Validazione}
-% TODO
+Conferma che il prodotto sia conforme alle attese della proponente e risponda alle esigenze operative. La validazione viene condotta tramite dimostrazioni pratiche delle funzionalità del sistema (PoC per la RTB ed MVP per la PB) e collaudi finali rispetto ai requisiti tracciati nell'\textit{Analisi dei Requisiti}.
 
 \subsubsection{Accertamento della qualità}
-% TODO
+Monitora in modo sistematico l'efficacia dei processi e la qualità dei prodotti realizzati. Prevede la misurazione periodica di indicatori quantitativi ad ogni \textit{Sprint}, la registrazione dei valori nel cruscotto di valutazione e l'analisi degli scostamenti rispetto alle soglie di accettabilità stabilite.
 
 \subsection{Processi organizzativi}
 \subsubsection{Gestione dei processi}
-% TODO
+Definisce la governance del \textit{Way of Working} (WoW) del gruppo. Il lavoro è organizzato secondo un approccio agile e incrementale, strutturato in \textit{Sprint} della durata di due settimane. Le attività sono stimate e assegnate tramite \textbf{GitHub Projects}. Si applica la rotazione periodica dei ruoli (\textit{Responsabile}, \textit{Amministratore}, \textit{Analista}, \textit{Progettista}, \textit{Programmatore}, \textit{Verificatore}) per distribuire il carico di lavoro e bilanciare le competenze del team.
 
 \subsubsection{Miglioramento continuo}
-% TODO
+Il gruppo applica il principio del miglioramento continuo seguendo il ciclo PDCA (\textit{Plan-Do-Check-Act}). Al termine di ogni \textit{Sprint}, il team conduce una riunione di retrospettiva per rilevare criticità operative, valutare l'efficacia degli strumenti e individuare azioni correttive mirate.
 
 \subsubsection{Formazione}
-% TODO
+Il processo di formazione si basa sull'auto-formazione e studio individuale, affiancati da momenti di confronto e condivisione tra i membri del gruppo per uniformare le competenze metodologiche e tecnologiche necessarie allo svolgimento del progetto.
 
 \subsection{Metriche di qualità di processo}\label{sec:metriche-processo}
-% TODO: metriche con codice MPC-n, misurabili con i dati che abbiamo
-% (ore del Project, issue, PR, requisiti, rischi).
+Per garantire il controllo quantitativo dei processi del ciclo di vita del software, il gruppo \textbf{13oolean} ha definito un set di metriche di processo (identificate dal prefisso \textbf{MPC}). Tali metriche consentono al \textit{Responsabile} e ai \textit{Verificatori} di rilevare tempestivamente anomalie o ritardi e di attuare opportune misure correttive.
 
 \subsubsection{Definizione delle metriche}
-% TODO: per ogni metrica nome, descrizione e formula.
+\begin{itemize}
+    \item \textbf{Schedule Performance Index (MPC1)} -- Misura l'efficienza temporale del progetto confrontando il valore del lavoro completato con quello pianificato:
+    \[
+        \text{SPI} = \frac{\text{EV}}{\text{PV}}
+    \]
+    dove $\text{EV}$ è l'\textit{Earned Value} e $\text{PV}$ è il \textit{Planned Value}.
+    \item \textbf{Cost Performance Index (MPC2)} -- Misura l'efficienza economica del progetto calcolando il rapporto tra il valore del lavoro realizzato e i costi sostenuti:
+    \[
+        \text{CPI} = \frac{\text{EV}}{\text{AC}}
+    \]
+    dove $\text{AC}$ indica l'\textit{Actual Cost}.
+    \item \textbf{Requirements Stability Index (MPC3)} -- Valuta la stabilità dei requisiti analizzati calcolando la percentuale di requisiti che non hanno subito modifiche o aggiunte nello \textit{Sprint}:
+    \[
+        \text{RSI} = \frac{N_{\text{requisiti\_invariati}}}{N_{\text{requisiti\_totali}}} \times 100
+    \]
+    \item \textbf{Time Efficiency (MPC4)} -- Calcola la percentuale di ore impiegate in attività produttive rispetto al totale delle ore rendicontate:
+    \[
+        \text{TE} = \frac{\text{Ore}_{\text{produttive}}}{\text{Ore}_{\text{totali\_rendicontate}}} \times 100
+    \]
+    \item \textbf{Task Completion Rate (MPC5)} -- Misura la percentuale di \textit{issue} e task completate con successo rispetto a quelle pianificate nello \textit{Sprint}:
+    \[
+        \text{TCR} = \frac{N_{\text{task\_completate}}}{N_{\text{task\_pianificate}}} \times 100
+    \]
+    \item \textbf{PR Resolution Time (MPC6)} -- Calcola il tempo medio (in giorni) necessario per la revisione, l'approvazione e il \textit{merge} di una \textit{Pull Request}:
+    \[
+        \text{PRRT} = \text{Data}_{\text{chiusura}} - \text{Data}_{\text{apertura}}
+    \]
+    \item \textbf{Review Coverage (MPC7)} -- Esprime la percentuale di \textit{Pull Request} verificate e approvate da un \textit{Verificatore} distinto dall'autore:
+    \[
+        \text{RC} = \frac{N_{\text{PR\_verificate\_da\_terzi}}}{N_{\text{PR\_totali}}} \times 100
+    \]
+    \item \textbf{Quality Metrics Compliance Rate (MPC8)} -- Rappresenta la percentuale di metriche di processo e di prodotto che rispettano i limiti di accettabilità stabiliti:
+    \[
+        \text{QMCR} = \frac{N_{\text{metriche\_in\_soglia}}}{N_{\text{metriche\_totali\_misurate}}} \times 100
+    \]
+\end{itemize}
 
 \subsubsection{Valori di riferimento}
-% TODO: tabella Codice | Metrica | Valore accettabile | Valore ottimale,
-% stesso stile delle tabelle dell'Analisi dei Requisiti (longtable).
+I valori di riferimento per le metriche di qualità di processo sono riportati nella Tabella~\ref{tab:metriche-processo}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Valori di riferimento per le metriche di qualità di processo}
+    \label{tab:metriche-processo}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.6cm}|X|>{\centering\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{3.2cm}|}
+        \hline
+        \rowcolor[gray]{0.88}
+        \textbf{Codice} &
+        \centering\arraybackslash\textbf{Nome Metrica} &
+        \textbf{Valore accettabile} &
+        \textbf{Valore ottimale} \\
+        \hline
+        \textbf{MPC1} & Schedule Performance Index (SPI) & $\ge 0.9$ & $1.0$ \\ \hline
+        \textbf{MPC2} & Cost Performance Index (CPI) & $\ge 0.9$ & $1.0$ \\ \hline
+        \textbf{MPC3} & Requirements Stability Index (RSI) & $\ge 80\%$ & $100\%$ \\ \hline
+        \textbf{MPC4} & Time Efficiency (TE) & $\ge 75\%$ & $\ge 90\%$ \\ \hline
+        \textbf{MPC5} & Task Completion Rate (TCR) & $\ge 80\%$ & $100\%$ \\ \hline
+        \textbf{MPC6} & PR Resolution Time (PRRT) & $\le 3\text{ giorni}$ & $\le 1\text{ giorno}$ \\ \hline
+        \textbf{MPC7} & Review Coverage (RC) & $100\%$ & $100\%$ \\ \hline
+        \textbf{MPC8} & Quality Metrics Compliance Rate (QMCR) & $\ge 80\%$ & $\ge 95\%$ \\ \hline
+    \end{tabularx}
+\end{table}
 
 \subsubsection{Motivazione delle soglie}
-% TODO: perché abbiamo scelto quei valori.
+\begin{itemize}
+    \item \textbf{MPC1 (SPI) e MPC2 (CPI)} -- Una soglia accettabile di $\ge 0.9$ consente di tollerare uno scostamento massimo del $10\%$ sulle stime orarie ed economiche, adeguato alla natura didattica del progetto. Il valore ottimale $1.0$ rappresenta la perfetta aderenza al piano.
+    \item \textbf{MPC3 (RSI)} -- L'accettabilità fissata all'$80\%$ permette di assorbire eventuali affinamenti dei requisiti emersi nei confronti con la proponente durante gli \textit{Sprint} iniziali. L'ottimo al $100\%$ garantisce la completa stabilità dell'analisi.
+    \item \textbf{MPC4 (TE)} -- La soglia del $75\%$ tiene conto delle ore necessarie per l'auto-formazione e il coordinamento interno. Valori superiori al $90\%$ indicano un processo di sviluppo altamente efficiente.
+    \item \textbf{MPC5 (TCR)} -- Il valore accettabile dell'$80\%$ ammette lo slittamento di task secondarie dovuto a imprevisti tecnici. L'ottimo $100\%$ certifica la perfetta stima della capacità produttiva del team.
+    \item \textbf{MPC6 (PRRT)} -- La soglia di $3$ giorni evita la stagnazione del codice e accumuli di modifiche sul ramo principale. La risoluzione in $1$ giorno incentiva l'integrazione continua.
+    \item \textbf{MPC7 (RC)} -- Il $100\%$ costituisce un vincolo inderogabile sia per la soglia accettabile sia per quella ottimale, imponendo la \textit{peer review} su qualunque modifica prima del \textit{merge} in \texttt{main}.
+    \item \textbf{MPC8 (QMCR)} -- L'accettabilità all'$80\%$ riconosce che singole metriche possano registrare flessioni temporanee senza compromettere la qualità complessiva dei processi.
+\end{itemize}
