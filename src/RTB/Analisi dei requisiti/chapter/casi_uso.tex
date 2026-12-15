@@ -4,7 +4,7 @@
 
 I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso collegato a \textbf{UC N} tramite relazione di estensione o di inclusione, oppure un caso d'uso che descrive uno scenario di errore di \textbf{UC N}.
 
-In accordo con la specifica UML 2.5.1, la relazione di estensione («extend») è usata solo per gli scenari alternativi che, una volta conclusi, riportano alle postcondizioni dello scenario principale del caso d'uso esteso. Gli scenari di errore impediscono invece di raggiungere tali postcondizioni e per questo non sono modellati come estensioni: ciascun caso d'uso li elenca nel campo \textbf{Scenari di errore}, indicando la condizione che li attiva e il caso d'uso che li descrive, il quale riporta a sua volta il campo \textbf{Scenario di errore di}. Di conseguenza, i diagrammi non mostrano relazioni tra un caso d'uso e i propri scenari di errore. I fallimenti che rendono la richiesta non elaborabile includono \hyperref[uc:34]{UC 34}, che a sua volta include \hyperref[uc:37]{UC 37}.
+In accordo con la specifica UML 2.5.1, la relazione di estensione («extend») è usata solo per gli scenari alternativi che, una volta conclusi, riportano alle postcondizioni dello scenario principale del caso d'uso esteso. Gli scenari di errore impediscono invece di raggiungere tali postcondizioni e per questo non sono modellati come estensioni: ciascun caso d'uso li elenca nel campo \textbf{Scenari di errore}, indicando la condizione che li attiva e il caso d'uso che li descrive, il quale riporta a sua volta il campo \textbf{Scenario di errore di}. La sezione \hyperref[sec:scenari-errore]{Scenari di errore} riepiloga in un'unica tabella tutti gli scenari di errore con i casi d'uso che li rappresentano. Di conseguenza, i diagrammi non mostrano relazioni tra un caso d'uso e i propri scenari di errore. I fallimenti che rendono la richiesta non elaborabile includono \hyperref[uc:34]{UC 34}, che a sua volta include \hyperref[uc:37]{UC 37}.
 
 % ------------------------------------------------------------
 % MACROAREA 1 --- ACQUISIZIONE DELLE RICHIESTE DAI CANALI
@@ -2753,3 +2753,76 @@ In accordo con la specifica UML 2.5.1, la relazione di estensione («extend») �
         \item \hyperref[uc:69.1]{UC 69.1}: Errore di acquisizione o elaborazione dei meeting $\rightarrow$ Condizione: Acquisizione o elaborazione non riuscita.
     \end{itemize}
 \end{itemize}
+
+% ------------------------------------------------------------
+% SCENARI DI ERRORE
+% ------------------------------------------------------------
+\subsection{Scenari di errore}\label{sec:scenari-errore}
+
+La tabella seguente riepiloga gli scenari di errore individuati nei casi d'uso. Per ciascuno riporta il caso d'uso in cui l'errore può verificarsi, il caso d'uso che rappresenta lo scenario di errore e la condizione che lo attiva. Gli stessi collegamenti sono riportati nei campi \textbf{Scenari di errore} e \textbf{Scenario di errore di} dei singoli casi d'uso.
+
+{
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{longtable}{|>{\centering\arraybackslash}p{2.0cm}
+            |>{\raggedright\arraybackslash}p{5.6cm}
+            |>{\raggedright\arraybackslash}p{\dimexpr\textwidth-7.6cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+    \caption{Scenari di errore e casi d'uso che li rappresentano}\label{tab:scenari-errore}\\
+        \hline
+        \rowcolor[gray]{0.88}
+        \textbf{Caso d'uso} & \centering\arraybackslash\textbf{Scenario di errore} & \centering\arraybackslash\textbf{Condizione} \\
+        \hline
+    \endfirsthead
+        \hline
+        \rowcolor[gray]{0.88}
+        \textbf{Caso d'uso} & \centering\arraybackslash\textbf{Scenario di errore} & \centering\arraybackslash\textbf{Condizione} \\
+        \hline
+    \endhead
+        \hyperref[uc:1]{UC 1} & \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale & Accesso al canale non riuscito \\ \hline
+        \hyperref[uc:1.1]{UC 1.1} & \hyperref[uc:1.1.1]{UC 1.1.1}: Segnalazione allegato non supportato o non leggibile & Allegato in formato non supportato o non leggibile \\ \hline
+        \hyperref[uc:2]{UC 2} & \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale & Accesso al canale non riuscito \\ \hline
+        \hyperref[uc:3]{UC 3} & \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale & Accesso al canale non riuscito \\ \hline
+        \hyperref[uc:4]{UC 4} & \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale & Accesso al canale non riuscito \\ \hline
+        \hyperref[uc:5]{UC 5} & \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale & Accesso al canale non riuscito \\ \hline
+        \hyperref[uc:7]{UC 7} & \hyperref[uc:7.1]{UC 7.1}: Blocco della richiesta di un mittente non autenticato & Mittente non presente in anagrafica \\ \hline
+        \hyperref[uc:8]{UC 8} & \hyperref[uc:8.1]{UC 8.1}: Blocco della richiesta di un tenant non autorizzato & Tenant non autorizzato \\ \hline
+        \hyperref[uc:9]{UC 9} & \hyperref[uc:9.1]{UC 9.1}: Scarto dell'e-mail classificata come spam & E-mail classificata come spam \\ \hline
+        \hyperref[uc:10]{UC 10} & \hyperref[uc:10.1]{UC 10.1}: Scarto della richiesta duplicata & Richiesta già acquisita \\ \hline
+        \hyperref[uc:11]{UC 11} & \hyperref[uc:11.1]{UC 11.1}: Errore di anonimizzazione & Anonimizzazione non completata \\ \hline
+        \hyperref[uc:12]{UC 12} & \hyperref[uc:12.1]{UC 12.1}: Segnalazione di errori di formato o contenuto nell'anagrafica & File dell'anagrafica non valido \\ \hline
+        \hyperref[uc:14]{UC 14} & \hyperref[uc:14.1]{UC 14.1}: Errore di trascrizione audio & Trascrizione fallita o non intelligibile \\ \hline
+        \hyperref[uc:15]{UC 15} & \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR & Estrazione OCR fallita \\ \hline
+        \hyperref[uc:16]{UC 16} & \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR & Estrazione OCR fallita \\ \hline
+        \hyperref[uc:17]{UC 17} & \hyperref[uc:17.2]{UC 17.2}: Errore di lettura del PDF & PDF corrotto, protetto o non leggibile \\ \hline
+        \hyperref[uc:17.1]{UC 17.1} & \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR & Estrazione OCR fallita \\ \hline
+        \hyperref[uc:18]{UC 18} & \hyperref[uc:18.1]{UC 18.1}: Errore del servizio LLM nel raffinamento & Servizio LLM in errore \\ \hline
+        \hyperref[uc:19]{UC 19} & \hyperref[uc:19.1]{UC 19.1}: Dati sotto soglia di confidenza o insufficienti & Affidabilità sotto soglia o dati insufficienti \\ \hline
+        \hyperref[uc:20]{UC 20} & \hyperref[uc:20.2]{UC 20.2}: Errore del servizio LLM nella classificazione & Servizio LLM in errore \\ \hline
+        \hyperref[uc:20]{UC 20} & \hyperref[uc:20.3]{UC 20.3}: Intenzione non determinabile o non supportata & Intenzione non determinabile o non supportata \\ \hline
+        \hyperref[uc:21]{UC 21} & \hyperref[uc:21.1]{UC 21.1}: Errore del servizio LLM nell'estrazione delle entità & Servizio LLM in errore \\ \hline
+        \hyperref[uc:21]{UC 21} & \hyperref[uc:21.2]{UC 21.2}: Rilevamento di informazioni mancanti imputabili al mittente & Informazione obbligatoria non fornita dal mittente \\ \hline
+        \hyperref[uc:22]{UC 22} & \hyperref[uc:22.1]{UC 22.1}: Errore di validazione dello schema JSON & Payload non conforme allo schema \\ \hline
+        \hyperref[uc:23]{UC 23} & \hyperref[uc:22.1]{UC 22.1}: Errore di validazione dello schema JSON & Payload non conforme allo schema \\ \hline
+        \hyperref[uc:26]{UC 26} & \hyperref[uc:26.1]{UC 26.1}: Nessuna regola applicabile alla richiesta & Nessuna regola corrispondente \\ \hline
+        \hyperref[uc:27]{UC 27} & \hyperref[uc:27.1]{UC 27.1}: Errore di invocazione delle API REST & Chiamata API REST non riuscita \\ \hline
+        \hyperref[uc:33]{UC 33} & \hyperref[uc:33.1]{UC 33.1}: Errore di invio e-mail con ritentativo & Invio dell'e-mail non riuscito \\ \hline
+        \hyperref[uc:35]{UC 35} & \hyperref[uc:35.1]{UC 35.1}: Errore di persistenza con ritentativo & Salvataggio non riuscito \\ \hline
+        \hyperref[uc:38]{UC 38} & \hyperref[uc:38.1]{UC 38.1}: Errore di autenticazione & Credenziali non valide \\ \hline
+        \hyperref[uc:40]{UC 40} & \hyperref[uc:40.1]{UC 40.1}: Errore identificativo utente già esistente & Identificativo già esistente \\ \hline
+        \hyperref[uc:40]{UC 40} & \hyperref[uc:40.2]{UC 40.2}: Errore profilo di accesso non valido & Profilo non valido \\ \hline
+        \hyperref[uc:41]{UC 41} & \hyperref[uc:40.2]{UC 40.2}: Errore profilo di accesso non valido & Profilo non valido \\ \hline
+        \hyperref[uc:44]{UC 44} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:45]{UC 45} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:53]{UC 53} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:54]{UC 54} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:55]{UC 55} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:56]{UC 56} & \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione & Parametri non validi \\ \hline
+        \hyperref[uc:57]{UC 57} & \hyperref[uc:57.1]{UC 57.1}: Errore nel recupero dello storico dei log & Recupero dei log non riuscito \\ \hline
+        \hyperref[uc:60]{UC 60} & \hyperref[uc:60.1]{UC 60.1}: Errore nell'eliminazione dei dati persistiti & Eliminazione non riuscita \\ \hline
+        \hyperref[uc:66]{UC 66} & \hyperref[uc:66.3]{UC 66.3}: Errore di caricamento della dashboard analitica & Caricamento non riuscito \\ \hline
+        \hyperref[uc:67]{UC 67} & \hyperref[uc:67.1]{UC 67.1}: Errore di invio della risposta al mittente & Invio della risposta non riuscito \\ \hline
+        \hyperref[uc:68]{UC 68} & \hyperref[uc:67.1]{UC 67.1}: Errore di invio della risposta al mittente & Invio della risposta non riuscito \\ \hline
+        \hyperref[uc:69]{UC 69} & \hyperref[uc:69.1]{UC 69.1}: Errore di acquisizione o elaborazione dei meeting & Acquisizione o elaborazione non riuscita \\ \hline
+        \hyperref[uc:70]{UC 70} & \hyperref[uc:69.1]{UC 69.1}: Errore di acquisizione o elaborazione dei meeting & Acquisizione o elaborazione non riuscita \\ \hline
+    \end{longtable}
+}
