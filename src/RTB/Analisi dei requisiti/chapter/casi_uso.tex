@@ -2,7 +2,9 @@
 
 \input{chapter/attori}
 
-I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso collegato a \textbf{UC N} tramite relazione di estensione o di inclusione. I fallimenti che rendono la richiesta non elaborabile includono \hyperref[uc:34]{UC 34}, che a sua volta include \hyperref[uc:37]{UC 37}.
+I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso collegato a \textbf{UC N} tramite relazione di estensione o di inclusione, oppure un caso d'uso che descrive uno scenario di errore di \textbf{UC N}.
+
+In accordo con la specifica UML 2.5.1, la relazione di estensione («extend») è usata solo per gli scenari alternativi che, una volta conclusi, riportano alle postcondizioni dello scenario principale del caso d'uso esteso. Gli scenari di errore impediscono invece di raggiungere tali postcondizioni e per questo non sono modellati come estensioni: ciascun caso d'uso li elenca nel campo \textbf{Scenari di errore}, indicando la condizione che li attiva e il caso d'uso che li descrive, il quale riporta a sua volta il campo \textbf{Scenario di errore di}. Di conseguenza, i diagrammi non mostrano relazioni tra un caso d'uso e i propri scenari di errore. I fallimenti che rendono la richiesta non elaborabile includono \hyperref[uc:34]{UC 34}, che a sua volta include \hyperref[uc:37]{UC 37}.
 
 % ------------------------------------------------------------
 % MACROAREA 1 --- ACQUISIZIONE DELLE RICHIESTE DAI CANALI
@@ -31,6 +33,9 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Estensioni}:
     \begin{itemize}
         \item \hyperref[uc:1.1]{UC 1.1}: Acquisizione degli allegati PDF e immagine dell'e-mail $\rightarrow$ Condizione: L'e-mail contiene allegati.
+    \end{itemize}
+    \item \textbf{Scenari di errore}:
+    \begin{itemize}
         \item \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale $\rightarrow$ Condizione: Accesso al canale non riuscito.
     \end{itemize}
 \end{itemize}
@@ -53,7 +58,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Postcondizioni}: Gli allegati sono acquisiti e associati alla richiesta.
     \item \textbf{Trigger}: Presenza di allegati nell'e-mail acquisita.
     \item \textbf{Estende}: \hyperref[uc:1]{UC 1}.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:1.1.1]{UC 1.1.1}: Segnalazione allegato non supportato o non leggibile $\rightarrow$ Condizione: Allegato in formato non supportato o non leggibile.
     \end{itemize}
@@ -76,7 +81,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'anomalia è registrata nei log.
     \item \textbf{Trigger}: Allegato in formato non supportato o non leggibile.
-    \item \textbf{Estende}: \hyperref[uc:1.1]{UC 1.1}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:1.1]{UC 1.1}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -102,7 +107,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è acquisita con il file audio ed è pronta per la trascrizione.
     \item \textbf{Trigger}: Arrivo di un messaggio vocale sul canale WhatsApp.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale $\rightarrow$ Condizione: Accesso al canale non riuscito.
     \end{itemize}
@@ -127,7 +132,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è acquisita con il testo del messaggio.
     \item \textbf{Trigger}: Arrivo di un messaggio testuale sul canale WhatsApp.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale $\rightarrow$ Condizione: Accesso al canale non riuscito.
     \end{itemize}
@@ -152,7 +157,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è acquisita con l'immagine ed è pronta per l'estrazione del testo.
     \item \textbf{Trigger}: Arrivo di un'immagine sul canale WhatsApp.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale $\rightarrow$ Condizione: Accesso al canale non riuscito.
     \end{itemize}
@@ -177,7 +182,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è acquisita ed è pronta per le fasi successive della pipeline.
     \item \textbf{Trigger}: Deposito di un nuovo file nella cartella monitorata.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:6]{UC 6}: Gestione errore di accesso al canale $\rightarrow$ Condizione: Accesso al canale non riuscito.
     \end{itemize}
@@ -201,7 +206,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato e nessuna richiesta già acquisita è andata persa.
     \item \textbf{Trigger}: Accesso al canale di ingresso non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:1]{UC 1}, \hyperref[uc:2]{UC 2}, \hyperref[uc:3]{UC 3}, \hyperref[uc:4]{UC 4}, \hyperref[uc:5]{UC 5}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:1]{UC 1}, \hyperref[uc:2]{UC 2}, \hyperref[uc:3]{UC 3}, \hyperref[uc:4]{UC 4}, \hyperref[uc:5]{UC 5}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -230,7 +235,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il mittente è identificato e associato alla richiesta.
     \item \textbf{Trigger}: Acquisizione di una nuova richiesta.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:7.1]{UC 7.1}: Blocco della richiesta di un mittente non autenticato $\rightarrow$ Condizione: Mittente non presente in anagrafica.
     \end{itemize}
@@ -253,7 +258,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è bloccata e non viene elaborata; l'evento è registrato nei log.
     \item \textbf{Trigger}: Mittente non presente in anagrafica.
-    \item \textbf{Estende}: \hyperref[uc:7]{UC 7}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:7]{UC 7}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -277,7 +282,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il tenant è verificato e la richiesta può proseguire.
     \item \textbf{Trigger}: Identificazione del mittente completata.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:8.1]{UC 8.1}: Blocco della richiesta di un tenant non autorizzato $\rightarrow$ Condizione: Tenant non autorizzato.
     \end{itemize}
@@ -300,7 +305,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è bloccata e non viene elaborata; l'evento è registrato nei log.
     \item \textbf{Trigger}: Tenant del mittente non autorizzato.
-    \item \textbf{Estende}: \hyperref[uc:8]{UC 8}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:8]{UC 8}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -324,7 +329,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'e-mail è classificata come non spam e la richiesta prosegue.
     \item \textbf{Trigger}: Acquisizione di una richiesta da e-mail.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:9.1]{UC 9.1}: Scarto dell'e-mail classificata come spam $\rightarrow$ Condizione: E-mail classificata come spam.
     \end{itemize}
@@ -347,7 +352,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è scartata e l'evento è registrato nei log.
     \item \textbf{Trigger}: E-mail classificata come spam.
-    \item \textbf{Estende}: \hyperref[uc:9]{UC 9}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:9]{UC 9}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -371,7 +376,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è riconosciuta come nuova e prosegue.
     \item \textbf{Trigger}: Acquisizione di una richiesta.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:10.1]{UC 10.1}: Scarto della richiesta duplicata $\rightarrow$ Condizione: Richiesta già acquisita.
     \end{itemize}
@@ -394,7 +399,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta duplicata è scartata e l'evento è registrato nei log.
     \item \textbf{Trigger}: Richiesta già acquisita in precedenza.
-    \item \textbf{Estende}: \hyperref[uc:10]{UC 10}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:10]{UC 10}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -418,7 +423,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Le informazioni private sono anonimizzate.
     \item \textbf{Trigger}: Prosecuzione della richiesta dopo i controlli di accesso.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:11.1]{UC 11.1}: Errore di anonimizzazione $\rightarrow$ Condizione: Anonimizzazione non completata.
     \end{itemize}
@@ -441,7 +446,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'errore è registrato nei log.
     \item \textbf{Trigger}: Anonimizzazione non completata.
-    \item \textbf{Estende}: \hyperref[uc:11]{UC 11}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:11]{UC 11}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -466,7 +471,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'anagrafica clienti è aggiornata.
     \item \textbf{Trigger}: L'Amministratore vuole aggiornare l'anagrafica clienti.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:12.1]{UC 12.1}: Segnalazione di errori di formato o contenuto nell'anagrafica $\rightarrow$ Condizione: File dell'anagrafica non valido.
     \end{itemize}
@@ -489,7 +494,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'anagrafica esistente è invariata e gli errori sono stati segnalati.
     \item \textbf{Trigger}: Dati dell'anagrafica non validi.
-    \item \textbf{Estende}: \hyperref[uc:12]{UC 12}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:12]{UC 12}.
 \end{itemize}
 
 \subsubsection{UC 13: Consultazione dell'anagrafica clienti}\label{uc:13}
@@ -533,7 +538,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il testo trascritto è associato alla richiesta.
     \item \textbf{Trigger}: Presenza di un messaggio vocale da elaborare.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:14.1]{UC 14.1}: Errore di trascrizione audio $\rightarrow$ Condizione: Trascrizione fallita o non intelligibile.
     \end{itemize}
@@ -556,7 +561,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'anomalia è registrata nei log.
     \item \textbf{Trigger}: Trascrizione audio fallita o non intelligibile.
-    \item \textbf{Estende}: \hyperref[uc:14]{UC 14}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:14]{UC 14}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -581,7 +586,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il testo estratto è associato alla richiesta.
     \item \textbf{Trigger}: Presenza di un'immagine allegata da elaborare.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR $\rightarrow$ Condizione: Estrazione OCR fallita.
     \end{itemize}
@@ -604,7 +609,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'anomalia è registrata nei log.
     \item \textbf{Trigger}: Estrazione OCR fallita.
-    \item \textbf{Estende}: \hyperref[uc:15]{UC 15}, \hyperref[uc:16]{UC 16}, \hyperref[uc:17.1]{UC 17.1}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:15]{UC 15}, \hyperref[uc:16]{UC 16}, \hyperref[uc:17.1]{UC 17.1}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -629,7 +634,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il testo estratto è associato alla richiesta.
     \item \textbf{Trigger}: Ricezione di una fotografia come messaggio autonomo.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR $\rightarrow$ Condizione: Estrazione OCR fallita.
     \end{itemize}
@@ -656,6 +661,9 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Estensioni}:
     \begin{itemize}
         \item \hyperref[uc:17.1]{UC 17.1}: Estrazione del testo tramite OCR da PDF scansionato $\rightarrow$ Condizione: Il PDF è una scansione.
+    \end{itemize}
+    \item \textbf{Scenari di errore}:
+    \begin{itemize}
         \item \hyperref[uc:17.2]{UC 17.2}: Errore di lettura del PDF $\rightarrow$ Condizione: PDF corrotto, protetto o non leggibile.
     \end{itemize}
 \end{itemize}
@@ -678,7 +686,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Postcondizioni}: Il testo del PDF scansionato è estratto.
     \item \textbf{Trigger}: Il PDF allegato è una scansione.
     \item \textbf{Estende}: \hyperref[uc:17]{UC 17}.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:15.1]{UC 15.1}: Errore di estrazione OCR $\rightarrow$ Condizione: Estrazione OCR fallita.
     \end{itemize}
@@ -701,7 +709,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'anomalia è registrata nei log.
     \item \textbf{Trigger}: PDF corrotto, protetto o non leggibile.
-    \item \textbf{Estende}: \hyperref[uc:17]{UC 17}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:17]{UC 17}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -726,7 +734,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I dati estratti sono raffinati.
     \item \textbf{Trigger}: Completamento della prima fase di estrazione.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:18.1]{UC 18.1}: Errore del servizio LLM nel raffinamento $\rightarrow$ Condizione: Servizio LLM in errore.
     \end{itemize}
@@ -749,7 +757,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I dati dell'estrazione iniziale sono conservati e l'errore è registrato nei log.
     \item \textbf{Trigger}: Errore del servizio LLM durante il raffinamento.
-    \item \textbf{Estende}: \hyperref[uc:18]{UC 18}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:18]{UC 18}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -773,7 +781,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'affidabilità dei dati è verificata e la richiesta prosegue.
     \item \textbf{Trigger}: Completamento dell'estrazione dei dati.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:19.1]{UC 19.1}: Dati sotto soglia di confidenza o insufficienti $\rightarrow$ Condizione: Affidabilità sotto soglia o dati insufficienti.
     \end{itemize}
@@ -796,7 +804,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'elemento problematico è registrato nei log.
     \item \textbf{Trigger}: Affidabilità sotto soglia o dati insufficienti.
-    \item \textbf{Estende}: \hyperref[uc:19]{UC 19}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:19]{UC 19}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -831,7 +839,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \begin{itemize}
         \item \hyperref[uc:20.1]{UC 20.1}: Tracciamento delle informazioni secondarie o escluse
     \end{itemize}
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:20.2]{UC 20.2}: Errore del servizio LLM nella classificazione $\rightarrow$ Condizione: Servizio LLM in errore.
         \item \hyperref[uc:20.3]{UC 20.3}: Intenzione non determinabile o non supportata $\rightarrow$ Condizione: Intenzione non determinabile o non supportata.
@@ -874,7 +882,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato e l'elaborazione è riprogrammata.
     \item \textbf{Trigger}: Errore del servizio LLM nella classificazione.
-    \item \textbf{Estende}: \hyperref[uc:20]{UC 20}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:20]{UC 20}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -898,7 +906,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'evento è registrato nei log.
     \item \textbf{Trigger}: Intenzione non determinabile o non supportata.
-    \item \textbf{Estende}: \hyperref[uc:20]{UC 20}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:20]{UC 20}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -925,9 +933,12 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Trigger}: Identificazione di un ordine d'acquisto.
     \item \textbf{Estensioni}:
     \begin{itemize}
+        \item \hyperref[uc:21.3]{UC 21.3}: Mappatura delle descrizioni informali sui codici articolo $\rightarrow$ Condizione: Articolo descritto in modo informale.
+    \end{itemize}
+    \item \textbf{Scenari di errore}:
+    \begin{itemize}
         \item \hyperref[uc:21.1]{UC 21.1}: Errore del servizio LLM nell'estrazione delle entità $\rightarrow$ Condizione: Servizio LLM in errore.
         \item \hyperref[uc:21.2]{UC 21.2}: Rilevamento di informazioni mancanti imputabili al mittente $\rightarrow$ Condizione: Informazione obbligatoria non fornita dal mittente.
-        \item \hyperref[uc:21.3]{UC 21.3}: Mappatura delle descrizioni informali sui codici articolo $\rightarrow$ Condizione: Articolo descritto in modo informale.
     \end{itemize}
 \end{itemize}
 
@@ -948,7 +959,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato e l'elaborazione è riprogrammata.
     \item \textbf{Trigger}: Errore del servizio LLM nell'estrazione delle entità.
-    \item \textbf{Estende}: \hyperref[uc:21]{UC 21}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:21]{UC 21}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -972,7 +983,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e non è inoltrata.
     \item \textbf{Trigger}: Informazione obbligatoria non fornita dal mittente.
-    \item \textbf{Estende}: \hyperref[uc:21]{UC 21}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:21]{UC 21}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -1041,7 +1052,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il payload JSON valido è associato alla richiesta.
     \item \textbf{Trigger}: Completamento dell'estrazione delle entità.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:22.1]{UC 22.1}: Errore di validazione dello schema JSON $\rightarrow$ Condizione: Payload non conforme allo schema.
     \end{itemize}
@@ -1064,7 +1075,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e i campi non conformi sono registrati nei log.
     \item \textbf{Trigger}: Payload non conforme allo schema.
-    \item \textbf{Estende}: \hyperref[uc:22]{UC 22}, \hyperref[uc:23]{UC 23}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:22]{UC 22}, \hyperref[uc:23]{UC 23}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -1088,7 +1099,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il payload JSON è associato alla richiesta.
     \item \textbf{Trigger}: Identificazione di una richiesta di assistenza, appuntamento, opportunità o documento contabile.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:22.1]{UC 22.1}: Errore di validazione dello schema JSON $\rightarrow$ Condizione: Payload non conforme allo schema.
     \end{itemize}
@@ -1182,7 +1193,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'azione prevista dalla regola è avviata.
     \item \textbf{Trigger}: Completamento della strutturazione della richiesta.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:26.1]{UC 26.1}: Nessuna regola applicabile alla richiesta $\rightarrow$ Condizione: Nessuna regola corrispondente.
     \end{itemize}
@@ -1205,7 +1216,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è marcata come non riuscita e l'evento è registrato nei log.
     \item \textbf{Trigger}: Nessuna regola corrispondente alla richiesta.
-    \item \textbf{Estende}: \hyperref[uc:26]{UC 26}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:26]{UC 26}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:34]{UC 34}: Marcatura della richiesta come non riuscita
@@ -1231,7 +1242,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I dati sono inoltrati all'applicativo di destinazione.
     \item \textbf{Trigger}: Avvio di un'azione di inoltro.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:27.1]{UC 27.1}: Errore di invocazione delle API REST $\rightarrow$ Condizione: Chiamata API REST non riuscita.
     \end{itemize}
@@ -1255,7 +1266,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La richiesta è in stato di inoltro fallito e l'errore è registrato nei log.
     \item \textbf{Trigger}: Chiamata API REST non riuscita.
-    \item \textbf{Estende}: \hyperref[uc:27]{UC 27}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:27]{UC 27}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -1385,7 +1396,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'e-mail di notifica è inviata.
     \item \textbf{Trigger}: Applicazione di una regola di notifica.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:33.1]{UC 33.1}: Errore di invio e-mail con ritentativo $\rightarrow$ Condizione: Invio dell'e-mail non riuscito.
     \end{itemize}
@@ -1408,7 +1419,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato e l'invio è ritentato.
     \item \textbf{Trigger}: Invio dell'e-mail non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:33]{UC 33}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:33]{UC 33}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -1457,7 +1468,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I dati della richiesta sono persistiti.
     \item \textbf{Trigger}: Avanzamento della richiesta nella pipeline.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:35.1]{UC 35.1}: Errore di persistenza con ritentativo $\rightarrow$ Condizione: Salvataggio non riuscito.
     \end{itemize}
@@ -1480,7 +1491,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato e il salvataggio è ritentato.
     \item \textbf{Trigger}: Salvataggio non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:35]{UC 35}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:35]{UC 35}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -1544,7 +1555,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'utente è autenticato.
     \item \textbf{Trigger}: L'utente vuole accedere all'interfaccia amministrativa.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:38.1]{UC 38.1}: Errore di autenticazione $\rightarrow$ Condizione: Credenziali non valide.
     \end{itemize}
@@ -1566,7 +1577,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'utente non è autenticato.
     \item \textbf{Trigger}: Inserimento di credenziali non valide.
-    \item \textbf{Estende}: \hyperref[uc:38]{UC 38}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:38]{UC 38}.
 \end{itemize}
 
 \subsubsection{UC 39: Logout utente}\label{uc:39}
@@ -1604,7 +1615,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'utente è creato con il profilo assegnato.
     \item \textbf{Trigger}: L'Amministratore vuole creare un utente.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:40.1]{UC 40.1}: Errore identificativo utente già esistente $\rightarrow$ Condizione: Identificativo già esistente.
         \item \hyperref[uc:40.2]{UC 40.2}: Errore profilo di accesso non valido $\rightarrow$ Condizione: Profilo non valido.
@@ -1627,7 +1638,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Nessun utente è creato.
     \item \textbf{Trigger}: Identificativo già esistente.
-    \item \textbf{Estende}: \hyperref[uc:40]{UC 40}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:40]{UC 40}.
 \end{itemize}
 
 \subsubsection{UC 40.2: Errore profilo di accesso non valido}\label{uc:40.2}
@@ -1646,7 +1657,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Nessuna modifica è applicata.
     \item \textbf{Trigger}: Profilo di accesso non valido.
-    \item \textbf{Estende}: \hyperref[uc:40]{UC 40}, \hyperref[uc:41]{UC 41}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:40]{UC 40}, \hyperref[uc:41]{UC 41}.
 \end{itemize}
 
 \subsubsection{UC 41: Modifica del profilo di accesso di un utente}\label{uc:41}
@@ -1666,7 +1677,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il profilo dell'utente è aggiornato.
     \item \textbf{Trigger}: L'Amministratore vuole modificare il profilo di un utente.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:40.2]{UC 40.2}: Errore profilo di accesso non valido $\rightarrow$ Condizione: Profilo non valido.
     \end{itemize}
@@ -1726,7 +1737,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il nuovo canale è configurato.
     \item \textbf{Trigger}: L'Amministratore vuole aggiungere un canale di ingresso.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -1749,7 +1760,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La configurazione non è salvata.
     \item \textbf{Trigger}: Parametri di configurazione non validi.
-    \item \textbf{Estende}: \hyperref[uc:44]{UC 44}, \hyperref[uc:45]{UC 45}, \hyperref[uc:53]{UC 53}, \hyperref[uc:54]{UC 54}, \hyperref[uc:55]{UC 55}, \hyperref[uc:56]{UC 56}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:44]{UC 44}, \hyperref[uc:45]{UC 45}, \hyperref[uc:53]{UC 53}, \hyperref[uc:54]{UC 54}, \hyperref[uc:55]{UC 55}, \hyperref[uc:56]{UC 56}.
 \end{itemize}
 
 \subsubsection{UC 45: Modifica dei parametri di un canale di ingresso}\label{uc:45}
@@ -1769,7 +1780,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I parametri del canale sono aggiornati.
     \item \textbf{Trigger}: L'Amministratore vuole modificare un canale.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -1924,7 +1935,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'applicativo di destinazione è configurato.
     \item \textbf{Trigger}: L'Amministratore vuole configurare un applicativo di destinazione.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -1947,7 +1958,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il modello LLM è configurato o sostituito.
     \item \textbf{Trigger}: L'Amministratore vuole configurare o sostituire il modello LLM.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -1970,7 +1981,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La posta in uscita è configurata.
     \item \textbf{Trigger}: L'Amministratore vuole configurare la posta in uscita.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -1993,7 +2004,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La soglia di confidenza è aggiornata.
     \item \textbf{Trigger}: L'Amministratore vuole modificare la soglia di confidenza.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:44.1]{UC 44.1}: Errore di validazione dei parametri di configurazione $\rightarrow$ Condizione: Parametri non validi.
     \end{itemize}
@@ -2018,8 +2029,11 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \item \textbf{Trigger}: L'utente vuole consultare i log.
     \item \textbf{Estensioni}:
     \begin{itemize}
-        \item \hyperref[uc:57.1]{UC 57.1}: Errore nel recupero dello storico dei log $\rightarrow$ Condizione: Recupero dei log non riuscito.
         \item \hyperref[uc:57.2]{UC 57.2}: Filtraggio dello storico dei log $\rightarrow$ Condizione: L'utente applica un filtro.
+    \end{itemize}
+    \item \textbf{Scenari di errore}:
+    \begin{itemize}
+        \item \hyperref[uc:57.1]{UC 57.1}: Errore nel recupero dello storico dei log $\rightarrow$ Condizione: Recupero dei log non riuscito.
     \end{itemize}
 \end{itemize}
 
@@ -2039,7 +2053,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Lo storico non è visualizzato.
     \item \textbf{Trigger}: Recupero dei log non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:57]{UC 57}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:57]{UC 57}.
 \end{itemize}
 
 \subsubsection{UC 57.2: Filtraggio dello storico dei log}\label{uc:57.2}
@@ -2368,7 +2382,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Le richieste selezionate sono eliminate.
     \item \textbf{Trigger}: L'Amministratore vuole liberare la persistenza locale.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:60.1]{UC 60.1}: Errore nell'eliminazione dei dati persistiti $\rightarrow$ Condizione: Eliminazione non riuscita.
     \end{itemize}
@@ -2390,7 +2404,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: I dati non eliminati restano invariati.
     \item \textbf{Trigger}: Eliminazione non riuscita.
-    \item \textbf{Estende}: \hyperref[uc:60]{UC 60}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:60]{UC 60}.
 \end{itemize}
 
 % ------------------------------------------------------------
@@ -2540,7 +2554,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
         \item \hyperref[uc:66.1]{UC 66.1}: Visualizzazione dello stato delle notifiche
         \item \hyperref[uc:66.2]{UC 66.2}: Visualizzazione delle azioni eseguite verso gli applicativi
     \end{itemize}
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:66.3]{UC 66.3}: Errore di caricamento della dashboard analitica $\rightarrow$ Condizione: Caricamento non riuscito.
     \end{itemize}
@@ -2598,7 +2612,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: La dashboard non è visualizzata.
     \item \textbf{Trigger}: Caricamento non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:66]{UC 66}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:66]{UC 66}.
 \end{itemize}
 
 \subsubsection{UC 67: Invio al mittente della conferma di ricezione}\label{uc:67}
@@ -2618,7 +2632,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il mittente ha ricevuto la conferma.
     \item \textbf{Trigger}: Ricezione di una richiesta.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:67.1]{UC 67.1}: Errore di invio della risposta al mittente $\rightarrow$ Condizione: Invio della risposta non riuscito.
     \end{itemize}
@@ -2640,7 +2654,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato nei log.
     \item \textbf{Trigger}: Invio della risposta non riuscito.
-    \item \textbf{Estende}: \hyperref[uc:67]{UC 67}, \hyperref[uc:68]{UC 68}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:67]{UC 67}, \hyperref[uc:68]{UC 68}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -2664,7 +2678,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il mittente è informato dell'errore.
     \item \textbf{Trigger}: Errore nella ricezione di una richiesta.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:67.1]{UC 67.1}: Errore di invio della risposta al mittente $\rightarrow$ Condizione: Invio della risposta non riuscito.
     \end{itemize}
@@ -2687,7 +2701,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Il meeting è acquisito.
     \item \textbf{Trigger}: Disponibilità di un meeting.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:69.1]{UC 69.1}: Errore di acquisizione o elaborazione dei meeting $\rightarrow$ Condizione: Acquisizione o elaborazione non riuscita.
     \end{itemize}
@@ -2709,7 +2723,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: L'errore è registrato nei log.
     \item \textbf{Trigger}: Acquisizione o elaborazione non riuscita.
-    \item \textbf{Estende}: \hyperref[uc:69]{UC 69}, \hyperref[uc:70]{UC 70}.
+    \item \textbf{Scenario di errore di}: \hyperref[uc:69]{UC 69}, \hyperref[uc:70]{UC 70}.
     \item \textbf{Inclusioni}:
     \begin{itemize}
         \item \hyperref[uc:37]{UC 37}: Registrazione degli eventi della pipeline nei log
@@ -2734,7 +2748,7 @@ I casi d'uso sono numerati in modo gerarchico: \textbf{UC N.k} è un caso d'uso 
     \end{enumerate}
     \item \textbf{Postcondizioni}: Le richieste del meeting sono estratte.
     \item \textbf{Trigger}: Meeting acquisito.
-    \item \textbf{Estensioni}:
+    \item \textbf{Scenari di errore}:
     \begin{itemize}
         \item \hyperref[uc:69.1]{UC 69.1}: Errore di acquisizione o elaborazione dei meeting $\rightarrow$ Condizione: Acquisizione o elaborazione non riuscita.
     \end{itemize}
