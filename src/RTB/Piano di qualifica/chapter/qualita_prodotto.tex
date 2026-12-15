@@ -28,8 +28,8 @@ gruppo individua le seguenti caratteristiche qualitative:
     esterni. È inoltre importante che eventuali malfunzionamenti non
     compromettano la gestione delle richieste successive;
 
-    \item \textbf{Efficienza prestazionale:} il sistema deve elaborare le
-    richieste e i relativi allegati in tempi adeguati, considerando anche
+    \item \textbf{Efficienza prestazionale:} il sistema deve elaborare
+    le richieste e i relativi allegati in tempi adeguati, considerando anche
     l'interazione con i servizi esterni e i modelli di intelligenza
     artificiale. Particolare attenzione viene dedicata ai tempi di
     elaborazione e alla gestione delle risorse impiegate;
@@ -56,14 +56,50 @@ gruppo individua le seguenti caratteristiche qualitative:
     definiti per il progetto.
 \end{itemize}
 
-Le caratteristiche individuate vengono collegate ai requisiti dell'Analisi
-dei Requisiti, in modo da garantire la tracciabilità tra gli obiettivi
-qualitativi e le funzionalità richieste per il prodotto.
+Le caratteristiche qualitative individuate vengono messe in relazione con
+i requisiti dell'Analisi dei Requisiti, in modo da garantire la tracciabilità
+tra gli obiettivi qualitativi e le funzionalità richieste per il prodotto.
 
-% TODO: integrare il collegamento puntuale tra le caratteristiche ISO/IEC
-% 25010 e gli identificativi dei requisiti dell'Analisi dei Requisiti.
-% Per ciascuna caratteristica riportare i codici dei requisiti pertinenti,
-% evitando di introdurre identificativi non presenti nel documento.
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Collegamento tra caratteristiche qualitative e aree dei requisiti}
+    \label{tab:collegamento-qualita-requisiti}
+    \begin{tabular}{|p{3.5cm}|p{9cm}|}
+        \hline
+        \rowcolor[gray]{0.88}
+        \textbf{Caratteristica} & \textbf{Aree dei requisiti correlate} \\
+        \hline
+        Adeguatezza funzionale &
+        Acquisizione delle richieste, analisi dei contenuti, estrazione
+        delle informazioni e attivazione delle azioni previste. \\
+        \hline
+        Affidabilità &
+        Gestione degli errori, elaborazione delle richieste e comunicazione
+        con i servizi esterni. \\
+        \hline
+        Efficienza prestazionale &
+        Tempi di elaborazione delle richieste e degli allegati, gestione
+        delle risorse e interazione con i servizi di intelligenza artificiale. \\
+        \hline
+        Usabilità &
+        Funzionalità dell'interfaccia amministrativa, configurazione e
+        monitoraggio del sistema. \\
+        \hline
+        Sicurezza &
+        Protezione delle informazioni, isolamento dei tenant e gestione
+        degli accessi e delle autorizzazioni. \\
+        \hline
+        Manutenibilità &
+        Organizzazione modulare dell'architettura ed estendibilità dei
+        componenti e dei canali di acquisizione. \\
+        \hline
+        Compatibilità &
+        Integrazione con i canali di comunicazione e con i sistemi esterni
+        attraverso le interfacce previste. \\
+        \hline
+    \end{tabular}
+\end{table}
 
 \subsection{Metriche di qualità di prodotto}
 \label{sec:metriche-prodotto}
@@ -184,11 +220,14 @@ la valutazione della qualità del prodotto.
 La Tabella~\ref{tab:metriche-prodotto} riassume le metriche individuate e
 le relative soglie.
 
-\begin{table}[htbp]
+\begin{table}[h!]
     \centering
     \small
+    \caption{Metriche di qualità di prodotto e relativi valori di riferimento}
+    \label{tab:metriche-prodotto}
     \begin{tabular}{|c|p{6cm}|c|c|}
         \hline
+        \rowcolor[gray]{0.88}
         \textbf{Codice} & \textbf{Metrica} &
         \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
         \hline
@@ -203,17 +242,12 @@ le relative soglie.
         MPD-5 & Requisiti opzionali soddisfatti & $0\%$ & $100\%$ \\
         \hline
     \end{tabular}
-    \caption{Metriche di qualità di prodotto e relativi valori di riferimento}
-    \label{tab:metriche-prodotto}
 \end{table}
 
 Le metriche MPD-1 e MPD-2 possono essere rilevate durante la produzione e
 la verifica della documentazione. Le metriche MPD-3, MPD-4 e MPD-5 potranno
 essere misurate quando saranno disponibili funzionalità implementate e
 verificabili rispetto ai requisiti definiti.
-
-Qualora una categoria di requisiti non sia presente nell'Analisi dei
-Requisiti, la relativa metrica non viene applicata.
 
 \subsubsection{Motivazione delle soglie}
 
