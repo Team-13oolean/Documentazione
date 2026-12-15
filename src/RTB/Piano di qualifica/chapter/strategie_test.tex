@@ -32,13 +32,21 @@ alla Specifica Tecnica.
 La verifica si compone di due tipi di analisi complementari.
 
 \paragraph{Analisi statica.}
-Controlla gli artefatti senza eseguirli. Si applica a:
+Controlla gli artefatti senza eseguirli e si divide in due attività distinte.
 \begin{itemize}
-  \item \textbf{Documentazione}: verifica manuale svolta dal verificatore durante la
-        revisione della Pull Request, come previsto dalle Norme di Progetto
-        (coerenza di stile, correttezza formale, coerenza dei contenuti);
-  \item \textbf{Codice}: controlli automatici di stile e qualità del codice,
-        integrati nella pipeline di CI. % TODO: indicare gli strumenti dopo il PoC
+  \item \textbf{Revisione manuale}: svolta dal verificatore durante la revisione della
+        Pull Request, su documentazione e codice. Per i documenti controlla coerenza di
+        stile, correttezza formale e coerenza dei contenuti, come previsto dalle Norme di
+        Progetto; per il codice controlla la correttezza della logica, la leggibilità e la
+        pertinenza delle modifiche rispetto alla issue.
+  \item \textbf{Analisi statica automatica del codice}: eseguita dalla pipeline di CI a ogni
+        Pull Request, senza intervento umano. Segnala le violazioni delle regole di stile e
+        formattazione, i possibili errori e gli altri problemi individuabili senza eseguire
+        il codice. Il superamento di questi controlli è condizione necessaria, ma non
+        sostitutiva, della revisione manuale.
+        % TODO (dopo il PoC): indicare gli strumenti scelti e, per ciascuno, quali aspetti
+        % del codice verifica (es. stile e formattazione, complessità, duplicazioni,
+        % vulnerabilità delle dipendenze), insieme alle soglie che bloccano il merge.
 \end{itemize}
 
 \paragraph{Analisi dinamica.}
@@ -46,7 +54,13 @@ Controlla il comportamento del sistema eseguendolo. Comprende l'esecuzione dei t
 descritti nelle sottosezioni seguenti e la misura della copertura del codice. % TODO: soglie di copertura dal cruscotto delle metriche
 
 \subsection{Strumenti di test}
-% TODO: da completare dopo il PoC, insieme alla Specifica Tecnica.
+% TODO: da completare dopo il PoC, insieme alla Specifica Tecnica. Verranno definiti:
+% - i framework di test per backend e frontend;
+% - gli strumenti di analisi statica del codice e di misura della copertura, indicando
+%   per ciascuno quali aspetti verifica;
+% - gli strumenti per simulare (mock) i servizi esterni, come LLM, API REST di
+%   destinazione e posta in uscita;
+% - l'integrazione di questi strumenti nella pipeline di CI.
 
 \subsection{Stato dei test}
 
@@ -59,10 +73,20 @@ Ogni test riportato nelle tabelle di questo documento ha uno stato, indicato con
 \end{itemize}
 
 \subsection{Test di unità}
-% TODO: da completare dopo il PoC (tabella TU-n).
+% TODO: da completare dopo il PoC (tabella TU-n). Verranno definiti:
+% - l'elenco delle unità da testare, organizzato per componente architetturale della
+%   Specifica Tecnica;
+% - per ogni test: codice TU-n, descrizione, unità verificata e stato;
+% - le dipendenze da sostituire con mock o stub;
+% - la soglia di copertura del codice richiesta.
 
 \subsection{Test di integrazione}
-% TODO: da completare dopo il PoC (tabella TI-n).
+% TODO: da completare dopo il PoC (tabella TI-n). Verranno definiti:
+% - le interazioni tra moduli da verificare (canali di ingresso, pipeline di
+%   elaborazione, servizio LLM, database, API REST di destinazione, posta in uscita),
+%   a partire dalla Specifica Tecnica;
+% - per ogni test: codice TI-n, descrizione, componenti coinvolti e stato;
+% - i servizi esterni da sostituire con mock.
 
 \subsection{Test di sistema}
 
@@ -485,3 +509,5 @@ ma una validazione condivisa con la proponente.
   TA-70 & Verifica che l'attore possa eseguire con successo: estrazione di richieste dai meeting & UC 70 & NI \\
   \hline
 \end{longtable}
+
+
