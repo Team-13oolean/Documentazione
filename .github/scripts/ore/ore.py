@@ -11,15 +11,23 @@ Si contano solo le issue con il campo "Da rendicontare" impostato a "Sì".
 Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
 (sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
 
-Per lo sprint N scrive, nella cartella indicata in [uscita]:
+Per lo sprint N scrive, nella cartella indicata in [uscita] cartella
+(Piano di Progetto):
   sprint_N_consuntivo.tex  ore e costi dello sprint per membro e ruolo,
                            avanzamento per ruolo e tendenza, ore per membro,
                            Burndown di progetto;
   sprint_N_burndown.csv    dati del Burndown (richiede pgfplots nel documento).
+e nella cartella indicata in [uscita] cruscotto (Piano di Qualifica):
+  cruscotto_processo.tex   metriche di processo dello sprint N con l'esito
+                           rispetto alle soglie di [metriche];
+  cruscotto_prodotto.tex   metriche di prodotto, con l'indice di Gulpease dei
+                           documenti compilati in output/ (serve pdftotext).
+Le metriche che il Project e GitHub non permettono di ricavare risultano N.D.
 I file si possono rigenerare quante volte serve: vengono sovrascritti.
 
 Requisiti: Python 3.11+ e GitHub CLI (`gh`) autenticato con lo scope
-"read:project" (gh auth refresh -s read:project).
+"read:project" (gh auth refresh -s read:project). Per il Gulpease serve
+pdftotext (Poppler); se manca, la metrica risulta N.D.
 
 Uso, dalla radice del repository:
     python .github/scripts/ore/ore.py 3
@@ -34,7 +42,7 @@ import subprocess
 import sys
 import tomllib
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 QUI = Path(__file__).parent
@@ -59,7 +67,7 @@ query($org: String!, $num: Int!, $campo: String!, $dopo: String) {
         pageInfo { hasNextPage endCursor }
         nodes {
           content {
-            ... on Issue { number title assignees(first: 10) { nodes { login } } }
+            ... on Issue { number title closedAt stateReason assignees(first: 10) { nodes { login } } }
           }
           fieldValues(first: 30) {
             nodes {
@@ -125,6 +133,10 @@ def leggi_project(conf):
                 "rendicontare": valori.get(campi["rendicontare"]),
                 "verificatore": valori.get(campi["verificatore"]),
                 "ore_verifica": valori.get(campi["ore_verifica"]),
+                "ore_preventivate": valori.get(campi.get("ore_preventivate", "")),
+                # Data di chiusura, solo per le issue completate (non per quelle "not planned")
+                "chiusa": (date.fromisoformat(cont["closedAt"][:10])
+                           if cont.get("closedAt") and cont.get("stateReason") == "COMPLETED" else None),
                 "valori": valori,
             })
         pagine = dati["items"]["pageInfo"]
@@ -177,6 +189,48 @@ def filtro_vista(testo, campi_noti):
     return rispetta
 
 
+def leggi_pull_request(repository):
+    """Pull request unite in main, con le revisioni (per PR Resolution Time e Review Coverage)."""
+    r = subprocess.run([trova_gh(), "pr", "list", "--repo", repository, "--state", "merged",
+                        "--base", "main", "--limit", "1000",
+                        "--json", "number,author,createdAt,mergedAt,reviews"],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        sys.exit(f"Errore nella lettura delle pull request:\n{r.stderr}")
+    pr = []
+    for p in json.loads(r.stdout):
+        autore = (p.get("author") or {}).get("login")
+        pr.append({
+            "numero": p["number"],
+            "aperta": datetime.fromisoformat(p["createdAt"].replace("Z", "+00:00")),
+            "unita": datetime.fromisoformat(p["mergedAt"].replace("Z", "+00:00")),
+            # Approvata da un membro diverso dall'autore
+            "approvata": any(v["state"] == "APPROVED" and (v.get("author") or {}).get("login") != autore
+                             for v in p.get("reviews") or []),
+        })
+    return pr
+
+
+def gulpease(pdf):
+    """Indice di Gulpease del testo discorsivo di un PDF (servono i paragrafi di almeno
+    15 parole: tabelle, indici ed elenchi di codici altererebbero il conteggio delle frasi).
+    Restituisce None se il PDF o pdftotext non sono disponibili."""
+    programma = shutil.which("pdftotext")
+    if not programma or not Path(pdf).exists():
+        return None
+    testo = subprocess.run([programma, "-enc", "UTF-8", str(pdf), "-"],
+                           capture_output=True).stdout.decode("utf-8", "replace")
+    parola = r"[A-Za-zÀ-ÿ]+"
+    paragrafi = [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n\s*\n", testo)]
+    prosa = " ".join(x for x in paragrafi if len(re.findall(parola, x)) >= 15
+                     and re.search(r"[a-zà-ÿ][.!?]( |$)", x) and ". . ." not in x)
+    parole = re.findall(parola, prosa)
+    if not parole:
+        return None
+    frasi = len(re.findall(r"[a-zà-ÿ)][.!?;](?= |$)", prosa)) or 1
+    return 89 + (300 * frasi - 10 * sum(map(len, parole))) / len(parole)
+
+
 # ============================ FORMATTAZIONE ============================
 
 def num(x):
@@ -215,6 +269,28 @@ def tabella(colonne, intestazione, righe, didascalia, etichetta, legenda=""):
         t += [f"\t\\\\[2pt]{{\\footnotesize {legenda}}}"]
     t += [f"\t\\captionof{{table}}{{{didascalia}}}", f"\t\\label{{{etichetta}}}", "\\end{center}"]
     return "\n".join(t)
+
+
+def tabella_mobile(colonne, intestazione, righe, didascalia, etichetta):
+    """Tabella in ambiente table, con la didascalia sopra (stile del Piano di Qualifica)."""
+    t = ["\\begin{table}[htbp]", "\t\\centering", f"\t\\caption{{{didascalia}}}",
+         f"\t\\label{{{etichetta}}}", "\t\\small", f"\t\\begin{{tabular}}{{{colonne}}}",
+         "\t\t\\hline", "\t\t\\rowcolor[gray]{0.88}",
+         "\t\t" + " & ".join(grassetto(h) for h in intestazione) + " \\\\", "\t\t\\hline"]
+    t += ["\t\t" + " & ".join(r) + " \\\\ \\hline" for r in righe]
+    t += ["\t\\end{tabular}", "\\end{table}"]
+    return "\n".join(t)
+
+
+def esito(valore, soglie):
+    """O (ottimale), A (accettabile) o N (non accettabile) rispetto alle soglie
+    di [metriche]: con verso "alto" sono migliori i valori alti, con "basso" quelli bassi."""
+    if valore is None:
+        return "N.D."
+    meglio = (lambda x, s: x >= s) if soglie["verso"] == "alto" else (lambda x, s: x <= s)
+    if meglio(round(valore, 4), soglie["ottimale"]):
+        return "O"
+    return "A" if meglio(round(valore, 4), soglie["accettabile"]) else "N"
 
 
 # ============================== PROGRAMMA ==============================
@@ -386,6 +462,99 @@ def main():
 
     print(f"Sprint {N}: {len(attivita)} attività, {num(totale_sprint)} ore nello sprint, "
           f"{num(tot_usate)} ore dall'inizio del progetto. File scritti in {uscita}")
+
+    # ===================== CRUSCOTTO DEL PIANO DI QUALIFICA =====================
+    # Metriche di processo e di prodotto al termine dello sprint N, con l'esito
+    # rispetto alle soglie di [metriche] (le stesse del Piano di Qualifica).
+    METRICHE = conf["metriche"]
+    uscita_q = Path(a.uscita or conf["uscita"]["cruscotto"])
+    uscita_q.mkdir(parents=True, exist_ok=True)
+    fine = SPRINT[N][1]
+    valori = {}
+
+    # Issue rendicontabili pianificate negli sprint (anche quelle ancora senza ore)
+    pianificate = [(int(i["sprint"].split()[-1]), i) for i in ISSUE
+                   if i["sprint"] and i["rendicontare"] == conf["campi"]["rendicontare_si"]]
+    completata = lambda i, entro: i["chiusa"] is not None and i["chiusa"] <= entro
+
+    # MPC-1 SPI e MPC-2 CPI, cumulati dall'inizio del progetto:
+    # PV = ore preventivate delle issue pianificate fino allo sprint N,
+    # EV = ore preventivate di quelle completate entro la fine dello sprint N,
+    # AC = ore effettive e di verifica rendicontate fino allo sprint N.
+    fino_a_n = [i for s, i in pianificate if s <= N]
+    senza_stima = [i for i in fino_a_n if not i["ore_preventivate"]]
+    for i in senza_stima:
+        avvisi.append(f"#{i['numero']} {i['titolo']}: senza '{conf['campi']['ore_preventivate']}', "
+                      "esclusa da SPI e CPI")
+    pv = sum(i["ore_preventivate"] or 0 for i in fino_a_n)
+    ev = sum(i["ore_preventivate"] or 0 for i in fino_a_n if completata(i, fine))
+    valori["MPC-1"] = ev / pv if pv else None
+    valori["MPC-2"] = ev / tot_usate if tot_usate else None
+
+    # MPC-3 RSI e MPC-4 TE: non ricavabili dal Project
+    valori["MPC-3"] = valori["MPC-4"] = None
+
+    # MPC-5 TCR: issue dello sprint N completate entro la sua fine
+    dello_sprint = [i for s, i in pianificate if s == N]
+    fatte = [i for i in dello_sprint if completata(i, fine)]
+    valori["MPC-5"] = len(fatte) / len(dello_sprint) if dello_sprint else None
+
+    # MPC-6 PRRT e MPC-7 RC: pull request unite in main durante lo sprint N
+    pr = [p for p in leggi_pull_request(conf["project"]["repository"])
+          if SPRINT[N][0] <= p["unita"].date() <= fine]
+    valori["MPC-6"] = (sum((p["unita"] - p["aperta"]).total_seconds() for p in pr) / 86400 / len(pr)
+                       if pr else None)
+    valori["MPC-7"] = sum(p["approvata"] for p in pr) / len(pr) if pr else None
+
+    # MPD-1: indice di Gulpease medio dei documenti compilati in output/
+    indici = {doc: gulpease(pdf) for doc, pdf in conf["gulpease"].items()}
+    misurati = {d: g for d, g in indici.items() if g is not None}
+    valori["MPD-1"] = sum(misurati.values()) / len(misurati) if misurati else None
+    for d in indici:
+        if indici[d] is None:
+            avvisi.append(f"Gulpease non calcolato per {d} (manca il PDF o pdftotext)")
+
+    # MPD-2...MPD-5: errori in verifica e requisiti soddisfatti, non ricavabili dal Project
+    for codice in METRICHE:
+        valori.setdefault(codice, None)
+
+    # MPC-8 QMCR: metriche misurate (escluso il QMCR stesso) che rispettano la soglia accettabile
+    misurate = [c for c, v in valori.items() if v is not None and c != "MPC-8"]
+    valori["MPC-8"] = (sum(esito(valori[c], METRICHE[c]) in ("O", "A") for c in misurate) / len(misurate)
+                       if misurate else None)
+
+    def formatta(codice, v):
+        if v is None:
+            return "N.D."
+        unita = METRICHE[codice].get("unita", "")
+        if unita == "%":
+            return f"{100 * v:.0f}\\%"
+        if unita == "giorni":
+            return num(v) + " giorni"
+        return num(v)
+
+    def tabella_metriche(prefisso, didascalia, etichetta):
+        righe = [[c, METRICHE[c]["nome"], formatta(c, valori[c]), esito(valori[c], METRICHE[c])]
+                 for c in METRICHE if c.startswith(prefisso)]
+        return tabella_mobile("|c|p{5.5cm}|c|c|", ["Codice", "Metrica", "Valore rilevato", "Esito"],
+                              righe, didascalia, etichetta)
+
+    intestazione = "% FILE GENERATO DA .github/scripts/ore/ore.py: non modificare a mano."
+    (uscita_q / "cruscotto_processo.tex").write_text("\n\n".join([
+        intestazione,
+        tabella_metriche("MPC", f"Riepilogo delle metriche di qualità di processo (Sprint {N})",
+                         "tab:cruscotto-processo")]) + "\n", encoding="utf-8")
+    dettaglio = ", ".join(f"\\textit{{{tex(d)}}} {g:.1f}".replace(".", ",") for d, g in
+                          sorted(misurati.items(), key=lambda x: -x[1]))
+    (uscita_q / "cruscotto_prodotto.tex").write_text("\n\n".join([
+        intestazione,
+        tabella_metriche("MPD", f"Riepilogo delle metriche di qualità di prodotto (Sprint {N})",
+                         "tab:cruscotto-prodotto")]
+        + ([f"Indice di Gulpease dei singoli documenti: {dettaglio}."] if dettaglio else [])) + "\n",
+        encoding="utf-8")
+    print(f"Cruscotto dello Sprint {N}: PV {num(pv)}, EV {num(ev)}, AC {num(tot_usate)} ore; "
+          f"{len(fatte)}/{len(dello_sprint)} issue completate; {len(pr)} pull request. "
+          f"File scritti in {uscita_q}")
     if avvisi:
         print(f"\n{len(avvisi)} avvisi (issue con ore non conteggiate):")
         for x in avvisi:
