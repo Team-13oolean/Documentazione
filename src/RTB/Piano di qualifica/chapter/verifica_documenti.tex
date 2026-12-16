@@ -1,6 +1,57 @@
 \section{Verifica della documentazione}\label{sec:verifica-documenti}
-% TODO: lista di controllo che il Verificatore usa sulle PR dei documenti,
-% ricavata dalle Norme di Progetto (struttura, registro delle modifiche,
-% versione, date, nomi dei file, glossario, contenuto, titolo della PR,
-% campi Verificatore e Ore verifica nel Project).
-% Tabella Elemento | Controllo, raggruppata per argomento.
+
+La verifica del documento viene effettuata tramite un processo sistematico di analisi statica (basata su una lista di controllo) che viene eseguito su tutti i documenti creati dal gruppo prima che vengano integrati nel \texttt{main}. Tale processo viene eseguito dal Verificatore durante la revisione della Pull Request, con lo scopo di assicurarsi che i documenti siano conformi alle \textit{Norme di Progetto}, privi di errori e che garantiscano uniformità e tracciabilità per l'intero ciclo di vita documentale.
+
+\subsection{Procedura operativa di verifica}
+
+Come detto precedentemente, ogni Pull Request Review segue una procedura standardizzata composta da quattro fasi:
+
+\begin{enumerate}
+	\item \textbf{Presa in carico e indipendenza:} il processo di verifica inizia quando l'autore rimuove lo stato \textit{draft} (bozza) dalla Pull Request dopo aver completato la lista di autoverifica e aver collegato l'Issue di riferimento (\texttt{Closes \#N}). Nel rispetto del principio di indipendenza della verifica, il Verificatore assegnato non può coincidere né con l'assegnatario della Issue né con l'autore delle modifiche.
+	\item \textbf{Ispezione dei sorgenti e dell'anteprima PDF:} il Verificatore esamina sia le modifiche ai file sorgente nel \textit{diff} sia l'anteprima PDF generata automaticamente da GitHub Actions, applicando punto per punto la lista di controllo descritta nella Tabella~\ref{tab:checklist-documenti}.
+	\item \textbf{Gestione delle non conformità:} errori di battitura, incoerenze o violazioni delle norme vengono evidenziati dal revisore attraverso commenti dettagliati nella revisione della Pull Request. L'autore infine effettua le correzioni sullo stesso branch e richiede una nuova verifica fin quando tutti i controlli non sono soddisfatti.
+	\item \textbf{Approvazione, rendicontazione e rilascio:} una volta che tutti i controlli sono stati superati, il Verificatore approva la Pull Request e segna sulla relativa Issue presente nel GitHub Project il proprio nominativo come \texttt{Verificatore} e il tempo impiegato in \texttt{Ore verifica} (non è infatti necessaria l'apertura di una seconda Issue per la verifica). Per tutti i documenti in \texttt{src/} (ad eccezione dei \textit{Verbali interni}) è necessaria anche l'approvazione finale del Responsabile, mentre per i \textit{Verbali interni} è sufficiente l'approvazione del Verificatore.
+\end{enumerate}
+
+\subsection{Lista di controllo}
+
+La Tabella~\ref{tab:checklist-documenti} raccoglie la lista di controllo utilizzata dal Verificatore sulle Pull Request documentali, ricavata dalle \textit{Norme di Progetto} e organizzata per area tematica.
+
+{
+	\small
+	\renewcommand{\arraystretch}{1.3}
+	\begin{longtable}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{11.3cm}|}
+	\caption{Lista di controllo per la verifica della documentazione}\label{tab:checklist-documenti}\\
+	\hline
+	\rowcolor[gray]{0.88} \textbf{Elemento} & \textbf{Controllo} \\ \hline
+	\endfirsthead
+	\hline
+	\rowcolor[gray]{0.88} \textbf{Elemento} & \textbf{Controllo} \\ \hline
+	\endhead
+
+	\multicolumn{2}{|l|}{\cellcolor[gray]{0.94}\textbf{Struttura e compilazione}} \\* \hline
+	Template e struttura del documento & Il documento rispetta il template del gruppo, composto nell'ordine da copertina con titolo e data, registro delle modifiche, indice e corpo del documento. \\ \hline
+	Compilazione CI e impaginazione PDF & Il workflow di GitHub Actions termina senza errori e l'anteprima PDF allegata alla Pull Request risulta priva di anomalie grafiche. \\ \hline
+
+	\multicolumn{2}{|l|}{\cellcolor[gray]{0.94}\textbf{Versionamento e registro delle modifiche}} \\* \hline
+	Numero di versione (\texttt{X.Y.Z}) & Per tutti i documenti versionati, la prima stesura parte da \texttt{0.1.0}, mentre le successive vengono codificate in base al tipo di intervento: \texttt{Z} per le correzioni o modifiche minori, \texttt{Y} per le aggiunte o modifiche sostanziali (in questo caso azzerando \texttt{Z}), \texttt{X} esclusivamente all'approvazione del Responsabile per il rilascio (azzerando \texttt{Y} e \texttt{Z}).  \\ \hline
+	Registro delle modifiche & Le righe sono ordinate cronologicamente dalla modifica più recente (in alto) alla più vecchia (in basso) e riportano versione, data, autore, descrizione sintetica delle modifiche e nome del Verificatore (che deve essere diverso dall'autore). \\ \hline
+	Registrazione dell'approvazione & In caso di rilascio, l'approvazione del Responsabile è registrata su una riga dedicata con il Responsabile come autore, la dicitura ``Approvazione del documento'' come descrizione e il valore \texttt{-} nella colonna del Verificatore. \\ \hline
+
+	\multicolumn{2}{|l|}{\cellcolor[gray]{0.94}\textbf{Date, nomenclatura e convenzioni tipografiche}} \\* \hline
+	Formato delle date & Tutte le date seguono il formato ISO 8601 \texttt{AAAA-MM-GG}. \\ \hline
+	Nomi dei file & I nomi dei file sono interamente in minuscolo con il carattere \texttt{\_} come separatore; se includono una data, questa viene inserita in coda nel formato \texttt{AAAA-MM-GG}. \\ \hline
+	Convenzioni tipografiche e riferimenti & I riferimenti a file, branch o comandi sono formattati in carattere \texttt{monospace}, mentre i riferimenti interni alla documentazione sono formattati in \textit{corsivo}. \\ \hline
+	Glossario & Se nel documento sono presenti termini definiti nel \textit{Glossario}, la prima occorrenza di ogni termine viene segnata in automatico dalla CI con il pedice G e il relativo link al \textit{Glossario} (esclusi i verbali e le tabelle). \\ \hline
+
+	\multicolumn{2}{|l|}{\cellcolor[gray]{0.94}\textbf{Contenuto e correttezza formale}} \\* \hline
+	Ortografia, sintassi e stile & Il documento è privo di errori grammaticali o sintattici e mantiene uno stile chiaro e uniforme con il resto della documentazione. \\ \hline
+	Completezza e coerenza dei contenuti & I contenuti soddisfano gli obiettivi della Issue, non presentano ambiguità o sezioni incomplete e risultano conformi alle norme. \\ \hline
+	Requisiti specifici per i verbali & I verbali riportano informazioni come data, orario, piattaforma, ruoli della seduta, partecipanti, ordine del giorno e resoconto; inoltre le decisioni e i task seguono la codifica \texttt{DEC-X.Y} / \texttt{T-X.Y} nei verbali interni e \texttt{DEC-EX.Y} / \texttt{T-EX.Y} nei verbali esterni. \\ \hline
+
+	\multicolumn{2}{|l|}{\cellcolor[gray]{0.94}\textbf{Pull Request, configurazione e GitHub Project}} \\* \hline
+	Titolo e descrizione della Pull Request & Il titolo della Pull Request è sintetico e conforme al formato Conventional Commits \texttt{<tipo>(<ambito>): <descrizione>}. Inoltre, nel corpo è compilato il template della Pull Request con sintesi delle modifiche, checklist dell'autore completata e collegamento alla Issue (\texttt{Closes \#N}). \\ \hline
+	Branch e messaggi di commit & Tutte le modifiche sono sviluppate su un branch dedicato e includono solo modifiche pertinenti alla Issue. Anche i messaggi di commit rispettano lo standard Conventional Commits \texttt{<tipo>(<ambito>): <descrizione>}. \\ \hline
+	Campi della Issue nel GitHub Project & Sulla Issue è presente un unico assegnatario e risultano compilati i campi \texttt{Sprint}, \texttt{Ruolo}, \texttt{Ore effettive} e \texttt{Da rendicontare}; al termine della revisione il Verificatore compila i campi \texttt{Verificatore} e \texttt{Ore verifica} per la contabilizzazione delle sue ore. \\ \hline
+	\end{longtable}
+}
