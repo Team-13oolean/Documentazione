@@ -1,0 +1,87 @@
+\subsection{Utilizzo di strumenti di Intelligenza Artificiale}
+\label{sec:ia}
+Il gruppo ha deciso di regolamentare l'utilizzo di strumenti di Intelligenza Artificiale generativa (chat, assistenti integrati nell'editor e agenti) all'interno di tutte le attività di progetto. Come riferimento viene adottato il modello presentato nel seminario \textit{Agentic Software Engineering} del corso, a cui si rimanda per i concetti e la terminologia utilizzati in questa sezione (in particolare \textit{harness}, guide, sensori e vincoli).
+
+Non rientra in questa sezione l'utilizzo degli LLM come componente del prodotto \textbf{AIRA}, che è disciplinato dall'\textit{Analisi dei Requisiti}.
+
+\subsubsection{Principi}
+Ogni membro del gruppo che utilizza strumenti di Intelligenza Artificiale dovrà rispettare i seguenti principi:
+\begin{itemize}
+	\item \textbf{Centralità del giudizio umano}: le decisioni su cosa realizzare e le attività di verifica e approvazione sono di competenza esclusiva dei membri del gruppo, secondo i ruoli assegnati. Lo strumento può formulare proposte e produrre contenuti, ma un'approvazione espressa da uno strumento non ha alcun valore ai fini del processo;
+	\item \textbf{Responsabilità dell'autore}: l'autore di un contenuto ne risponde integralmente, indipendentemente dagli strumenti utilizzati per produrlo, e dovrà essere in grado di illustrarne il funzionamento e le scelte. Non è ammesso delegare a uno strumento un compito che l'autore non sarebbe in grado di svolgere, poiché non ne potrebbe valutare il risultato;
+	\item \textbf{Distinzione tra verifica e validazione}: il superamento dei controlli automatici attesta la conformità del prodotto alle regole stabilite, ma non la sua correttezza rispetto ai requisiti e al dominio, che dovrà essere accertata da un membro del gruppo;
+	\item \textbf{Precedenza dei controlli sulla delega}: un'attività può essere affidata a uno strumento solo se il gruppo dispone di controlli adeguati a valutarne il risultato;
+	\item \textbf{Riservatezza}: nessun materiale riservato potrà essere fornito agli strumenti, come indicato nella sezione~\ref{sec:ia-non-consentiti};
+	\item \textbf{Conformità}: le presenti norme sono subordinate al \textit{Regolamento del Progetto} e alle indicazioni di docenti e proponente.
+\end{itemize}
+
+\subsubsection{Configurazione del repository}
+Ogni repository contenente codice dovrà includere i seguenti elementi, versionati e mantenuti dall'\textbf{Amministratore}:
+\begin{itemize}
+	\item \textbf{Istruzioni di progetto}: il file \texttt{AGENTS.md}, posto nella radice del repository, riporta in forma sintetica architettura, convenzioni e definizione di fatto, rimandando al \textit{Glossario} e ai diagrammi per il dettaglio;
+	\item \textbf{Gate}: un comando unico [DA DEFINIRE] che esegue i controlli definiti nel \textit{Piano di Qualifica}. Il gate viene eseguito dall'hook \texttt{pre-commit} e dalla CI;
+	\item \textbf{Configurazione dell'agente}: la configurazione di progetto dell'agente impedisce almeno di aggirare gli hook, eseguire push o merge su \texttt{main}, leggere file contenenti segreti e modificare gate e soglie. Inoltre disattiva l'attribuzione automatica dei commit allo strumento, come indicato nella sezione~\ref{sec:ia-tracciabilita}.
+\end{itemize}
+Le regole di progetto dovranno trovarsi esclusivamente nel repository e non nelle configurazioni personali dei membri. Ogni modifica che indebolisce un controllo (ad esempio la rimozione di un test, l'abbassamento di una soglia o l'aggiunta di una nuova eccezione) dovrà essere motivata nella Pull Request e approvata dal Responsabile.
+
+Quando un agente commette un errore ricorrente, il membro che lo rileva dovrà aprire una issue per prevenirlo: se l'errore può essere rilevato da un programma si aggiunge un nuovo controllo automatico, altrimenti si integrano le istruzioni di progetto. Queste issue vengono discusse durante la retrospettiva.
+
+\subsubsection{Strumenti ammessi}
+Il gruppo ha stabilito i modelli ammessi per ciascuna attività, riportati nella tabella seguente.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Modelli ammessi per attività}
+	\label{tab:strumenti-ia}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}
+			|X|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Attività} &
+		\centering\arraybackslash\textbf{Modelli ammessi} \\
+		\hline
+		Codifica e test & \textbf{Claude Opus 5.5} o modelli di capacità pari o superiore, approvati in un verbale interno \\ \hline
+		Analisi e documentazione & Qualsiasi modello \\ \hline
+	\end{tabularx}
+\end{table}
+
+\subsubsection{Usi non consentiti}
+\label{sec:ia-non-consentiti}
+Nell'utilizzo degli strumenti di Intelligenza Artificiale non è ammesso:
+\begin{itemize}
+	\item Fornire a qualsiasi modello materiale riservato, ovvero documenti, dati o codice non pubblici della proponente, dati personali, credenziali, token e chiavi API;
+	\item Delegare a uno strumento l'esito di una verifica o di un'approvazione;
+	\item Inserire nei documenti requisiti, decisioni, dati o riferimenti generati e non verificati, oppure non concordati con la proponente;
+	\item Redigere verbali contenenti argomenti non discussi durante l'incontro;
+	\item Inviare a committente o proponente testi generati senza la revisione del mittente.
+\end{itemize}
+
+\subsubsection{Tracciabilità e verifica}
+\label{sec:ia-tracciabilita}
+I commit dovranno essere attribuiti esclusivamente al membro del gruppo che li effettua. I messaggi di commit non dovranno contenere riferimenti agli strumenti utilizzati, in particolare righe \texttt{Co-authored-by}, che renderebbero lo strumento un contributore del repository. Per questo motivo:
+\begin{itemize}
+	\item l'attribuzione automatica viene disattivata nella configurazione di progetto dell'agente (in Claude Code tramite l'impostazione \texttt{attribution} nel file \texttt{.claude/settings.json});
+	\item la CI rifiuta i commit che contengono tale attribuzione.
+\end{itemize}
+
+L'utilizzo degli strumenti dovrà essere dichiarato nella Pull Request, nell'apposita sezione del template, indicando il modello utilizzato, i contenuti prodotti e i controlli effettuati personalmente dall'autore oltre al gate.
+
+Il Verificatore, oltre ai criteri indicati nella sezione \textit{Fasi di vita di un documento}, controlla in particolare gli aspetti che i controlli automatici non sono in grado di rilevare:
+\begin{itemize}
+	\item la correttezza rispetto al dominio e ai requisiti;
+	\item l'assenza di dati o riferimenti inventati;
+	\item la presenza di test che esprimano regole del dominio;
+	\item l'assenza di modifiche non dichiarate alla configurazione del repository.
+\end{itemize}
+Il Verificatore può utilizzare uno strumento di Intelligenza Artificiale come supporto, ma l'esito della verifica resta una sua valutazione personale.
+
+\subsubsection{Revisione linguistica}
+È consentito l'utilizzo degli strumenti di Intelligenza Artificiale come supporto alla revisione linguistica dei contenuti prodotti, in particolare per:
+\begin{itemize}
+	\item l'individuazione di errori grammaticali;
+	\item l'individuazione di errori di battitura;
+	\item la verifica della corretta formulazione delle frasi.
+\end{itemize}
+Tale utilizzo è ammesso solo su testi già redatti dall'autore e non dovrà alterarne il contenuto. Trattandosi di un'attività di supporto alla stesura, non richiede la dichiarazione nella Pull Request prevista nella sezione~\ref{sec:ia-tracciabilita}.
