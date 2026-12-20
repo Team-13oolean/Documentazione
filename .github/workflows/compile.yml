@@ -95,6 +95,8 @@ jobs:
             # Sono considerati documenti principali i file con \documentclass non commentato.
             grep -qE '^[^%]*\\documentclass' "$tex" || continue
             dir=$(dirname "$tex")
+            # Esclusione della cartella Verbali Esterni dalla compilazione automatica
+            case "$dir" in "src/Verbali/Verbali esterni"/*) continue ;; esac
             # Il documento viene compilato solo se la sua cartella contiene file modificati.
             if [ "$compile_all" = true ] || grep -q "^${dir}/" <<<"$changed"; then
               printf '%s\0' "$tex" >> roots.list
