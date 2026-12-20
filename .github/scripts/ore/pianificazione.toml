@@ -44,25 +44,32 @@ cruscotto = "src/RTB/Piano di qualifica/chapter/generati" # tabelle del cruscott
 # ---------------------------------------------------------------------
 #  Metriche del cruscotto: nomi e soglie come nel Piano di Qualifica
 #  (qualità di processo e di prodotto). Se cambiano nel documento, vanno
-#  aggiornate anche qui.
-#  verso = "alto": sono migliori i valori alti; "basso": quelli bassi.
-#  unita = "%" (valore tra 0 e 1, mostrato in percentuale) o "giorni".
-#  Le metriche che lo script non sa ricavare risultano N.D.
+#  aggiornate anche qui. I codici si possono rinumerare liberamente.
+#  id       = cosa calcola lo script (spi, cpi, rsi, tcr, prrt, rc, qmcr,
+#             gulpease); un id che lo script non conosce risulta N.D.
+#  verso    = "alto": sono migliori i valori alti; "basso": quelli bassi.
+#  unita    = "%" (valore tra 0 e 1, mostrato in percentuale) o "giorni".
+#  storico  = true per le metriche non cumulative, mostrate sprint per
+#             sprint nel grafico di andamento del cruscotto.
 # ---------------------------------------------------------------------
 [metriche]
-"MPC-1" = { nome = "Schedule Performance Index (SPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
-"MPC-2" = { nome = "Cost Performance Index (CPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
-"MPC-3" = { nome = "Requirements Stability Index (RSI)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPC-4" = { nome = "Time Efficiency (TE)", accettabile = 0.75, ottimale = 0.9, verso = "alto", unita = "%" }
-"MPC-5" = { nome = "Task Completion Rate (TCR)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPC-6" = { nome = "PR Resolution Time (PRRT)", accettabile = 3, ottimale = 1, verso = "basso", unita = "giorni" }
-"MPC-7" = { nome = "Review Coverage (RC)", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPC-8" = { nome = "Quality Metrics Compliance Rate (QMCR)", accettabile = 0.8, ottimale = 0.95, verso = "alto", unita = "%" }
-"MPD-1" = { nome = "Indice di Gulpease (media dei documenti)", accettabile = 40, ottimale = 60, verso = "alto" }
-"MPD-2" = { nome = "Errori ortografici", accettabile = 5, ottimale = 0, verso = "basso" }
-"MPD-3" = { nome = "Requisiti obbligatori soddisfatti", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPD-4" = { nome = "Requisiti desiderabili soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPD-5" = { nome = "Requisiti opzionali soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPC-1" = { id = "spi", nome = "Schedule Performance Index (SPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
+"MPC-2" = { id = "cpi", nome = "Cost Performance Index (CPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
+"MPC-3" = { id = "rsi", nome = "Requirements Stability Index (RSI)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-4" = { id = "tcr", nome = "Task Completion Rate (TCR)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-5" = { id = "prrt", nome = "PR Resolution Time (PRRT)", accettabile = 3, ottimale = 1, verso = "basso", unita = "giorni", storico = true }
+"MPC-6" = { id = "rc", nome = "Review Coverage (RC)", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-7" = { id = "qmcr", nome = "Quality Metrics Compliance Rate (QMCR)", accettabile = 0.8, ottimale = 0.95, verso = "alto", unita = "%", storico = true }
+"MPD-1" = { id = "gulpease", nome = "Indice di Gulpease (media dei documenti)", accettabile = 40, ottimale = 60, verso = "alto" }
+"MPD-2" = { id = "req_obbligatori", nome = "Requisiti obbligatori soddisfatti", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-3" = { id = "req_desiderabili", nome = "Requisiti desiderabili soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-4" = { id = "req_opzionali", nome = "Requisiti opzionali soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+
+# Requisiti dell'Analisi dei Requisiti, per l'RSI: si leggono dal ramo
+# indicato (aggiornarlo con git fetch) all'inizio e alla fine di ogni sprint.
+[requisiti]
+ramo = "origin/main"
+cartella = "src/RTB/Analisi dei requisiti/chapter/requisiti"
 
 # Documenti su cui calcolare l'indice di Gulpease (MPD-1): PDF compilati
 # dalla CI in output/, dalla radice del repository.

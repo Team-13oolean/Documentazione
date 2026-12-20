@@ -146,15 +146,7 @@ dove:
 La metrica viene applicata alla documentazione prodotta dal gruppo, al fine
 di verificarne la comprensibilità e l'accessibilità.
 
-\paragraph{MPD-2: Errori ortografici}
-
-Questa metrica indica il numero di errori ortografici e grammaticali
-individuati nella documentazione di progetto. La verifica viene effettuata
-attraverso strumenti di controllo automatico e successive revisioni manuali,
-con l'obiettivo di ridurre gli errori e mantenere uniformità nella redazione
-dei documenti.
-
-\paragraph{MPD-3: Requisiti obbligatori soddisfatti}
+\paragraph{MPD-2: Requisiti obbligatori soddisfatti}
 
 Questa metrica misura la percentuale di requisiti obbligatori effettivamente
 soddisfatti dal prodotto rispetto al totale dei requisiti obbligatori
@@ -172,7 +164,7 @@ MPD\text{-}3 =
 Il valore atteso è pari al 100\%, poiché tutti i requisiti obbligatori
 devono essere soddisfatti.
 
-\paragraph{MPD-4: Requisiti desiderabili soddisfatti}
+\paragraph{MPD-3: Requisiti desiderabili soddisfatti}
 
 Questa metrica misura la percentuale di requisiti desiderabili soddisfatti
 rispetto al numero totale di requisiti desiderabili individuati
@@ -192,7 +184,7 @@ accettabile è fissato allo 0\%, in quanto il mancato soddisfacimento dei
 requisiti desiderabili non compromette il rispetto delle funzionalità
 obbligatorie del sistema.
 
-\paragraph{MPD-5: Requisiti opzionali soddisfatti}
+\paragraph{MPD-4: Requisiti opzionali soddisfatti}
 
 Questa metrica misura la percentuale di requisiti opzionali soddisfatti
 rispetto al numero totale di requisiti opzionali individuati
@@ -233,19 +225,17 @@ le relative soglie.
         \hline
         MPD-1 & Indice di Gulpease & $\geq 40$ & $\geq 60$ \\
         \hline
-        MPD-2 & Errori ortografici & $\leq 5$ & $0$ \\
+        MPD-2 & Requisiti obbligatori soddisfatti & $100\%$ & $100\%$ \\
         \hline
-        MPD-3 & Requisiti obbligatori soddisfatti & $100\%$ & $100\%$ \\
+        MPD-3 & Requisiti desiderabili soddisfatti & $0\%$ & $100\%$ \\
         \hline
-        MPD-4 & Requisiti desiderabili soddisfatti & $0\%$ & $100\%$ \\
-        \hline
-        MPD-5 & Requisiti opzionali soddisfatti & $0\%$ & $100\%$ \\
+        MPD-4 & Requisiti opzionali soddisfatti & $0\%$ & $100\%$ \\
         \hline
     \end{tabular}
 \end{table}
 
-Le metriche MPD-1 e MPD-2 possono essere rilevate durante la produzione e
-la verifica della documentazione. Le metriche MPD-3, MPD-4 e MPD-5 potranno
+La metrica MPD-1 può essere rilevata durante la produzione e la verifica
+della documentazione. Le metriche MPD-2, MPD-3 e MPD-4 potranno
 essere misurate quando saranno disponibili funzionalità implementate e
 verificabili rispetto ai requisiti definiti.
 
@@ -264,24 +254,19 @@ In particolare:
     obiettivo più ambizioso, volto a rendere i documenti maggiormente
     comprensibili e accessibili;
 
-    \item \textbf{MPD-2 (Errori ortografici):} viene tollerato un massimo
-    di 5 errori nella documentazione, mentre il valore ottimale è pari a
-    zero. L'assenza di errori contribuisce a garantire chiarezza,
-    professionalità e uniformità nella presentazione degli artefatti;
-
-    \item \textbf{MPD-3 (Requisiti obbligatori soddisfatti):} il valore
+    \item \textbf{MPD-2 (Requisiti obbligatori soddisfatti):} il valore
     del 100\% è richiesto sia come soglia accettabile sia come obiettivo
     ottimale, poiché i requisiti obbligatori rappresentano le funzionalità
     indispensabili per considerare il prodotto conforme alle esigenze
     individuate;
 
-    \item \textbf{MPD-4 (Requisiti desiderabili soddisfatti):} il valore
+    \item \textbf{MPD-3 (Requisiti desiderabili soddisfatti):} il valore
     accettabile dello 0\% indica che il mancato soddisfacimento di tali
     requisiti non compromette la conformità rispetto alle funzionalità
     obbligatorie. Il valore ottimale del 100\% rappresenta invece
     l'obiettivo di completamento di tutte le funzionalità desiderabili;
 
-    \item \textbf{MPD-5 (Requisiti opzionali soddisfatti):} analogamente
+    \item \textbf{MPD-4 (Requisiti opzionali soddisfatti):} analogamente
     ai requisiti desiderabili, il valore accettabile è fissato allo 0\%,
     poiché il loro soddisfacimento non è indispensabile. Il valore
     ottimale del 100\% rappresenta il completamento di tutte le

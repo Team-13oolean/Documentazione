@@ -55,6 +55,37 @@ Le metriche per le quali non sono previste soglie quantitative vengono
 monitorate riportandone il valore rilevato, senza assegnare una classificazione
 non pertinente.
 
+\subsection{Andamento delle metriche}
+
+Le metriche MPC-1 e MPC-2 sono cumulative: il valore dell'ultimo sprint riassume
+l'andamento dall'inizio del progetto. Le altre metriche di processo sono invece
+calcolate sul singolo sprint, per cui il loro andamento è riportato sprint per
+sprint nelle Figure~\ref{fig:cruscotto-andamento} e~\ref{fig:cruscotto-prrt}.
+
+% Grafici generati dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_andamento.tex}{\input{chapter/generati/cruscotto_andamento}}{}
+
+Il \textit{Task Completion Rate} (MPC-4) resta inferiore alla soglia in tutti gli
+sprint e cala dal 50\% dello Sprint 1 al 28\% dello Sprint 3. Oltre al ritardo
+effettivo di alcune attività, incide la chiusura tardiva delle \textit{issue}:
+molte attività concluse sono state chiuse solo nello Sprint 3.
+
+La \textit{Review Coverage} (MPC-6) è dell'80\% nello Sprint 1, a causa di due
+\textit{Pull Request} di configurazione unite senza approvazione. Dallo Sprint 2,
+con l'introduzione delle regole di approvazione obbligatoria, tutte le
+\textit{Pull Request} sono state verificate da un membro diverso dall'autore.
+
+Il \textit{PR Resolution Time} (MPC-5) rientra nella soglia accettabile in tutti
+gli sprint, con il valore ottimale raggiunto nello Sprint 2.
+
+Il \textit{Requirements Stability Index} (MPC-3) non è disponibile negli sprint
+1--3, perché l'\textit{Analisi dei Requisiti} è stata integrata nel ramo
+principale solo nello Sprint 3 e manca quindi una versione con cui confrontarla.
+
+Il \textit{Quality Metrics Compliance Rate} (MPC-7) cresce dal 20\% al 50\%, ma
+resta inferiore alla soglia: le metriche ancora fuori soglia sono quelle legate
+all'avanzamento delle attività (MPC-1, MPC-2 e MPC-4).
+
 \subsection{Andamento delle ore}
 
 L'andamento dell'impegno orario viene monitorato attraverso il confronto tra
@@ -84,9 +115,8 @@ definite nella Sezione~\ref{sec:metriche-prodotto}.
 % Tabella generata dallo script delle ore (.github/scripts/ore/ore.py)
 \IfFileExists{chapter/generati/cruscotto_prodotto.tex}{\input{chapter/generati/cruscotto_prodotto}}{}
 
-Le metriche MPD-1 e MPD-2 possono essere rilevate mediante l'analisi della
-documentazione, verificandone rispettivamente la leggibilità e la correttezza
-ortografica. L'indice di Gulpease è calcolato sul testo discorsivo dei
+La metrica MPD-1 viene rilevata mediante l'analisi della documentazione,
+verificandone la leggibilità. L'indice di Gulpease è calcolato sul testo discorsivo dei
 documenti, escludendo tabelle ed elenchi di codici che altererebbero il
 conteggio delle frasi.
 
@@ -102,23 +132,13 @@ Dai valori rilevati negli sprint 1--3 emergono le seguenti considerazioni:
 
 \begin{itemize}
     \item \textbf{Schedule Performance Index e Cost Performance Index:} i valori
-    cumulati al termine dello Sprint 3 (0,68 e 0,79) sono inferiori alla soglia.
+    cumulati al termine dello Sprint 3 (0,67 e 0,76) sono inferiori alla soglia.
     Le attività completate valgono meno di quelle pianificate e il loro valore
     stimato è inferiore alle ore effettivamente consumate. Negli sprint 1 e 2 i
-    due indici risultano ancora più bassi (0,13), perché la maggior parte delle
+    due indici risultano ancora più bassi, perché la maggior parte delle
     \textit{issue} è stata chiusa solo nello Sprint 3;
-    \item \textbf{Task Completion Rate:} il valore è inferiore alla soglia in
-    tutti gli sprint (44\%, 40\% e 31\%). Oltre al ritardo effettivo di alcune
-    attività, incide la chiusura tardiva delle \textit{issue}, molte delle quali
-    sono state chiuse solo nello Sprint 3, anche se le attività erano già
-    concluse;
-    \item \textbf{Review Coverage:} il valore dell'80\% nello Sprint 1 è dovuto
-    a due \textit{Pull Request} di configurazione unite senza approvazione.
-    Dallo Sprint 2, con l'introduzione delle regole di approvazione
-    obbligatoria, tutte le \textit{Pull Request} sono state verificate da un
-    membro diverso dall'autore;
-    \item \textbf{PR Resolution Time:} il valore rientra nella soglia in tutti
-    gli sprint (2,43, 0,86 e 2,79 giorni);
+    \item \textbf{Metriche non cumulative:} l'andamento sprint per sprint è
+    commentato nella sezione precedente;
     \item \textbf{Andamento delle ore:} le ore consumate sono inferiori a quelle
     previste dall'andamento ideale, come mostrato dal consuntivo riportato nel
     \textit{Piano di Progetto}.

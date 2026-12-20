@@ -1,0 +1,33 @@
+% FILE GENERATO DA .github/scripts/ore/ore.py: non modificare a mano.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}
+	\begin{axis}[xmin=1, xmax=3, xtick={1,...,3}, xlabel={Sprint}, grid=major, unbounded coords=jump, width=0.9\textwidth, height=6cm, ymin=0, ymax=105, ylabel={Valore (\%)}, legend pos=outer north east, legend cell align=left]
+	\addplot[thick, mark=*, blue] table[x=sprint, y=tcr, col sep=comma] {chapter/generati/cruscotto_andamento.csv};
+	\addlegendentry{MPC-4 TCR}
+	\addplot[thick, mark=*, red] table[x=sprint, y=rc, col sep=comma] {chapter/generati/cruscotto_andamento.csv};
+	\addlegendentry{MPC-6 RC}
+	\addplot[thick, mark=*, teal] table[x=sprint, y=qmcr, col sep=comma] {chapter/generati/cruscotto_andamento.csv};
+	\addlegendentry{MPC-7 QMCR}
+	\end{axis}
+	\end{tikzpicture}
+	\caption{Andamento delle metriche di processo non cumulative (Sprint 1--3)}
+	\label{fig:cruscotto-andamento}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}
+	\begin{axis}[xmin=1, xmax=3, xtick={1,...,3}, xlabel={Sprint}, grid=major, unbounded coords=jump, width=0.9\textwidth, height=6cm, ymin=0, ylabel={Giorni}, legend pos=outer north east, legend cell align=left]
+	\addplot[thick, mark=*, blue] table[x=sprint, y=prrt, col sep=comma] {chapter/generati/cruscotto_andamento.csv};
+	\addlegendentry{MPC-5 PRRT}
+	\addplot[dashed, gray, domain=1:3] {3};
+	\addlegendentry{Soglia accettabile}
+	\addplot[dashed, gray, domain=1:3] {1};
+	\addlegendentry{Soglia ottimale}
+	\end{axis}
+	\end{tikzpicture}
+	\caption{Andamento del PR Resolution Time (PRRT) (Sprint 1--3)}
+	\label{fig:cruscotto-prrt}
+\end{figure}

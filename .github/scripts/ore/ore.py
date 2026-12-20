@@ -22,6 +22,11 @@ e nella cartella indicata in [uscita] cruscotto (Piano di Qualifica):
                            rispetto alle soglie di [metriche];
   cruscotto_prodotto.tex   metriche di prodotto, con l'indice di Gulpease dei
                            documenti compilati in output/ (serve pdftotext).
+  cruscotto_andamento.tex  grafici dell'andamento sprint per sprint delle metriche
+                           non cumulative, con i dati in cruscotto_andamento.csv.
+L'RSI confronta i requisiti dell'Analisi dei Requisiti nel ramo di [requisiti]
+all'inizio e alla fine dello sprint: aggiornare il ramo con git fetch prima di
+lanciare lo script.
 Le metriche che il Project e GitHub non permettono di ricavare risultano N.D.
 I file si possono rigenerare quante volte serve: vengono sovrascritti.
 
@@ -49,6 +54,8 @@ QUI = Path(__file__).parent
 # Percorso del CSV del Burndown visto dal documento che compila (nel Piano di
 # Progetto i file generati stanno in chapter/generati/)
 PERCORSO_CSV = "chapter/generati"
+# Stesso percorso per i file del cruscotto, visti dal Piano di Qualifica
+PERCORSO_CSV_QUALIFICA = "chapter/generati"
 
 QUERY = """
 query($org: String!, $num: Int!, $campo: String!, $dopo: String) {
@@ -209,6 +216,37 @@ def leggi_pull_request(repository):
                              for v in p.get("reviews") or []),
         })
     return pr
+
+
+def requisiti_al(conf_req, giorno):
+    """Requisiti (codice -> descrizione) presenti nel ramo indicato alla fine del giorno dato,
+    letti dalle tabelle dei file .tex della cartella dei requisiti. {} se il ramo non li aveva."""
+    radice = QUI.parents[2]
+    rif = subprocess.run(["git", "rev-list", "-1", "--first-parent", f"--before={giorno} 23:59:59",
+                          conf_req["ramo"]], cwd=radice, capture_output=True, text=True).stdout.strip()
+    if not rif:
+        return {}
+    cartella = conf_req["cartella"].rstrip("/") + "/"
+    file = subprocess.run(["git", "ls-tree", "--name-only", rif, cartella], cwd=radice,
+                          capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
+    requisiti = {}
+    for nome in (x for x in file if x.endswith(".tex")):
+        testo = subprocess.run(["git", "show", f"{rif}:{nome}"], cwd=radice,
+                               capture_output=True).stdout.decode("utf-8", "replace")
+        for codice, descrizione in re.findall(
+                r"\\mbox\{(R\d+-[A-Z]-[A-Za-z]+)\}\s*&[^&]*&\s*([^&]*)&", testo):
+            requisiti[codice] = re.sub(r"\s+", " ", descrizione).strip()
+    return requisiti
+
+
+def stabilita_requisiti(conf_req, inizio, fine):
+    """RSI: quota dei requisiti di fine sprint che esistevano già, identici, all'inizio dello
+    sprint. None se all'inizio non c'erano requisiti nel ramo (nessun termine di confronto)."""
+    prima = requisiti_al(conf_req, inizio - timedelta(days=1))
+    dopo = requisiti_al(conf_req, fine)
+    if not prima or not dopo:
+        return None
+    return sum(prima.get(c) == d for c, d in dopo.items()) / len(dopo)
 
 
 def gulpease(pdf):
@@ -465,77 +503,86 @@ def main():
 
     # ===================== CRUSCOTTO DEL PIANO DI QUALIFICA =====================
     # Metriche di processo e di prodotto al termine dello sprint N, con l'esito
-    # rispetto alle soglie di [metriche] (le stesse del Piano di Qualifica).
+    # rispetto alle soglie di [metriche] (le stesse del Piano di Qualifica), e
+    # andamento sprint per sprint delle metriche non cumulative.
+    # Ogni metrica di [metriche] ha un "id" che dice allo script come calcolarla:
+    # i codici (MPC-n, MPD-n) si possono rinumerare senza toccare il codice.
     METRICHE = conf["metriche"]
+    CODICE = {m["id"]: c for c, m in METRICHE.items()}
     uscita_q = Path(a.uscita or conf["uscita"]["cruscotto"])
     uscita_q.mkdir(parents=True, exist_ok=True)
-    fine = SPRINT[N][1]
-    valori = {}
 
     # Issue rendicontabili pianificate negli sprint (anche quelle ancora senza ore)
     pianificate = [(int(i["sprint"].split()[-1]), i) for i in ISSUE
                    if i["sprint"] and i["rendicontare"] == conf["campi"]["rendicontare_si"]]
     completata = lambda i, entro: i["chiusa"] is not None and i["chiusa"] <= entro
+    for s, i in pianificate:
+        if s <= N and not i["ore_preventivate"]:
+            avvisi.append(f"#{i['numero']} {i['titolo']}: senza '{conf['campi']['ore_preventivate']}', "
+                          "conta 0 in SPI e CPI")
+    PR = leggi_pull_request(conf["project"]["repository"])
 
-    # MPC-1 SPI e MPC-2 CPI, cumulati dall'inizio del progetto:
-    # PV = ore preventivate delle issue pianificate fino allo sprint N,
-    # EV = ore preventivate di quelle completate entro la fine dello sprint N,
-    # AC = ore effettive e di verifica rendicontate fino allo sprint N.
-    fino_a_n = [i for s, i in pianificate if s <= N]
-    senza_stima = [i for i in fino_a_n if not i["ore_preventivate"]]
-    for i in senza_stima:
-        avvisi.append(f"#{i['numero']} {i['titolo']}: senza '{conf['campi']['ore_preventivate']}', "
-                      "esclusa da SPI e CPI")
-    pv = sum(i["ore_preventivate"] or 0 for i in fino_a_n)
-    ev = sum(i["ore_preventivate"] or 0 for i in fino_a_n if completata(i, fine))
-    valori["MPC-1"] = ev / pv if pv else None
-    valori["MPC-2"] = ev / tot_usate if tot_usate else None
+    def misura(s):
+        """Valori delle metriche di processo al termine dello sprint s (id -> valore o None)."""
+        inizio, fine = SPRINT[s]
+        v = {}
+        # SPI e CPI, cumulati dall'inizio del progetto:
+        # PV = ore preventivate delle issue pianificate fino allo sprint s,
+        # EV = ore preventivate di quelle completate entro la fine dello sprint s,
+        # AC = ore effettive e di verifica rendicontate fino allo sprint s.
+        fino_a_s = [i for t, i in pianificate if t <= s]
+        pv = sum(i["ore_preventivate"] or 0 for i in fino_a_s)
+        ev = sum(i["ore_preventivate"] or 0 for i in fino_a_s if completata(i, fine))
+        ac = cumulate(s)
+        v["spi"] = ev / pv if pv else None
+        v["cpi"] = ev / ac if ac else None
+        # RSI: requisiti dell'Analisi dei Requisiti invariati nello sprint s
+        v["rsi"] = stabilita_requisiti(conf["requisiti"], inizio, fine)
+        # TCR: issue dello sprint s completate entro la sua fine (non cumulativo)
+        dello_sprint = [i for t, i in pianificate if t == s]
+        v["tcr"] = (sum(completata(i, fine) for i in dello_sprint) / len(dello_sprint)
+                    if dello_sprint else None)
+        # PRRT e RC: pull request unite in main durante lo sprint s
+        pr = [p for p in PR if inizio <= p["unita"].date() <= fine]
+        v["prrt"] = (sum((p["unita"] - p["aperta"]).total_seconds() for p in pr) / 86400 / len(pr)
+                     if pr else None)
+        v["rc"] = sum(p["approvata"] for p in pr) / len(pr) if pr else None
+        return v
 
-    # MPC-3 RSI e MPC-4 TE: non ricavabili dal Project
-    valori["MPC-3"] = valori["MPC-4"] = None
+    def conformita(v):
+        """QMCR: metriche misurate (escluso il QMCR stesso) che rispettano la soglia accettabile."""
+        misurate = [k for k, x in v.items() if x is not None and k != "qmcr" and k in CODICE]
+        return (sum(esito(v[k], METRICHE[CODICE[k]]) in ("O", "A") for k in misurate) / len(misurate)
+                if misurate else None)
 
-    # MPC-5 TCR: issue dello sprint N completate entro la sua fine
-    dello_sprint = [i for s, i in pianificate if s == N]
-    fatte = [i for i in dello_sprint if completata(i, fine)]
-    valori["MPC-5"] = len(fatte) / len(dello_sprint) if dello_sprint else None
+    valori = misura(N)
 
-    # MPC-6 PRRT e MPC-7 RC: pull request unite in main durante lo sprint N
-    pr = [p for p in leggi_pull_request(conf["project"]["repository"])
-          if SPRINT[N][0] <= p["unita"].date() <= fine]
-    valori["MPC-6"] = (sum((p["unita"] - p["aperta"]).total_seconds() for p in pr) / 86400 / len(pr)
-                       if pr else None)
-    valori["MPC-7"] = sum(p["approvata"] for p in pr) / len(pr) if pr else None
-
-    # MPD-1: indice di Gulpease medio dei documenti compilati in output/
+    # Indice di Gulpease medio dei documenti compilati in output/ (solo per lo sprint N:
+    # i PDF sono quelli attuali, non quelli di fine sprint)
     indici = {doc: gulpease(pdf) for doc, pdf in conf["gulpease"].items()}
     misurati = {d: g for d, g in indici.items() if g is not None}
-    valori["MPD-1"] = sum(misurati.values()) / len(misurati) if misurati else None
+    valori["gulpease"] = sum(misurati.values()) / len(misurati) if misurati else None
     for d in indici:
         if indici[d] is None:
             avvisi.append(f"Gulpease non calcolato per {d} (manca il PDF o pdftotext)")
+    # Requisiti soddisfatti e altre metriche non ricavabili dai dati: N.D.
+    for m in METRICHE.values():
+        valori.setdefault(m["id"], None)
+    valori["qmcr"] = conformita(valori)
 
-    # MPD-2...MPD-5: errori in verifica e requisiti soddisfatti, non ricavabili dal Project
-    for codice in METRICHE:
-        valori.setdefault(codice, None)
-
-    # MPC-8 QMCR: metriche misurate (escluso il QMCR stesso) che rispettano la soglia accettabile
-    misurate = [c for c, v in valori.items() if v is not None and c != "MPC-8"]
-    valori["MPC-8"] = (sum(esito(valori[c], METRICHE[c]) in ("O", "A") for c in misurate) / len(misurate)
-                       if misurate else None)
-
-    def formatta(codice, v):
-        if v is None:
+    def formatta(m, x):
+        if x is None:
             return "N.D."
-        unita = METRICHE[codice].get("unita", "")
+        unita = m.get("unita", "")
         if unita == "%":
-            return f"{100 * v:.0f}\\%"
+            return f"{100 * x:.0f}\\%"
         if unita == "giorni":
-            return num(v) + " giorni"
-        return num(v)
+            return num(x) + " giorni"
+        return num(x)
 
     def tabella_metriche(prefisso, didascalia, etichetta):
-        righe = [[c, METRICHE[c]["nome"], formatta(c, valori[c]), esito(valori[c], METRICHE[c])]
-                 for c in METRICHE if c.startswith(prefisso)]
+        righe = [[c, m["nome"], formatta(m, valori[m["id"]]), esito(valori[m["id"]], m)]
+                 for c, m in METRICHE.items() if c.startswith(prefisso)]
         return tabella_mobile("|c|p{5.5cm}|c|c|", ["Codice", "Metrica", "Valore rilevato", "Esito"],
                               righe, didascalia, etichetta)
 
@@ -552,9 +599,65 @@ def main():
                          "tab:cruscotto-prodotto")]
         + ([f"Indice di Gulpease dei singoli documenti: {dettaglio}."] if dettaglio else [])) + "\n",
         encoding="utf-8")
-    print(f"Cruscotto dello Sprint {N}: PV {num(pv)}, EV {num(ev)}, AC {num(tot_usate)} ore; "
-          f"{len(fatte)}/{len(dello_sprint)} issue completate; {len(pr)} pull request. "
-          f"File scritti in {uscita_q}")
+
+    # Andamento sprint per sprint delle metriche non cumulative ("storico = true" in [metriche]).
+    # Il QMCR degli sprint precedenti considera solo le metriche di processo.
+    storiche = [(c, m) for c, m in METRICHE.items() if m.get("storico")]
+    storia = {}
+    for s in range(1, N + 1):
+        v = valori if s == N else misura(s)
+        if s != N:
+            v["qmcr"] = conformita(v)
+        storia[s] = v
+    csv = ["sprint," + ",".join(m["id"] for _, m in storiche)]
+    for s in range(1, N + 1):
+        riga = []
+        for _, m in storiche:
+            x = storia[s].get(m["id"])
+            riga.append("nan" if x is None else f"{100 * x:.1f}" if m.get("unita") == "%" else f"{x:.2f}")
+        csv.append(f"{s}," + ",".join(riga))
+    (uscita_q / "cruscotto_andamento.csv").write_text("\n".join(csv) + "\n", encoding="utf-8")
+
+    f = f"{PERCORSO_CSV_QUALIFICA}/cruscotto_andamento.csv"
+    asse = (f"xmin=1, xmax={max(N, 2)}, xtick={{1,...,{max(N, 2)}}}, xlabel={{Sprint}}, grid=major, "
+            "unbounded coords=jump, width=0.9\\textwidth, height=6cm")
+    colori = ["blue", "red", "teal", "orange", "violet"]
+
+    def grafico(elenco, opzioni, didascalia, etichetta, soglie=()):
+        righe = ["\\begin{figure}[htbp]", "\t\\centering", "\t\\begin{tikzpicture}",
+                 f"\t\\begin{{axis}}[{asse}, {opzioni}, legend pos=outer north east, legend cell align=left]"]
+        for k, (c, m) in enumerate(elenco):
+            righe.append(f"\t\\addplot[thick, mark=*, {colori[k % len(colori)]}] table[x=sprint, "
+                         f"y={m['id']}, col sep=comma] {{{f}}};")
+            righe.append(f"\t\\addlegendentry{{{c} {m['nome'].split('(')[-1].rstrip(')')}}}")
+        for valore, nome in soglie:
+            righe.append(f"\t\\addplot[dashed, gray, domain=1:{max(N, 2)}] {{{valore}}};")
+            righe.append(f"\t\\addlegendentry{{{nome}}}")
+        righe += ["\t\\end{axis}", "\t\\end{tikzpicture}", f"\t\\caption{{{didascalia}}}",
+                  f"\t\\label{{{etichetta}}}", "\\end{figure}"]
+        return "\n".join(righe)
+
+    # Le metriche senza alcun valore negli sprint considerati non vengono disegnate:
+    # una serie vuota sfaserebbe colori e legenda del grafico.
+    con_dati = [(c, m) for c, m in storiche
+                if any(storia[s].get(m["id"]) is not None for s in storia)]
+    percentuali = [(c, m) for c, m in con_dati if m.get("unita") == "%"]
+    giorni = [(c, m) for c, m in con_dati if m.get("unita") == "giorni"]
+    parti_a = [intestazione]
+    if percentuali:
+        parti_a.append(grafico(percentuali, "ymin=0, ymax=105, ylabel={Valore (\\%)}",
+                               f"Andamento delle metriche di processo non cumulative (Sprint 1--{N})",
+                               "fig:cruscotto-andamento"))
+    for c, m in giorni:
+        parti_a.append(grafico([(c, m)], "ymin=0, ylabel={Giorni}",
+                               f"Andamento del {m['nome']} (Sprint 1--{N})",
+                               f"fig:cruscotto-{m['id']}",
+                               [(m["accettabile"], "Soglia accettabile"), (m["ottimale"], "Soglia ottimale")]))
+    (uscita_q / "cruscotto_andamento.tex").write_text("\n\n".join(parti_a) + "\n", encoding="utf-8")
+
+    print(f"Cruscotto dello Sprint {N}: " + ", ".join(
+        f"{c} {formatta(m, valori[m['id']])}" for c, m in METRICHE.items() if valori[m["id"]] is not None)
+        + f". File scritti in {uscita_q}")
     if avvisi:
         print(f"\n{len(avvisi)} avvisi (issue con ore non conteggiate):")
         for x in avvisi:
