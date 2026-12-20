@@ -18,24 +18,66 @@ numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/
 # Lo script conta solo le issue che rispettano il filtro di questa vista.
 # Per leggere tutto il Project, togliere la riga (o lasciare vista = "").
 vista = "Ore"
+# Repository delle pull request (per PR Resolution Time e Review Coverage)
+repository = "Team-13oolean/Documentazione"
 
 # Nomi dei campi, esattamente come compaiono nel Project
 [campi]
 sprint = "Sprint"              # Iteration, Sprint 1-10
 ruolo = "Ruolo"                # Single select, 6 ruoli
-ore_effettive = "Ore effettive" # Number, unico dato orario richiesto sulle issue
+ore_effettive = "Ore effettive" # Number: ore svolte sull'issue
+ore_preventivate = "Ore preventivate" # Number: stima dell'issue (stesura e verifica), da
+                               # compilare quando l'issue entra nello sprint; serve per SPI e CPI
 rendicontare = "Da rendicontare" # Single select: le ore contano solo se vale "Sì"
 rendicontare_si = "Sì"
 verificatore = "Verificatore"  # Single select con i nomi di [membri]: chi ha verificato l'issue
 ore_verifica = "Ore verifica"  # Number: ore di verifica, contate al Verificatore
 stato = "Status"
-# Non si stimano le ore delle singole issue: il preventivo è quello della
-# candidatura, riportato in [ruoli]. I campi "Ore preventivate" ed "Estimate"
-# del Project non vengono letti dallo script.
+# Il preventivo per ruolo è quello della candidatura, riportato in [ruoli].
+# Le "Ore preventivate" delle issue servono solo per le metriche del cruscotto.
 
 # Cartella in cui lo script scrive i file LaTeX generati (dalla radice del repository)
 [uscita]
-cartella = "src/RTB/Piano di progetto/chapter/generati"
+cartella = "src/RTB/Piano di progetto/chapter/generati"   # consuntivi dello sprint
+cruscotto = "src/RTB/Piano di qualifica/chapter/generati" # tabelle del cruscotto
+
+# ---------------------------------------------------------------------
+#  Metriche del cruscotto: nomi e soglie come nel Piano di Qualifica
+#  (qualità di processo e di prodotto). Se cambiano nel documento, vanno
+#  aggiornate anche qui. I codici si possono rinumerare liberamente.
+#  id       = cosa calcola lo script (spi, cpi, rsi, tcr, prrt, rc, qmcr,
+#             gulpease); un id che lo script non conosce risulta N.D.
+#  verso    = "alto": sono migliori i valori alti; "basso": quelli bassi.
+#  unita    = "%" (valore tra 0 e 1, mostrato in percentuale) o "giorni".
+#  storico  = true per le metriche non cumulative, mostrate sprint per
+#             sprint nel grafico di andamento del cruscotto.
+# ---------------------------------------------------------------------
+[metriche]
+"MPC-1" = { id = "spi", nome = "Schedule Performance Index (SPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
+"MPC-2" = { id = "cpi", nome = "Cost Performance Index (CPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
+"MPC-3" = { id = "rsi", nome = "Requirements Stability Index (RSI)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-4" = { id = "tcr", nome = "Task Completion Rate (TCR)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-5" = { id = "prrt", nome = "PR Resolution Time (PRRT)", accettabile = 3, ottimale = 1, verso = "basso", unita = "giorni", storico = true }
+"MPC-6" = { id = "rc", nome = "Review Coverage (RC)", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-7" = { id = "qmcr", nome = "Quality Metrics Compliance Rate (QMCR)", accettabile = 0.8, ottimale = 0.95, verso = "alto", unita = "%", storico = true }
+"MPD-1" = { id = "gulpease", nome = "Indice di Gulpease (media dei documenti)", accettabile = 40, ottimale = 60, verso = "alto" }
+"MPD-2" = { id = "req_obbligatori", nome = "Requisiti obbligatori soddisfatti", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-3" = { id = "req_desiderabili", nome = "Requisiti desiderabili soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-4" = { id = "req_opzionali", nome = "Requisiti opzionali soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+
+# Requisiti dell'Analisi dei Requisiti, per l'RSI: si leggono dal ramo
+# indicato (aggiornarlo con git fetch) all'inizio e alla fine di ogni sprint.
+[requisiti]
+ramo = "origin/main"
+cartella = "src/RTB/Analisi dei requisiti/chapter/requisiti"
+
+# Documenti su cui calcolare l'indice di Gulpease (MPD-1): PDF compilati
+# dalla CI in output/, dalla radice del repository.
+[gulpease]
+"Analisi dei Requisiti" = "output/RTB/Analisi dei requisiti/analisi_requisiti.pdf"
+"Piano di Progetto" = "output/RTB/Piano di progetto/piano_di_progetto.pdf"
+"Norme di Progetto" = "output/Documentazione interna/Norme di progetto/norme_di_progetto.pdf"
+"Glossario" = "output/Documentazione interna/Glossario/glossario.pdf"
 
 # ---------------------------------------------------------------------
 #  Ruoli: dal Preventivo costi e impegni (570 ore, 11.310 euro).

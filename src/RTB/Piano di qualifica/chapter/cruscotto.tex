@@ -1,17 +1,175 @@
+
 \section{Cruscotto di valutazione della qualità}\label{sec:cruscotto}
-% TODO: valori delle metriche misurati a fine sprint, con l'esito rispetto
-% alle soglie (es. O ottimale, A accettabile, N non accettabile).
+
+Il cruscotto di valutazione della qualità ha lo scopo di fornire una visione
+complessiva dell'andamento del progetto, attraverso il monitoraggio periodico
+delle metriche di processo e di prodotto definite nel presente Piano di
+Qualifica.
+
+Le metriche di processo vengono monitorate al termine di ogni sprint, al fine
+di individuare eventuali scostamenti rispetto alla pianificazione iniziale e
+valutare l'efficienza nello svolgimento delle attività. Le metriche di prodotto
+consentono invece di verificare il livello di qualità della documentazione
+prodotta e, una volta disponibile un prodotto eseguibile, il grado di
+soddisfacimento dei requisiti.
+
+I valori rilevati vengono confrontati con le rispettive soglie di accettabilità
+e, ove previste, con quelle ottimali. L'esito delle misurazioni viene utilizzato
+per individuare eventuali criticità e definire le opportune azioni correttive,
+in accordo con il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
 
 \subsection{Metriche di processo}
-% TODO: tabella Codice | Metrica | Sprint 1 | Sprint 2 | ...
-% I dati sulle ore si ricavano dai consuntivi del Piano di Progetto
-% (cartella chapter/generati).
+
+Le metriche di processo (MPC) vengono rilevate periodicamente, principalmente
+al termine di ogni sprint. I dati necessari al loro calcolo vengono ricavati
+dai preventivi e dai consuntivi delle attività, nonché dallo stato di
+avanzamento del progetto.
+
+La Tabella~\ref{tab:cruscotto-processo} riporta i valori rilevati al termine
+dell'ultimo sprint concluso. Per ciascuna metrica viene indicato il
+valore misurato e il relativo esito rispetto alle soglie definite nella
+Sezione~\ref{sec:metriche-processo}.
+
+% Tabella generata dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_processo.tex}{\input{chapter/generati/cruscotto_processo}}{}
+
+Il valore N.D. (Non Disponibile) indica che la metrica non è ancora stata
+rilevata oppure che non sono attualmente disponibili i dati necessari per
+calcolarla. Tale indicazione non rappresenta un esito negativo della metrica,
+ma segnala l'assenza di una misurazione.
+
+Per le metriche per cui sono definite soglie di accettabilità e valori ottimali,
+l'esito viene classificato secondo le seguenti categorie:
+
+\begin{itemize}
+    \item \textbf{O (Ottimale):} il valore rilevato raggiunge o supera la soglia
+    ottimale prevista;
+    \item \textbf{A (Accettabile):} il valore rilevato rispetta la soglia minima
+    di accettabilità, senza raggiungere quella ottimale;
+    \item \textbf{N (Non accettabile):} il valore rilevato non rispetta la
+    soglia minima prevista.
+\end{itemize}
+
+Le metriche per le quali non sono previste soglie quantitative vengono
+monitorate riportandone il valore rilevato, senza assegnare una classificazione
+non pertinente.
+
+\subsection{Andamento delle metriche}
+
+Le metriche MPC-1 e MPC-2 sono cumulative: il valore dell'ultimo sprint riassume
+l'andamento dall'inizio del progetto. Le altre metriche di processo sono invece
+calcolate sul singolo sprint, per cui il loro andamento è riportato sprint per
+sprint nelle Figure~\ref{fig:cruscotto-andamento} e~\ref{fig:cruscotto-prrt}.
+
+% Grafici generati dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_andamento.tex}{\input{chapter/generati/cruscotto_andamento}}{}
+
+Il \textit{Task Completion Rate} (MPC-4) resta inferiore alla soglia in tutti gli
+sprint e cala dal 50\% dello Sprint 1 al 28\% dello Sprint 3. Oltre al ritardo
+effettivo di alcune attività, incide la chiusura tardiva delle \textit{issue}:
+molte attività concluse sono state chiuse solo nello Sprint 3.
+
+La \textit{Review Coverage} (MPC-6) è dell'80\% nello Sprint 1, a causa di due
+\textit{Pull Request} di configurazione unite senza approvazione. Dallo Sprint 2,
+con l'introduzione delle regole di approvazione obbligatoria, tutte le
+\textit{Pull Request} sono state verificate da un membro diverso dall'autore.
+
+Il \textit{PR Resolution Time} (MPC-5) rientra nella soglia accettabile in tutti
+gli sprint, con il valore ottimale raggiunto nello Sprint 2.
+
+Il \textit{Requirements Stability Index} (MPC-3) non è disponibile negli sprint
+1--3, perché l'\textit{Analisi dei Requisiti} è stata integrata nel ramo
+principale solo nello Sprint 3 e manca quindi una versione con cui confrontarla.
+
+Il \textit{Quality Metrics Compliance Rate} (MPC-7) cresce dal 20\% al 50\%, ma
+resta inferiore alla soglia: le metriche ancora fuori soglia sono quelle legate
+all'avanzamento delle attività (MPC-1, MPC-2 e MPC-4).
 
 \subsection{Andamento delle ore}
-% TODO: grafico delle ore residue rispetto all'andamento ideale (pgfplots).
+
+L'andamento dell'impegno orario viene monitorato attraverso il confronto tra
+le ore residue del progetto al termine di ogni sprint e l'andamento ideale,
+che prevede un consumo costante delle ore preventivate. Questa analisi permette
+di individuare eventuali scostamenti dalla pianificazione e valutare
+l'accuratezza delle stime effettuate dal gruppo.
+
+Il consuntivo delle ore e il relativo grafico delle ore residue sono riportati,
+per ciascuno sprint, nel \textit{Piano di Progetto}.
 
 \subsection{Metriche di prodotto}
-% TODO: da completare quando le metriche di prodotto saranno misurabili.
+
+Le metriche di prodotto (MPD) consentono di valutare la qualità degli artefatti
+realizzati e il livello di soddisfacimento dei requisiti individuati per il
+progetto.
+
+Alcune metriche possono essere applicate alla documentazione già prodotta,
+mentre quelle relative al soddisfacimento dei requisiti richiedono la
+disponibilità di funzionalità implementate e verificabili. Per questo motivo,
+i valori non ancora misurabili vengono indicati come N.D.
+
+La Tabella~\ref{tab:cruscotto-prodotto} riporta il riepilogo delle metriche
+di qualità del prodotto e dei relativi valori rilevati, rispetto alle soglie
+definite nella Sezione~\ref{sec:metriche-prodotto}.
+
+% Tabella generata dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_prodotto.tex}{\input{chapter/generati/cruscotto_prodotto}}{}
+
+La metrica MPD-1 viene rilevata mediante l'analisi della documentazione,
+verificandone la leggibilità. L'indice di Gulpease è calcolato sul testo discorsivo dei
+documenti, escludendo tabelle ed elenchi di codici che altererebbero il
+conteggio delle frasi.
 
 \subsection{Considerazioni}
-% TODO: commento sui valori e rimando alle azioni correttive.
+
+Il cruscotto costituisce uno strumento di supporto al controllo della qualità
+durante l'intero ciclo di vita del progetto. La raccolta periodica dei dati
+permette di individuare tempestivamente eventuali scostamenti rispetto agli
+obiettivi prefissati e di valutare l'andamento delle attività nel corso delle
+sprint.
+
+Dai valori rilevati negli sprint 1--3 emergono le seguenti considerazioni:
+
+\begin{itemize}
+    \item \textbf{Schedule Performance Index e Cost Performance Index:} i valori
+    cumulati al termine dello Sprint 3 (0,67 e 0,76) sono inferiori alla soglia.
+    Le attività completate valgono meno di quelle pianificate e il loro valore
+    stimato è inferiore alle ore effettivamente consumate. Negli sprint 1 e 2 i
+    due indici risultano ancora più bassi, perché la maggior parte delle
+    \textit{issue} è stata chiusa solo nello Sprint 3;
+    \item \textbf{Metriche non cumulative:} l'andamento sprint per sprint è
+    commentato nella sezione precedente;
+    \item \textbf{Andamento delle ore:} le ore consumate sono inferiori a quelle
+    previste dall'andamento ideale, come mostrato dal consuntivo riportato nel
+    \textit{Piano di Progetto}.
+\end{itemize}
+
+I valori rilevati vengono analizzati dal gruppo per individuare le cause di
+eventuali risultati non soddisfacenti e stabilire le azioni correttive
+necessarie. Tali interventi vengono successivamente monitorati nelle sprint
+seguenti, secondo il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
+
+% =====================================================================
+% A OGNI FINE SPRINT
+%
+% - rigenerare le tabelle con lo script delle ore, dalla radice del
+%   repository: python .github/scripts/ore/ore.py N (N = sprint concluso);
+% - aggiornare le considerazioni con i nuovi valori.
+%
+% DA COMPLETARE DOPO LA PoC (PROOF OF CONCEPT)
+%
+% Integrare il cruscotto con i risultati effettivamente ottenuti durante
+% la sperimentazione. In particolare:
+%
+% - riportare i valori delle metriche di prodotto effettivamente misurabili;
+% - verificare il soddisfacimento dei requisiti obbligatori, desiderabili
+%   e opzionali sulla base delle funzionalità effettivamente realizzate;
+% - inserire eventuali grafici sull'andamento delle metriche nel tempo;
+% - commentare i risultati ottenuti, evidenziando gli scostamenti dalle
+%   soglie e le eventuali criticità;
+% - collegare le criticità rilevate alle azioni correttive individuate
+%   nella sezione sul miglioramento continuo.
+%
+% =====================================================================
+

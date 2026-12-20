@@ -59,23 +59,19 @@ Per garantire il controllo quantitativo dei processi del ciclo di vita del softw
     \[
         \text{RSI} = \frac{N_{\text{requisiti\_invariati}}}{N_{\text{requisiti\_totali}}} \times 100
     \]
-    \item \textbf{Time Efficiency (MPC-4)} -- Calcola la percentuale di ore impiegate in attività produttive rispetto al totale delle ore rendicontate:
-    \[
-        \text{TE} = \frac{\text{Ore}_{\text{produttive}}}{\text{Ore}_{\text{totali\_rendicontate}}} \times 100
-    \]
-    \item \textbf{Task Completion Rate (MPC-5)} -- Misura la percentuale di \textit{issue} e task completate con successo rispetto a quelle pianificate nello \textit{Sprint}:
+    \item \textbf{Task Completion Rate (MPC-4)} -- Misura la percentuale di \textit{issue} e task completate con successo rispetto a quelle pianificate nello \textit{Sprint}:
     \[
         \text{TCR} = \frac{N_{\text{task\_completate}}}{N_{\text{task\_pianificate}}} \times 100
     \]
-    \item \textbf{PR Resolution Time (MPC-6)} -- Calcola il tempo medio (in giorni) necessario per la revisione, l'approvazione e il \textit{merge} di una \textit{Pull Request}:
+    \item \textbf{PR Resolution Time (MPC-5)} -- Calcola il tempo medio (in giorni) necessario per la revisione, l'approvazione e il \textit{merge} di una \textit{Pull Request}:
     \[
         \text{PRRT} = \text{Data}_{\text{chiusura}} - \text{Data}_{\text{apertura}}
     \]
-    \item \textbf{Review Coverage (MPC-7)} -- Esprime la percentuale di \textit{Pull Request} verificate e approvate da un \textit{Verificatore} distinto dall'autore:
+    \item \textbf{Review Coverage (MPC-6)} -- Esprime la percentuale di \textit{Pull Request} verificate e approvate da un \textit{Verificatore} distinto dall'autore:
     \[
         \text{RC} = \frac{N_{\text{PR\_verificate\_da\_terzi}}}{N_{\text{PR\_totali}}} \times 100
     \]
-    \item \textbf{Quality Metrics Compliance Rate (MPC-8)} -- Rappresenta la percentuale di metriche di processo e di prodotto che rispettano i limiti di accettabilità stabiliti:
+    \item \textbf{Quality Metrics Compliance Rate (MPC-7)} -- Rappresenta la percentuale di metriche di processo e di prodotto che rispettano i limiti di accettabilità stabiliti:
     \[
         \text{QMCR} = \frac{N_{\text{metriche\_in\_soglia}}}{N_{\text{metriche\_totali\_misurate}}} \times 100
     \]
@@ -101,11 +97,10 @@ I valori di riferimento per le metriche di qualità di processo sono riportati n
         \textbf{MPC-1} & Schedule Performance Index (SPI) & $\ge 0.9$ & $1.0$ \\ \hline
         \textbf{MPC-2} & Cost Performance Index (CPI) & $\ge 0.9$ & $1.0$ \\ \hline
         \textbf{MPC-3} & Requirements Stability Index (RSI) & $\ge 80\%$ & $100\%$ \\ \hline
-        \textbf{MPC-4} & Time Efficiency (TE) & $\ge 75\%$ & $\ge 90\%$ \\ \hline
-        \textbf{MPC-5} & Task Completion Rate (TCR) & $\ge 80\%$ & $100\%$ \\ \hline
-        \textbf{MPC-6} & PR Resolution Time (PRRT) & $\le 3\text{ giorni}$ & $\le 1\text{ giorno}$ \\ \hline
-        \textbf{MPC-7} & Review Coverage (RC) & $100\%$ & $100\%$ \\ \hline
-        \textbf{MPC-8} & Quality Metrics Compliance Rate (QMCR) & $\ge 80\%$ & $\ge 95\%$ \\ \hline
+        \textbf{MPC-4} & Task Completion Rate (TCR) & $\ge 80\%$ & $100\%$ \\ \hline
+        \textbf{MPC-5} & PR Resolution Time (PRRT) & $\le 3\text{ giorni}$ & $\le 1\text{ giorno}$ \\ \hline
+        \textbf{MPC-6} & Review Coverage (RC) & $100\%$ & $100\%$ \\ \hline
+        \textbf{MPC-7} & Quality Metrics Compliance Rate (QMCR) & $\ge 80\%$ & $\ge 95\%$ \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -113,9 +108,8 @@ I valori di riferimento per le metriche di qualità di processo sono riportati n
 \begin{itemize}
     \item \textbf{MPC-1 (SPI) e MPC-2 (CPI)} -- Una soglia accettabile di $\ge 0.9$ consente di tollerare uno scostamento massimo del $10\%$ sulle stime orarie ed economiche, adeguato alla natura didattica del progetto. Il valore ottimale $1.0$ rappresenta la perfetta aderenza al piano.
     \item \textbf{MPC-3 (RSI)} -- L'accettabilità fissata all'$80\%$ permette di assorbire eventuali affinamenti dei requisiti emersi nei confronti con la proponente durante gli \textit{Sprint} iniziali. L'ottimo al $100\%$ garantisce la completa stabilità dell'analisi.
-    \item \textbf{MPC-4 (TE)} -- La soglia del $75\%$ tiene conto delle ore necessarie per l'auto-formazione e il coordinamento interno. Valori superiori al $90\%$ indicano un processo di sviluppo altamente efficiente.
-    \item \textbf{MPC-5 (TCR)} -- Il valore accettabile dell'$80\%$ ammette lo slittamento di task secondarie dovuto a imprevisti tecnici. L'ottimo $100\%$ certifica la perfetta stima della capacità produttiva del team.
-    \item \textbf{MPC-6 (PRRT)} -- La soglia di $3$ giorni evita la stagnazione del codice e accumuli di modifiche sul ramo principale. La risoluzione in $1$ giorno incentiva l'integrazione continua.
-    \item \textbf{MPC-7 (RC)} -- Il $100\%$ costituisce un vincolo inderogabile sia per la soglia accettabile sia per quella ottimale, imponendo la \textit{peer review} su qualunque modifica prima del \textit{merge} in \texttt{main}.
-    \item \textbf{MPC-8 (QMCR)} -- L'accettabilità all'$80\%$ riconosce che singole metriche possano registrare flessioni temporanee senza compromettere la qualità complessiva dei processi.
+    \item \textbf{MPC-4 (TCR)} -- Il valore accettabile dell'$80\%$ ammette lo slittamento di task secondarie dovuto a imprevisti tecnici. L'ottimo $100\%$ certifica la perfetta stima della capacità produttiva del team.
+    \item \textbf{MPC-5 (PRRT)} -- La soglia di $3$ giorni evita la stagnazione del codice e accumuli di modifiche sul ramo principale. La risoluzione in $1$ giorno incentiva l'integrazione continua.
+    \item \textbf{MPC-6 (RC)} -- Il $100\%$ costituisce un vincolo inderogabile sia per la soglia accettabile sia per quella ottimale, imponendo la \textit{peer review} su qualunque modifica prima del \textit{merge} in \texttt{main}.
+    \item \textbf{MPC-7 (QMCR)} -- L'accettabilità all'$80\%$ riconosce che singole metriche possano registrare flessioni temporanee senza compromettere la qualità complessiva dei processi.
 \end{itemize}
