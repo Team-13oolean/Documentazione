@@ -1,1 +1,99 @@
-\section{Modelli di sviluppo}
+\section{Modello di sviluppo}
+\label{sec:modelli_di_sviluppo}
+
+Tale modello definisce l'approccio con cui vengono organizzati, pianificati e gestiti i processi lungo l'intero ciclo di vita del software. Di seguito viene descritto e motivato il modello scelto dal gruppo per la realizzazione del progetto \textbf{AIRA}, relativo al capitolato C0 proposto dall'azienda \textbf{Sanmarco Informatica S.p.A.}
+
+\subsection{Analisi del contesto e criteri di scelta}
+
+La scelta del modello è stata determinata dall'analisi di alcuni fattori progettuali e organizzativi, emersi dallo studio del capitolato ed elencati e descritti di seguito:
+
+\begin{itemize}
+	\item \textbf{Novità tecnologica e necessità di validazione anticipata:} l'architettura prevede uno stack ampio e in parte nuovo per tutti i componenti del gruppo, comprendente Java Spring Boot, Angular, TypeScript, LangChain4j, modelli LLM locali, strumenti di OCR, tecnologie speech-to-text ed elaborazione asincrona event-driven. Diventa quindi essenziale verificare tempestivamente la fattibilità tecnica dell'integrazione attraverso un PoC prima di consolidare l'architettura definitiva.
+	\item \textbf{Affinamento progressivo dei requisiti:} sebbene gli obiettivi generali
+del prodotto siano chiaramente espressi, la gestione dei casi limite, le regole di fallback e le modalità di collegamento con i sistemi aziendali necessitano di un contatto costante con la proponente oltre all'abilità di modificare l'Analisi dei Requisiti
+senza creare rilavorazioni onerose. Inoltre, il documento del capitolato distingue chiaramente l'area principale dell'MVP e le caratteristiche desiderate e opzionali.
+	\item \textbf{Vincoli temporali ed economici:} il gruppo è composto da sei membri che erogano complessivamente 570 ore produttive (95 ore individuali) per un costo totale preventivato di 11.310,00 euro, nell'arco temporale compreso tra il 2026-11-04 e la consegna finale fissata entro il 2027-03-19. Il percorso è scandito da due baseline formali: la RTB (\textit{Requirements and Technology Baseline}) e la PB (\textit{Product Baseline}).
+	\item \textbf{Contesto accademico e personale:} tutti i componenti del gruppo operano in modalità part-time, dovendo conciliare le attività di progetto con lezioni, sessioni d'esame e impegni lavorativi. Il modello adottato deve quindi consentire una pianificazione modulabile nel breve periodo e una distribuzione bilanciata del carico di lavoro tramite la rotazione periodica dei ruoli.
+\end{itemize}
+
+
+
+\subsection{Il modello adottato: approccio iterativo-adattivo e incrementale}
+
+A seguito dell'analisi precedente il gruppo \textbf{\nomegruppo} ha scelto un approccio organizzativo \textbf{Agile}, di tipo \textbf{iterativo-adattivo e incrementale}, ispirato al framework \textbf{Scrum} e sottoposto a un processo di personalizzazione per adeguarlo alle regole del corso e alle convenzioni stabilite nelle \textit{Norme di Progetto}.
+
+È importante notare come l'approccio scelto non viene inteso come modello incrementale in senso stretto: durante l'avanzamento, gli artefatti documentali e prototipali possono essere infatti raffinati, corretti, riorganizzati o parzialmente riscritti sulla base di verifiche interne, delle retrospettive, delle criticità emerse e dei feedback ricevuti dalla proponente. La componente \textit{incrementale} si intende invece nella progressiva costruzione delle funzionalità.
+
+\subsubsection{Motivazioni della scelta}
+
+Il gruppo ritiene che questo sia il modello più adatto per rispondere ai seguenti obbiettivi:
+
+\begin{itemize}
+	\item \textbf{Adattabilità:} il piano di lavoro può essere revisionato ad ogni Sprint in base ai risultati  conseguiti, ai chiarimenti forniti dalla proponente e alle criticità tecniche o organizzative emerse.
+	\item \textbf{Visibilità continua:} grazie alla cadenza regolare delle riunioni ed agli strumenti di tracciamento (GitHub), viene reso possibile al gruppo di mantenere un quadro costantemente aggiornato dell'avanzamento.
+	\item \textbf{Controllo periodico della qualità:} la definizione condivisa della Definition of Done (DoD) e l'esecuzione sistematica delle attività di verifica e validazione riducono il rischio di accumulare errori, non conformità o debito tecnico.
+	\item \textbf{Raffinamento iterativo degli artefatti:} le evidenze raccolte durante la stesura dell'\textit{Analisi dei Requisiti}, lo studio dello stack, la realizzazione del PoC e le retrospettive alimentano il miglioramento continuo sia del prodotto sia del Way of Working (WoW).
+	\item \textbf{Sviluppo di competenze trasversali:} la rotazione periodica dei ruoli permette a ciascun membro di maturare esperienza negli ambiti gestionali, analitici, progettuali, realizzativi e di verifica.
+\end{itemize}
+
+
+
+\subsection{Tailoring del framework Scrum}
+
+Per rendere operativo l'approccio scelto nel contesto di un team universitario di sei persone, il framework Scrum viene adattato lungo tre dimensioni principali: struttura temporale delle iterazioni, organizzazione delle risorse umane e ciclo di controllo del Piano di Progetto.
+
+\subsubsection{Cadenza delle iterazioni e macrofasi di progetto}
+
+Il ciclo di lavoro è diviso in \textbf{Sprint bisettimanali}, in linea con la rotazione dei ruoli stabilita nel documento \textit{Preventivo costi e impegni}. Tale durata consente di suddividere il lavoro e gli appuntamenti in modo sostenibile per un team part-time, inoltre, la breve durata di ogni ciclo permette di individuare rapidamente eventuali scostamenti rispetto alle stime.
+
+Di seguito si descrivono le tre macrofasi previste:
+
+\begin{itemize}
+	\item \textbf{Fase 1 -- Avvio e Candidatura (completata):} analisi comparativa dei capitolati, raccolta dei primi chiarimenti con la proponente, stesura della documentazione di candidatura e impostazione  degli strumenti condivisi e del Way of Working.
+	\item \textbf{Fase 2 -- Requirements and Technology Baseline (RTB):} in questa fase gli Sprint sono dedicati al consolidamento iterativo dell'\textit{Analisi dei Requisiti}, alla formalizzazione delle \textit{Norme di Progetto}, del \textit{Piano di Progetto} e della strategia di qualifica (\textit{Piano di Qualifica}), allo studio continuo dello stack tecnologico e allo sviluppo incrementale del \textbf{PoC}. Quest'ultimo è fondamentale per validare concretamente lo stack tecnologico prima di fissare la baseline architetturale.
+	\item \textbf{Fase 3 -- Product Baseline (PB):} superata la revisione RTB, lo stesso approccio viene mantenuto per la progettazione architetturale, per
+    l'implementazione incrementale del prodotto (dando priorità ai requisiti obbligatori dell'\textbf{MVP}), per l'esecuzione dei test automatizzati (di unità, integrazione ed end-to-end sul dataset fornito dal proponente e sulle registrazioni audio prodotte dal gruppo) e per il completamento della documentazione prevista per il rilascio (diagrammi UML dei casi d'uso, schema della base dati o delle API richiamate, casi di test con relativa reportistica e lista dei bug risolti).
+\end{itemize}
+
+\subsubsection{Gestione delle risorse umane e rotazione dei ruoli}
+
+Il gruppo impiega i sei membri sui sei ruoli formali di progetto (\textbf{Responsabile}, \textbf{Amministratore}, \textbf{Analista}, \textbf{Progettista}, \textbf{Programmatore} e \textbf{Verificatore}), applicando una \textbf{rotazione bisettimanale} ad ogni nuovo Sprint in modo che ciascun componente ricopra tutti i ruoli lungo il progetto.
+
+Le responsabilità vengono così adattate:
+
+\begin{itemize}
+	\item il \textbf{Responsabile} di turno coordina lo svolgimento dello Sprint, presidia il rispetto delle scadenze e del monte ore, rappresenta il gruppo verso committenti e proponente e approva formalmente i rilasci sul branch principale;
+	\item l'\textbf{Amministratore} cura l'infrastruttura condivisa, l'ambiente di lavoro e le pipeline di automazione CI/CD;
+	\item gli \textbf{Analisti}, i \textbf{Progettisti} e i \textbf{Programmatori} realizzano le attività tecniche e documentali pianificate nello Sprint Backlog;
+	\item il \textbf{Verificatore} effettua il controllo qualità su documenti, codice e test: come indicato nelle \textit{Norme di Progetto}, il ruolo di Verificatore di un artefatto non può mai coincidere con quello del relativo redattore o sviluppatore;
+	
+\end{itemize}
+
+Il gruppo ha deciso di utilizzare un foglio di calcolo condiviso su \textbf{Google Sheets} per tracciare la rotazione dei ruoli, e \textbf{Google Calendar} per la gestione delle scadenze.
+
+\subsubsection{Cerimonie e ciclo di controllo dello Sprint}
+
+Ogni iterazione bisettimanale integra le cerimonie agili con il ciclo di controllo formale del \textit{Piano di Progetto}, facendo si che ogni Sprint produca sia avanzamento operativo sia aggiornamento delle stime e dei rischi:
+
+\begin{enumerate}
+	\item \textbf{Gestione del Backlog:} tutte le attività documentali, realizzative e correttive sono registrate come Issue nel repository GitHub e categorizzate con etichette di priorità (\texttt{High}, \texttt{Medium}, \texttt{Low}) e tipologia (\texttt{Code}, \texttt{Documentation}, \texttt{Web}, \texttt{Fix}).
+	\item \textbf{Rendiconto di periodo e Sprint Review:} alla fine di ciascuno Sprint, il gruppo verifica i risultati rispetto allo Sprint Backlog, individua eventuali task rimandati, rendiconta sul documento Google Sheets le ore effettive per ruolo, e raccoglie elementi utili per il \textit{Diario di Bordo} e per eventuali incontri di verifica con la proponente.
+	\item \textbf{Sprint Retrospective:} il team analizza il grado di raggiungimento degli obiettivi, individuando le cause di eventuali scostamenti o colli di bottiglia e valuta miglioramenti al proprio Way of Working da integrare nelle \textit{Norme di Progetto}.
+	\item \textbf{Misure correttive e aggiornamento dei rischi:} sulla base degli esiti della Review e della Retrospective, il gruppo definisce le azioni correttive necessarie, aggiorna l'\textit{Analisi dei Rischi} e apre eventuali Issue di miglioramento.
+	\item \textbf{Aggiornamento della pianificazione e Preventivo a Finire:} in base alle analisi precedenti, il gruppo ricalibra la pianificazione a breve e lungo termine e aggiorna la stima delle risorse residue e del costo stimato per completare il progetto assicurando il limite delle 570 ore e del budget preventivato.
+	\item \textbf{Sprint Planning:} all'avvio dello Sprint successivo, il team assegna i nuovi ruoli facendo riferimento al documento su Google Sheets, definisce gli obiettivi, seleziona le attività dallo Sprint Backlog  scomposte poi in Task e stima l'impegno orario tenendo conto della disponibilità individuale, registrandone le scadenze su Google Calendar.
+	\item \textbf{Allineamento settimanale in-sprint e Daily Stand-up adattato:} poiché gli impegni individuali (universitari e lavorativi) non consentono un incontro sincrono quotidiano, il \textit{Daily Stand-up} viene svolto in modalità asincrona tramite il canale \textbf{WhatsApp} per segnalare avanzamenti, dubbi e impedimenti. Questa modalità si integra poi con \textbf{due riunioni sincrone settimanali fisse su Discord} (il lunedì e il venerdì alle ore 15:30, eventualmente affiancate da incontri straordinari in caso di necessità), fondamentali per l'allineamento, lo sblocco delle criticità e la formalizzazione di decisioni  e azioni nei \textit{Verbali interni}.
+\end{enumerate}
+
+
+\subsection{Criteri di completamento (Definition of Done) e controllo qualità}
+
+Affinché un elemento dello Sprint Backlog possa essere considerato completato secondo la Definition of Done (DoD) adottata dal gruppo, deve soddisfare i criteri operativi stabiliti dalle \textit{Norme di Progetto}:
+
+\begin{itemize}
+	\item \textbf{Isolamento e tracciabilità su repository:} ogni attività è sviluppata su un branch dedicato associato alla relativa Issue, registrando le modifiche con messaggi conformi allo standard Conventional Commits.
+	\item \textbf{Verifica indipendente via Pull Request:} l'integrazione delle modifiche verso il branch protetto \texttt{main} avviene esclusivamente tramite Pull Request sottoposta a Pull Request Review da parte di un Verificatore distinto dall'autore. 
+	\item \textbf{Controlli automatici CI/CD:} le pipeline configurate su GitHub Actions eseguono automaticamente la compilazione dei documenti, la marcatura dei termini definiti nel \textit{Glossario} e la pubblicazione dell'anteprima PDF sulla Pull Request.
+	\item \textbf{Approvazione e rilascio:} superata la verifica, il Responsabile approva il lavoro ed effettua il merge su \texttt{main}, cui segue l'eliminazione del branch di lavoro.
+	\item \textbf{Criteri specifici per gli artefatti software:} per il PoC il completamento richiede la riproducibilità nell'ambiente di sviluppo condiviso (su distribuzione Ubuntu), l'allineamento rispetto ai requisiti e il superamento dei test di unità, integrazione ed end-to-end previsti.
+\end{itemize}
