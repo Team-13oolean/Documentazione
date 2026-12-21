@@ -1,0 +1,209 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- CODIFICA, LINGUA E TIPOGRAFIA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xurl}
+
+% --- GEOMETRIA E LAYOUT ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+
+% --- COLLEGAMENTI E METADATI PDF ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!70!black,
+    citecolor=black,
+    pdftitle={Verbale Interno N. 8 - 13oolean},
+    pdfauthor={13oolean}
+]{hyperref}
+
+% --- DEFINIZIONE METADATI E COMANDI RIUTILIZZABILI ---
+\newcommand{\GroupName}{13oolean}
+\newcommand{\GroupEmail}{\href{mailto:gruppo13oolean@gmail.com}{gruppo13oolean@gmail.com}}
+\newcommand{\DocTitle}{Verbale Riunione Interna \#8}
+\newcommand{\DocDate}{2026-12-04}
+
+% --- CONFIGURAZIONE INTESTAZIONI E PIÈ DI PAGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{\GroupName}}
+\chead{\DocTitle}
+\rhead{\DocDate}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% FRONTESPIZIO
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+
+    \includegraphics[width=0.45\textwidth]{../../../shared/logo_unipd.png}\par
+    \vspace{0.8cm}
+
+    {\scshape\large Università degli Studi di Padova\par}
+    {\large Corso di Laurea Triennale in Informatica\par}
+    {\large Corso di Ingegneria del Software -- A.A. 2026/2027\par}
+
+    \vspace{1cm}
+    \includegraphics[width=0.35\textwidth]{../../../shared/logo_gruppo.jpeg}\par
+    \vspace{0.8cm}
+
+    {\large Gruppo: \textbf{\GroupName}\par}
+    {\large Email: \GroupEmail\par}
+
+    \vfill
+
+    {\Huge\bfseries \DocTitle\par}
+    \vspace{0.3cm}
+    {\large Data: \DocDate\par}
+
+    \vspace{1.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% INDICE E INIZIO CONTENUTO
+% ------------------------------------------------------------------------------
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Informazioni Generali}
+\begin{itemize}
+    \item \textbf{Luogo / Piattaforma:} Server Discord
+    \item \textbf{Data:} \DocDate
+    \item \textbf{Orario:} 17:50 -- 18:21
+    \item \textbf{Responsabile:} Francesco Cirigliano
+    \item \textbf{Verificatore:} Andrea Guerra
+    \item \textbf{Scriba:} Giacomo Lazzarotto
+    \item \textbf{Partecipanti:}
+        \begin{itemize}
+            \item Andrea Guerra
+            \item Francesco Cirigliano
+            \item Gabriele Maria D'Amico
+            \item Giacomo Lazzarotto
+            \item Michele Tosato
+        \end{itemize}
+        \item \textbf{Assenti}
+        \begin{itemize}
+        	\item Davide Menegaldo
+        \end{itemize}
+\end{itemize}
+\clearpage
+
+\section{Ordine del Giorno}
+\begin{enumerate}
+    \item Definizione dei responsabili degli Sprint fino al termine della Requirements and Technology Baseline (RTB).
+    \item Pianificazione e suddivisione delle attività relative allo sviluppo della Proof of Concept (PoC).
+    \item Pianificazione delle attività di aggiornamento e revisione della documentazione di progetto.
+    \item Definizione delle attività relative all'infrastruttura di testing e ai controlli automatici sui documenti.
+\end{enumerate}
+
+\section{Resoconto della Riunione}
+
+\subsection{Definizione dei responsabili degli Sprint}
+Il gruppo ha discusso l'organizzazione del lavoro per gli Sprint successivi, con l'obiettivo di individuare i rispettivi responsabili fino al completamento della fase di Requirements and Technology Baseline (RTB).
+
+La definizione dei responsabili è finalizzata a garantire un coordinamento più efficace delle attività, una distribuzione chiara delle responsabilità e un monitoraggio costante dello stato di avanzamento del progetto.
+
+\subsection{Pianificazione delle attività relative alla PoC}
+Il gruppo ha esaminato le attività necessarie alla realizzazione della Proof of Concept (PoC), organizzandole in issue distinte sulla base dei moduli architetturali individuati.
+
+In particolare, sono state individuate le seguenti aree di sviluppo:
+
+\begin{itemize}
+    \item \textbf{Acquisizione:} implementazione della ricezione delle richieste tramite email, comprensive di eventuali allegati, e tramite messaggi vocali WhatsApp.
+    \item \textbf{Estrazione:} implementazione dell'estrazione del contenuto dai documenti PDF, dell'OCR tramite Tesseract e della trascrizione dei messaggi vocali tramite Whisper.
+    \item \textbf{Interpretazione:} realizzazione della componente basata su LLM locale per interpretare le informazioni estratte e strutturare i dati relativi agli ordini.
+    \item \textbf{Validazione:} implementazione dei controlli sullo schema dei dati generati e sull'eventuale presenza di informazioni mancanti.
+    \item \textbf{Integrazione:} realizzazione dell'inoltro degli ordini al servizio B2B tramite API REST.
+    \item \textbf{Core:} implementazione della gestione comune delle richieste, comprendente dati, stati ed eventi, e di uno scheduler per consentire la ripresa delle richieste rimaste incomplete.
+    \item \textbf{Monitoraggio:} realizzazione di un'interfaccia Angular per il monitoraggio delle richieste e del relativo stato di elaborazione.
+\end{itemize}
+
+È stata inoltre individuata la necessità di verificare il corretto funzionamento dell'intera pipeline, attraverso un'attività dedicata all'integrazione e alla verifica dei diversi componenti.
+
+\subsection{Aggiornamento e revisione della documentazione}
+Il gruppo ha individuato diverse attività di manutenzione e aggiornamento della documentazione di progetto, con particolare riferimento ai seguenti documenti:
+
+\begin{itemize}
+    \item \textbf{Piano di Progetto:} aggiornamento del documento in funzione dell'avanzamento delle attività e predisposizione del resoconto relativo allo Sprint 4.
+    \item \textbf{Norme di Progetto:} revisione e aggiornamento dei contenuti, con particolare attenzione alla definizione delle modalità di utilizzo degli strumenti di intelligenza artificiale durante lo sviluppo della PoC.
+    \item \textbf{Piano di Qualifica:} stesura dei test di sistema e di accettazione necessari alla verifica del prodotto.
+    \item \textbf{Glossario:} revisione e aggiornamento delle definizioni presenti nel documento.
+    \item \textbf{RTB:} verifica dei documenti attualmente presenti e conformazione della struttura delle tabelle secondo criteri uniformi.
+\end{itemize}
+
+\subsection{Infrastruttura di testing e controlli automatici}
+È stata pianificata la predisposizione dell'infrastruttura necessaria alla verifica della PoC, con particolare riferimento alla configurazione dei test e alla misurazione della copertura del codice.
+
+È stata inoltre individuata un'attività relativa all'introduzione di controlli automatici sui documenti, al fine di verificare il rispetto di determinati criteri e ridurre la necessità di verifiche manuali.
+
+\subsection{Automatizzazione della gestione delle ore}
+È stata ripresa l'attività relativa all'automatizzazione della gestione delle ore di lavoro tramite GitHub Projects.
+
+In particolare, è prevista la realizzazione di una vista del progetto aggiornata automaticamente dallo script utilizzato per la gestione delle ore, in modo da rendere più immediata la consultazione della distribuzione del lavoro tra i componenti del gruppo.
+
+\clearpage
+
+\section{Decisioni Prese}
+
+\begin{table}[htbp]
+\centering
+\caption{Riepilogo delle decisioni assunte durante la riunione}
+\label{tab:decisioni}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Codice} & \textbf{Decisione} \\
+\midrule
+DEC-9.1 & Definire i responsabili degli Sprint successivi fino al completamento della RTB. \\
+DEC-9.2 & Organizzare lo sviluppo della PoC attraverso issue distinte. \\
+DEC-9.3 & Procedere con le attività di aggiornamento e revisione della documentazione di progetto, secondo le issue individuate. \\
+DEC-9.4 & Predisporre l'infrastruttura di testing della PoC, includendo la configurazione dei test e la misurazione della copertura del codice. \\
+DEC-9.5 & Predisporre controlli automatici per la verifica della documentazione. \\
+DEC-9.6 & Procedere con la realizzazione di una vista di GitHub Projects aggiornata automaticamente dallo script di gestione delle ore. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Azioni da Svolgere}
+
+\begin{table}[htbp]
+\centering
+\caption{Elenco delle azioni e task assegnati}
+\label{tab:azioni}
+\begin{tabularx}{\textwidth}{l l X l c}
+\toprule
+\textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
+\midrule
+T-9.1 & DEC-9.1 & Definire e formalizzare i responsabili degli Sprint fino al completamento della RTB. & Francesco & 2027-01-24 \\
+T-9.2 & DEC-9.2 & Implementare i componenti previsti per la PoC. & Singoli componenti & 2027-01-08 \\
+T-9.3 & DEC-9.3 & Aggiornare il Piano di Progetto e predisporre il resoconto relativo allo Sprint 4. & Francesco & 2026-12-22 \\
+T-9.4 & DEC-9.3 & Revisionare e aggiornare le Norme di Progetto, includendo le modalità di utilizzo degli strumenti di intelligenza artificiale. & Francesco & 2026-12-20 \\
+T-9.5 & DEC-9.3 & Revisionare e aggiornare il Glossario. & Da definire & 2026-12-20 \\
+T-9.6 & DEC-9.3 & Verificare i documenti presenti nella RTB e conformare la struttura delle relative tabelle. & Giacomo & 2026-12-27 \\
+T-9.7 & DEC-9.3 & Predisporre i test di sistema e di accettazione all'interno del Piano di Qualifica. & Andrea & 2026-12-20 \\
+T-9.8 & DEC-9.4 & Configurare l'infrastruttura di testing della PoC e la misurazione della copertura del codice. & Gabriele & 2026-12-23 \\
+T-9.9 & DEC-9.5 & Implementare i controlli automatici sui documenti. & Da definire & 2026-12-24 \\
+T-9.10 & DEC-9.6 & Realizzare una vista di GitHub Projects per la gestione delle ore. & Michele & 2026-12-25 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}
