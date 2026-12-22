@@ -1,3 +1,4 @@
+
 \documentclass[11pt, a4paper]{article}
 
 % --- CODIFICA, LINGUA E TIPOGRAFIA ---
@@ -100,11 +101,12 @@
             \item Giacomo Lazzarotto
             \item Michele Tosato
         \end{itemize}
-        \item \textbf{Assenti}
+    \item \textbf{Assenti:}
         \begin{itemize}
-        	\item Davide Menegaldo
+            \item Davide Menegaldo
         \end{itemize}
 \end{itemize}
+
 \clearpage
 
 \section{Ordine del Giorno}
@@ -113,49 +115,71 @@
     \item Pianificazione e suddivisione delle attività relative allo sviluppo della Proof of Concept (PoC).
     \item Pianificazione delle attività di aggiornamento e revisione della documentazione di progetto.
     \item Definizione delle attività relative all'infrastruttura di testing e ai controlli automatici sui documenti.
+    \item Pianificazione temporale delle attività di sviluppo e documentazione fino al 31 gennaio 2027.
 \end{enumerate}
 
 \section{Resoconto della Riunione}
 
 \subsection{Definizione dei responsabili degli Sprint}
+
 Il gruppo ha discusso l'organizzazione del lavoro per gli Sprint successivi, con l'obiettivo di individuare i rispettivi responsabili fino al completamento della fase di Requirements and Technology Baseline (RTB).
 
 La definizione dei responsabili è finalizzata a garantire un coordinamento più efficace delle attività, una distribuzione chiara delle responsabilità e un monitoraggio costante dello stato di avanzamento del progetto.
 
 \subsection{Pianificazione delle attività relative alla PoC}
+
 Il gruppo ha esaminato le attività necessarie alla realizzazione della Proof of Concept (PoC), organizzandole in issue distinte sulla base dei moduli architetturali individuati.
 
 In particolare, sono state individuate le seguenti aree di sviluppo:
 
 \begin{itemize}
     \item \textbf{Acquisizione:} implementazione della ricezione delle richieste tramite email, comprensive di eventuali allegati, e tramite messaggi vocali WhatsApp.
+
     \item \textbf{Estrazione:} implementazione dell'estrazione del contenuto dai documenti PDF, dell'OCR tramite Tesseract e della trascrizione dei messaggi vocali tramite Whisper.
+
     \item \textbf{Interpretazione:} realizzazione della componente basata su LLM locale per interpretare le informazioni estratte e strutturare i dati relativi agli ordini.
+
     \item \textbf{Validazione:} implementazione dei controlli sullo schema dei dati generati e sull'eventuale presenza di informazioni mancanti.
-    \item \textbf{Integrazione:} realizzazione dell'inoltro degli ordini al servizio B2B tramite API REST.
+
+    \item \textbf{Integrazione:} realizzazione della componente responsabile della preparazione dei dati da inoltrare al servizio B2B. Nell'ambito della PoC, l'inoltro effettivo non verrà eseguito: il comportamento sarà simulato, senza effettuare chiamate alle API del servizio aziendale.
+
     \item \textbf{Core:} implementazione della gestione comune delle richieste, comprendente dati, stati ed eventi, e di uno scheduler per consentire la ripresa delle richieste rimaste incomplete.
-    \item \textbf{Monitoraggio:} realizzazione di un'interfaccia Angular per il monitoraggio delle richieste e del relativo stato di elaborazione.
+
+    \item \textbf{Monitoraggio:} realizzazione di una dimostrazione dell'interfaccia Angular per il monitoraggio delle richieste e del relativo stato di elaborazione. Anche l'aggiornamento e la visualizzazione dei dati di monitoraggio saranno simulati nell'ambito della PoC.
 \end{itemize}
 
 È stata inoltre individuata la necessità di verificare il corretto funzionamento dell'intera pipeline, attraverso un'attività dedicata all'integrazione e alla verifica dei diversi componenti.
 
+\subsection{Pianificazione temporale delle attività}
+
+Il gruppo ha definito una pianificazione delle attività fino al 31 gennaio 2027, con l'obiettivo di coordinare lo sviluppo della PoC e il completamento delle attività documentali.
+
+La pianificazione comprende le attività di implementazione dei singoli moduli, la loro integrazione e verifica, nonché l'aggiornamento dei documenti di progetto. Le relative scadenze sono riportate nella tabella delle azioni da svolgere.
+
 \subsection{Aggiornamento e revisione della documentazione}
+
 Il gruppo ha individuato diverse attività di manutenzione e aggiornamento della documentazione di progetto, con particolare riferimento ai seguenti documenti:
 
 \begin{itemize}
     \item \textbf{Piano di Progetto:} aggiornamento del documento in funzione dell'avanzamento delle attività e predisposizione del resoconto relativo allo Sprint 4.
+
     \item \textbf{Norme di Progetto:} revisione e aggiornamento dei contenuti, con particolare attenzione alla definizione delle modalità di utilizzo degli strumenti di intelligenza artificiale durante lo sviluppo della PoC.
+
     \item \textbf{Piano di Qualifica:} stesura dei test di sistema e di accettazione necessari alla verifica del prodotto.
+
     \item \textbf{Glossario:} revisione e aggiornamento delle definizioni presenti nel documento.
-    \item \textbf{RTB:} verifica dei documenti attualmente presenti e conformazione della struttura delle tabelle secondo criteri uniformi.
+
+    \item \textbf{Analisi dei Requisiti (AdR):} revisione e aggiornamento del documento sulla base dei feedback forniti dalla proponente, verificando la coerenza dei requisiti individuati con le indicazioni ricevute.
 \end{itemize}
 
 \subsection{Infrastruttura di testing e controlli automatici}
+
 È stata pianificata la predisposizione dell'infrastruttura necessaria alla verifica della PoC, con particolare riferimento alla configurazione dei test e alla misurazione della copertura del codice.
 
 È stata inoltre individuata un'attività relativa all'introduzione di controlli automatici sui documenti, al fine di verificare il rispetto di determinati criteri e ridurre la necessità di verifiche manuali.
 
 \subsection{Automatizzazione della gestione delle ore}
+
 È stata ripresa l'attività relativa all'automatizzazione della gestione delle ore di lavoro tramite GitHub Projects.
 
 In particolare, è prevista la realizzazione di una vista del progetto aggiornata automaticamente dallo script utilizzato per la gestione delle ore, in modo da rendere più immediata la consultazione della distribuzione del lavoro tra i componenti del gruppo.
@@ -172,38 +196,76 @@ In particolare, è prevista la realizzazione di una vista del progetto aggiornat
 \toprule
 \textbf{Codice} & \textbf{Decisione} \\
 \midrule
-DEC-9.1 & Definire i responsabili degli Sprint successivi fino al completamento della RTB. \\
-DEC-9.2 & Organizzare lo sviluppo della PoC attraverso issue distinte. \\
-DEC-9.3 & Procedere con le attività di aggiornamento e revisione della documentazione di progetto, secondo le issue individuate. \\
-DEC-9.4 & Predisporre l'infrastruttura di testing della PoC, includendo la configurazione dei test e la misurazione della copertura del codice. \\
-DEC-9.5 & Predisporre controlli automatici per la verifica della documentazione. \\
-DEC-9.6 & Procedere con la realizzazione di una vista di GitHub Projects aggiornata automaticamente dallo script di gestione delle ore. \\
+DEC-8.1 & Definire i responsabili degli Sprint successivi fino al completamento della RTB. \\
+DEC-8.2 & Organizzare lo sviluppo della PoC attraverso issue distinte, assegnando le attività ai responsabili dei rispettivi moduli: acquisizione, estrazione, interpretazione, validazione, integrazione, core e monitoraggio. \\
+DEC-8.3 & Realizzare il modulo di acquisizione per la ricezione delle richieste tramite email e messaggi vocali WhatsApp. \\
+DEC-8.4 & Realizzare il modulo di estrazione mediante strumenti dedicati all'elaborazione dei PDF, OCR tramite Tesseract e trascrizione audio tramite Whisper. \\
+DEC-8.5 & Realizzare il modulo di interpretazione basato su LLM locale e il modulo di validazione dei dati estratti e strutturati. \\
+DEC-8.6 & Simulare l'inoltro degli ordini al servizio B2B, senza effettuare chiamate alle API aziendali durante la PoC. \\
+DEC-8.7 & Realizzare il core applicativo e lo scheduler per la gestione delle richieste, dei relativi stati e della ripresa delle elaborazioni incomplete. \\
+DEC-8.8 & Realizzare una dimostrazione del monitoraggio tramite interfaccia Angular, simulando la visualizzazione e l'aggiornamento degli stati delle richieste. \\
+DEC-8.9 & Procedere con le attività di aggiornamento e revisione della documentazione di progetto, includendo il Piano di Progetto, le Norme di Progetto, il Piano di Qualifica, il Glossario e l'AdR sulla base dei feedback della proponente. \\
+DEC-8.10 & Predisporre l'infrastruttura di testing della PoC, includendo la configurazione dei test e la misurazione della copertura del codice. \\
+DEC-8.11 & Predisporre controlli automatici per la verifica della documentazione. \\
+DEC-8.12 & Realizzare una vista di GitHub Projects aggiornata automaticamente dallo script di gestione delle ore. \\
+DEC-8.13 & Pianificare le attività di sviluppo della PoC e di aggiornamento documentale fino al 31 gennaio 2027. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\clearpage
+\newpage
 \section{Azioni da Svolgere}
 
 \begin{table}[htbp]
 \centering
-\caption{Elenco delle azioni e task assegnati}
+\caption{Elenco delle azioni e dei task assegnati}
 \label{tab:azioni}
-\begin{tabularx}{\textwidth}{l l X l c}
+\small
+\begin{tabularx}{\textwidth}{l l X l l}
 \toprule
 \textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
 \midrule
-T-9.1 & DEC-9.1 & Definire e formalizzare i responsabili degli Sprint fino al completamento della RTB. & Francesco & 2027-01-24 \\
-T-9.2 & DEC-9.2 & Implementare i componenti previsti per la PoC. & Singoli componenti & 2027-01-08 \\
-T-9.3 & DEC-9.3 & Aggiornare il Piano di Progetto e predisporre il resoconto relativo allo Sprint 4. & Francesco & 2026-12-22 \\
-T-9.4 & DEC-9.3 & Revisionare e aggiornare le Norme di Progetto, includendo le modalità di utilizzo degli strumenti di intelligenza artificiale. & Francesco & 2026-12-20 \\
-T-9.5 & DEC-9.3 & Revisionare e aggiornare il Glossario. & Da definire & 2026-12-20 \\
-T-9.6 & DEC-9.3 & Verificare i documenti presenti nella RTB e conformare la struttura delle relative tabelle. & Giacomo & 2026-12-27 \\
-T-9.7 & DEC-9.3 & Predisporre i test di sistema e di accettazione all'interno del Piano di Qualifica. & Andrea & 2026-12-20 \\
-T-9.8 & DEC-9.4 & Configurare l'infrastruttura di testing della PoC e la misurazione della copertura del codice. & Gabriele & 2026-12-23 \\
-T-9.9 & DEC-9.5 & Implementare i controlli automatici sui documenti. & Da definire & 2026-12-24 \\
-T-9.10 & DEC-9.6 & Realizzare una vista di GitHub Projects per la gestione delle ore. & Michele & 2026-12-25 \\
+T-8.1 & DEC-8.1 & Definire e formalizzare i responsabili degli Sprint fino al completamento della RTB. & Da Francesco CIrigliano & 2027-01-31 \\
+
+T-8.2 & DEC-8.3 & Implementare il modulo di acquisizione delle richieste tramite email e messaggi vocali WhatsApp. & Andrea Guerra & 2027-01-08 \\
+
+T-8.3 & DEC-8.4 & Implementare l'estrazione dei contenuti dai PDF e l'OCR tramite Tesseract. & Gabriele Maria D'Amico & 2027-01-08 \\
+
+T-8.4 & DEC-8.4 & Implementare la trascrizione dei messaggi vocali tramite Whisper. & Andrea Guerra & 2027-01-08 \\
+
+T-8.5 & DEC-8.5 & Implementare la componente basata su LLM locale per l'interpretazione dei dati. & Francesco Cirigliano & 2027-01-08 \\
+
+T-8.6 & DEC-8.5 & Implementare i controlli di validazione sui dati generati e sulle informazioni mancanti. & Giacomo Lazzarotto & 2027-01-08 \\
+
+T-8.7 & DEC-8.6 & Implementare la simulazione dell'inoltro degli ordini al servizio B2B, senza le API aziendali. & Giacomo Lazzarotto & 2027-01-08 \\
+
+T-8.8 & DEC-8.7 & Implementare il core applicativo per la gestione comune delle richieste. & Michele Tosato & 2027-01-08 \\
+
+T-8.9 & DEC-8.7 & Implementare lo scheduler per consentire la ripresa delle richieste rimaste incomplete. & Michele Tosato & 2027-01-08 \\
+
+T-8.10 & DEC-8.8 & Realizzare la dimostrazione dell'interfaccia Angular. & Davide Menegaldo & 2027-01-08 \\
+
+T-8.11 & DEC-8.2 & Integrare i componenti della PoC e verificare il corretto funzionamento dell'intera pipeline. &  Michele Tosato & 2027-01-08 \\
+
+T-8.12 & DEC-8.9 & Aggiornare il Piano di Progetto e predisporre il resoconto relativo allo Sprint 4. & Francesco Cirigliano & 2026-12-25 \\
+
+T-8.13 & DEC-8.9 & Revisionare e aggiornare le Norme di Progetto, aggiungendo le norme di utilizzo dell'intelligenza artificiale. & Francesco Cirigliano & 2026-12-20 \\
+
+T-8.14 & DEC-8.9 & Revisionare e aggiornare il Glossario. & Giacomo Lazzarotto & 2026-12-22 \\
+
+T-8.15 & DEC-8.9 & Aggiornare l'Analisi dei Requisiti sulla base dei feedback forniti dalla proponente. & Michele Tosato & 2026-12-25\\
+
+T-8.16 & DEC-8.9 & Predisporre i test di sistema e di accettazione all'interno del Piano di Qualifica. & Gabriele Maria D'Amico & 2026-12-23 \\
+
+T-8.17 & DEC-8.10 & Configurare l'infrastruttura di testing della PoC e la misurazione della copertura del codice. & Gabriele Maria D'Amico & Da 2026-12-23 \\
+
+T-8.18 & DEC-8.11 & Implementare i controlli automatici sui documenti. & Michele Tosato & 2026-12-24 \\
+
+T-8.19 & DEC-8.12 & Realizzare una vista di GitHub Projects per la gestione delle ore. & Michele Tosato & 2026-12-25 \\
+
+T-8.20 & DEC-8.13 & Coordinare e monitorare l'avanzamento delle attività pianificate fino al 31 gennaio 2027. & Francesco Cirigliano & 2027-01-31 \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
 \end{document}
