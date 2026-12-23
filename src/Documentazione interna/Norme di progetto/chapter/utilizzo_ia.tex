@@ -15,12 +15,14 @@ Ogni membro del gruppo che utilizza strumenti di Intelligenza Artificiale dovrà
 	\item \textbf{Conformità}: le presenti norme sono subordinate al \textit{Regolamento del Progetto} e alle indicazioni di docenti e proponente.
 \end{itemize}
 
-\subsubsection{Configurazione del repository}
-Ogni repository contenente codice dovrà includere i seguenti elementi, versionati e mantenuti dall'\textbf{Amministratore}:
+\subsubsection{Configurazione dell'ambiente di sviluppo}
+Gli agenti operano esclusivamente sulla copia locale del repository di ciascun membro: possono leggere e modificare i file, ma non effettuano commit, push o altre operazioni sul repository remoto. Il commit e la successiva Pull Request sono effettuati dal membro, dopo aver esaminato le modifiche prodotte.
+
+Ogni repository contenente codice dovrà includere i seguenti elementi, versionati e mantenuti dall'\textbf{Amministratore}, così che ogni membro disponga della stessa configurazione nella propria copia locale:
 \begin{itemize}
 	\item \textbf{Istruzioni di progetto}: il file \texttt{AGENTS.md}, posto nella radice del repository, riporta in forma sintetica architettura, convenzioni e definizione di fatto, rimandando al \textit{Glossario} e ai diagrammi per il dettaglio;
-	\item \textbf{Gate}: un comando unico [DA DEFINIRE] che esegue i controlli definiti nel \textit{Piano di Qualifica}. Il gate viene eseguito dall'hook \texttt{pre-commit} e dalla CI;
-	\item \textbf{Configurazione dell'agente}: la configurazione di progetto dell'agente impedisce almeno di aggirare gli hook, eseguire push o merge su \texttt{main}, leggere file contenenti segreti e modificare gate e soglie. Inoltre disattiva l'attribuzione automatica dei commit allo strumento, come indicato nella sezione~\ref{sec:ia-tracciabilita}.
+	\item \textbf{Gate}: un comando unico [DA DEFINIRE] che esegue i controlli definiti nel \textit{Piano di Qualifica}. Il gate viene eseguito in locale dall'hook \texttt{pre-commit} e sul repository remoto dalla CI;
+	\item \textbf{Configurazione dell'agente}: la configurazione di progetto dell'agente impedisce almeno di effettuare commit e push, leggere file contenenti segreti e modificare gate e soglie.
 \end{itemize}
 Le regole di progetto dovranno trovarsi esclusivamente nel repository e non nelle configurazioni personali dei membri. Ogni modifica che indebolisce un controllo (ad esempio la rimozione di un test, l'abbassamento di una soglia o l'aggiunta di una nuova eccezione) dovrà essere motivata nella Pull Request e approvata dal Responsabile.
 
@@ -42,10 +44,12 @@ Il gruppo ha stabilito i modelli ammessi per ciascuna attività, riportati nella
 		\textbf{Attività} &
 		\centering\arraybackslash\textbf{Modelli ammessi} \\
 		\hline
-		Codifica e test & \textbf{Claude Opus 5.5} o modelli di capacità pari o superiore, approvati in un verbale interno \\ \hline
+		Codifica e test & \textbf{Claude Opus 5.5}, \textbf{Gemini 4 Carbon}, \textbf{Gemini 4 Neon} \\ \hline
 		Analisi e documentazione & Qualsiasi modello \\ \hline
 	\end{tabularx}
 \end{table}
+
+Per le attività di codifica e test si dovranno utilizzare i modelli indicati nella tabella~\ref{tab:strumenti-ia} o loro versioni successive. In assenza di tali modelli è sconsigliato l'utilizzo di altri modelli.
 
 \subsubsection{Usi non consentiti}
 \label{sec:ia-non-consentiti}
@@ -60,11 +64,7 @@ Nell'utilizzo degli strumenti di Intelligenza Artificiale non è ammesso:
 
 \subsubsection{Tracciabilità e verifica}
 \label{sec:ia-tracciabilita}
-I commit dovranno essere attribuiti esclusivamente al membro del gruppo che li effettua. I messaggi di commit non dovranno contenere riferimenti agli strumenti utilizzati, in particolare righe \texttt{Co-authored-by}, che renderebbero lo strumento un contributore del repository. Per questo motivo:
-\begin{itemize}
-	\item l'attribuzione automatica viene disattivata nella configurazione di progetto dell'agente (in Claude Code tramite l'impostazione \texttt{attribution} nel file \texttt{.claude/settings.json});
-	\item la CI rifiuta i commit che contengono tale attribuzione.
-\end{itemize}
+I commit sono effettuati dal membro del gruppo e attribuiti esclusivamente a esso. I messaggi di commit non dovranno contenere riferimenti agli strumenti utilizzati, in particolare righe \texttt{Co-authored-by}, che renderebbero lo strumento un contributore del repository.
 
 L'utilizzo degli strumenti dovrà essere dichiarato nella Pull Request, nell'apposita sezione del template, indicando il modello utilizzato, i contenuti prodotti e i controlli effettuati personalmente dall'autore oltre al gate.
 
