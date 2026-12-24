@@ -1,0 +1,255 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- CODIFICA, LINGUA E TIPOGRAFIA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- GEOMETRIA E LAYOUT ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+
+% --- DEFINIZIONE COMANDO FIRME ---
+\newcommand{\bloccofirma}[3]{%
+    \begin{minipage}[t]{0.42\textwidth}
+        \textbf{#1}\\[0.3em]
+        #2\\
+        \textit{#3}\\[3em]
+        \rule{\linewidth}{0.4pt}\\
+        {\small Firma}
+    \end{minipage}%
+}
+
+% --- COLLEGAMENTI E METADATI PDF ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!70!black,
+    citecolor=black,
+    pdftitle={Verbale Esterno N. 1 - 13oolean},
+    pdfauthor={13oolean}
+]{hyperref}
+
+% --- DEFINIZIONE METADATI ---
+\newcommand{\GroupName}{13oolean}
+\newcommand{\GroupEmail}{\href{mailto:gruppo13oolean@gmail.com}{gruppo13oolean@gmail.com}}
+\newcommand{\DocTitle}{Verbale Riunione Esterna \#1}
+\newcommand{\DocDate}{2026-12-17}
+
+% --- CONFIGURAZIONE INTESTAZIONI E PIÈ DI PAGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{\GroupName}}
+\chead{\DocTitle}
+\rhead{\DocDate}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% FRONTESPIZIO
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+
+    \includegraphics[width=0.45\textwidth]{../../../shared/logo_unipd.png}\par
+    \vspace{0.8cm}
+
+    {\scshape\large Università degli Studi di Padova\par}
+    {\large Corso di Laurea Triennale in Informatica\par}
+    {\large Corso di Ingegneria del Software -- A.A. 2026/2027\par}
+
+    \vspace{1cm}
+    \includegraphics[width=0.35\textwidth]{../../../shared/logo_gruppo.jpeg}\par
+    \vspace{0.8cm}
+
+    {\large Gruppo: \textbf{\GroupName}\par}
+    {\large Email: \GroupEmail\par}
+
+    \vfill
+
+    {\Huge\bfseries \DocTitle\par}
+    \vspace{0.3cm}
+    {\large Data: \DocDate\par}
+
+    \vspace{1.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% INDICE E INIZIO CONTENUTO
+% ------------------------------------------------------------------------------
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+% ------------------------------------------------------------------------------
+% INFORMAZIONI GENERALI
+% ------------------------------------------------------------------------------
+\section{Informazioni Generali}
+
+\begin{itemize}
+    \item \textbf{Luogo / Piattaforma:} Google Meet
+    \item \textbf{Data:} \DocDate
+    \item \textbf{Orario:} 17:00 -- 17:40
+    \item \textbf{Azienda coinvolta:} Sanmarco Informatica
+    \item \textbf{Responsabile:} Francesco Cirigliano
+    \item \textbf{Verificatore:} Da definire
+    \item \textbf{Scriba:} Giacomo Lazzarotto
+    \item \textbf{Partecipanti:}
+    \begin{itemize}
+        \item Andrea Guerra
+        \item Francesco Cirigliano
+        \item Giacomo Lazzarotto
+        \item Gabriele Maria D'Amico
+        \item Michele Tosato
+    \end{itemize}
+    \item \textbf{Assenti:}
+    \begin{itemize}
+        \item Davide Menegaldo
+    \end{itemize}
+\end{itemize}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% RESOCONTO DELLA RIUNIONE
+% ------------------------------------------------------------------------------
+\section{Ulteriori chiarimenti tecnici e requisiti per il PoC}
+
+Durante la riunione sono stati approfonditi alcuni aspetti relativi alla realizzazione del Proof of Concept (PoC), con particolare riferimento ai canali di comunicazione da supportare, alle funzionalità da implementare e alle scelte tecnologiche.
+
+In particolare, sono emersi i seguenti punti:
+
+\begin{enumerate}
+
+    \item \textbf{Canali di comunicazione:} per la realizzazione del PoC verranno presi in considerazione principalmente due canali di ingresso:
+    \begin{itemize}
+        \item Email, con particolare riferimento alla gestione dei messaggi e dei relativi allegati;
+        \item WhatsApp, con particolare riferimento alla gestione dei messaggi vocali e alla loro conversione in testo tramite tecnologie di Speech-to-Text.
+    \end{itemize}
+
+    \item \textbf{Interfaccia grafica:} per la fase di PoC non è richiesta la realizzazione di un'interfaccia grafica completa. L'attenzione dovrà essere concentrata principalmente sullo sviluppo della componente di backend e sulla corretta implementazione del flusso di elaborazione delle richieste.
+
+    \item \textbf{Filtro anti-spam:} per il PoC sarà sufficiente implementare una prima versione semplificata del sistema anti-spam, basata su verifiche di carattere basilare. La funzionalità potrà eventualmente essere estesa e perfezionata nelle fasi successive dello sviluppo.
+
+    \item \textbf{Analisi e validazione delle richieste:} il sistema dovrà prevedere una fase di analisi delle richieste ricevute, finalizzata alla verifica dei vincoli e alla validazione dei dati estratti. In presenza di informazioni non sufficientemente affidabili o di errori durante il processo di estrazione, dovrà essere possibile segnalare la richiesta per una successiva verifica manuale.
+
+    \item \textbf{Gestione delle richieste tramite email:} nel caso in cui una comunicazione contenga sia del testo sia uno o più allegati, sarà necessario considerare il contenuto della comunicazione durante la fase di elaborazione e verifica, prestando attenzione alla coerenza tra le informazioni presenti nel testo e quelle estratte dagli allegati.
+
+    \item \textbf{Integrazione con i sistemi aziendali:} per la realizzazione del PoC non è previsto l'utilizzo diretto delle API aziendali, in quanto queste verranno rese disponibili successivamente al completamento della RTB. Durante il PoC sarà pertanto simulato l'invio delle informazioni verso il sistema B2B, così da poter verificare il corretto funzionamento del flusso di elaborazione e della componente di integrazione senza dipendere dalle API effettive.
+
+    \item \textbf{Gestione dei documenti e dei messaggi vocali:} tra gli esempi di elaborazione sono stati considerati sia documenti PDF sia messaggi vocali. Per questi ultimi sarà necessario prevedere una fase preliminare di trascrizione, mentre per i documenti si potrà ricorrere a librerie dedicate all'estrazione delle informazioni, eventualmente affiancate da modelli LLM per migliorarne i risultati.
+
+    \item \textbf{Scelta del modello LLM:} la selezione del modello da utilizzare non è vincolata a una soluzione specifica. Sarà necessario effettuare test e confronti tra differenti modelli, al fine di individuare quello più adatto alle esigenze del progetto e in grado di garantire i risultati migliori in termini di qualità dell'estrazione e interpretazione delle informazioni.
+
+\end{enumerate}
+
+\clearpage
+% ------------------------------------------------------------------------------
+% DECISIONI PRESE
+% ------------------------------------------------------------------------------
+\section{Decisioni Prese}
+
+\begin{table}[htbp]
+\centering
+\caption{Riepilogo delle decisioni assunte durante la riunione}
+\label{tab:decisioni}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Codice} & \textbf{Decisione} \\
+\midrule
+
+DEC-1.1 &
+Concentrarsi, per il PoC, sulla gestione delle richieste provenienti da email e messaggi vocali WhatsApp. \\
+
+DEC-1.2 &
+Limitare la realizzazione dell'interfaccia grafica per il PoC, dando priorità allo sviluppo e alla verifica della componente backend. \\
+
+DEC-1.3 &
+Implementare una prima versione semplificata del filtro anti-spam, prevedendo la possibilità di estenderla successivamente. \\
+
+DEC-1.4 &
+Prevedere un meccanismo di validazione delle informazioni estratte e di segnalazione delle richieste che necessitano di una revisione manuale. \\
+
+DEC-1.5 &
+Simulare l'invio degli ordini verso il sistema B2B durante il PoC, senza utilizzare le API aziendali, che saranno disponibili successivamente al completamento della RTB. \\
+
+DEC-1.6 &
+Effettuare test comparativi tra differenti modelli LLM per individuare la soluzione più adatta alle esigenze del progetto. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+% ------------------------------------------------------------------------------
+% AZIONI DA SVOLGERE
+% ------------------------------------------------------------------------------
+\section{Azioni da Svolgere}
+
+\begin{table}[htbp]
+\centering
+\caption{Elenco delle azioni e task assegnati}
+\label{tab:azioni}
+\begin{tabularx}{\textwidth}{l l X l c}
+\toprule
+\textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
+\midrule
+
+T-1.1 & DEC-1.1 &
+Implementare l'acquisizione delle richieste tramite email e messaggi vocali WhatsApp. &
+Gabriele Maria D'Amico &
+2027-01-08 \\
+
+T-1.2 & DEC-1.3 &
+Implementare una prima versione del filtro anti-spam per le richieste in ingresso. &
+Mivhele Tosato &
+2027-01-08 \\
+
+T-1.3 & DEC-1.4 &
+Implementare i controlli di validazione delle informazioni estratte e la gestione delle richieste da sottoporre a revisione manuale. &
+Giacomo Lazzarotto &
+2027-01-08 \\
+
+T-1.4 & DEC-1.5 &
+Predisporre la simulazione dell'invio degli ordini verso il sistema B2B, senza ricorrere alle API aziendali. &
+Giacomo LAzzrotto &
+2027-01-08 \\
+
+T-1.5 & DEC-1.6 &
+Effettuare test comparativi tra differenti modelli LLM per individuare quello più adatto al progetto. &
+Francesco Cirigliano &
+2027-01-08 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% APPROVAZIONE E FIRME
+% ------------------------------------------------------------------------------
+\section{Approvazione e Firme}
+
+I rappresentanti approvano formalmente il contenuto del presente verbale.
+
+\vspace{2em}
+\noindent
+\bloccofirma{Gruppo 13oolean}{Francesco Cirigliano}{Responsabile}%
+\hfill
+\bloccofirma{Sanmarco Informatica}{Linda Benozzato}{Referente Aziendale}
+
+\end{document}
