@@ -1,153 +1,175 @@
-\section{Pianificazione}
-Il gruppo \textbf{\nomegruppo} ha scelto di organizzare il progetto in modo sistematico, suddividendo il lavoro in fasi con scadenze ben definite, riportate all'inizio di ciascuna sezione. All'interno di ogni fase le attività sono raggruppate per argomento, così da mantenere l'attenzione sugli obiettivi propri di ciascuno stadio del progetto.
-Per ogni attività svolta il gruppo registra le ore effettivamente impiegate e il ruolo ricoperto. Il riferimento per il controllo delle risorse è il preventivo presentato in fase di candidatura, che ripartisce le ore complessive del gruppo per ruolo e prevede un impegno di 95 ore per ciascun membro.
-Al termine di ogni sprint viene redatto un consuntivo che riporta le ore impiegate da ciascun membro nei diversi ruoli e i relativi costi. Le ore consumate fino a quel momento vengono confrontate con il preventivo, così da conoscere le ore residue per ruolo, le ore residue di ciascun membro e la tendenza del gruppo rispetto alla durata del progetto.
-L'avanzamento viene rappresentato graficamente attraverso un Diagramma di Burndown, che mostra le ore residue del progetto al termine di ogni sprint rispetto a un andamento ideale. Questo strumento offre al gruppo una visione d'insieme sullo stato del progetto e consente di intervenire tempestivamente qualora sia necessario correggere la pianificazione o redistribuire i ruoli.
-Il progetto è suddiviso nelle seguenti fasi:
+
+\section{Cruscotto di valutazione della qualità}\label{sec:cruscotto}
+
+Il cruscotto di valutazione della qualità ha lo scopo di fornire una visione
+complessiva dell'andamento del progetto, attraverso il monitoraggio periodico
+delle metriche di processo e di prodotto definite nel presente Piano di
+Qualifica.
+
+Le metriche di processo vengono monitorate al termine di ogni sprint, al fine
+di individuare eventuali scostamenti rispetto alla pianificazione iniziale e
+valutare l'efficienza nello svolgimento delle attività. Le metriche di prodotto
+consentono invece di verificare il livello di qualità della documentazione
+prodotta e, una volta disponibile un prodotto eseguibile, il grado di
+soddisfacimento dei requisiti.
+
+I valori rilevati vengono confrontati con le rispettive soglie di accettabilità
+e, ove previste, con quelle ottimali. L'esito delle misurazioni viene utilizzato
+per individuare eventuali criticità e definire le opportune azioni correttive,
+in accordo con il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
+
+\subsection{Metriche di processo}
+
+Le metriche di processo (MPC) vengono rilevate periodicamente, principalmente
+al termine di ogni sprint. I dati necessari al loro calcolo vengono ricavati
+dai preventivi e dai consuntivi delle attività, nonché dallo stato di
+avanzamento del progetto.
+
+La Tabella~\ref{tab:cruscotto-processo} riporta i valori rilevati al termine
+dell'ultimo sprint concluso. Per ciascuna metrica viene indicato il
+valore misurato e il relativo esito rispetto alle soglie definite nella
+Sezione~\ref{sec:metriche-processo}.
+
+% Tabella generata dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_processo.tex}{\input{chapter/generati/cruscotto_processo}}{}
+
+Il valore N.D. (Non Disponibile) indica che la metrica non è ancora stata
+rilevata oppure che non sono attualmente disponibili i dati necessari per
+calcolarla. Tale indicazione non rappresenta un esito negativo della metrica,
+ma segnala l'assenza di una misurazione.
+
+Per le metriche per cui sono definite soglie di accettabilità e valori ottimali,
+l'esito viene classificato secondo le seguenti categorie:
 
 \begin{itemize}
-	\item \textbf{Studio preliminare dei Capitolati}: analisi dei capitolati proposti per valutarne vantaggi e svantaggi, con l'obiettivo di individuare quello più adatto alle competenze e agli interessi del gruppo. La fase si conclude con la candidatura per il capitolato scelto;
-	\item \textbf{Requirements and Technology Baseline}: definizione dei requisiti del prodotto e scelta delle tecnologie su cui si baserà il progetto;
-	\item \textbf{Product Baseline}: sviluppo del prodotto in conformità ai requisiti definiti.
+    \item \textbf{O (Ottimale):} il valore rilevato raggiunge o supera la soglia
+    ottimale prevista;
+    \item \textbf{A (Accettabile):} il valore rilevato rispetta la soglia minima
+    di accettabilità, senza raggiungere quella ottimale;
+    \item \textbf{N (Non accettabile):} il valore rilevato non rispetta la
+    soglia minima prevista.
 \end{itemize}
 
-Questa suddivisione permette al gruppo di procedere in modo ordinato, assicurando che ogni fase sia completata in maniera adeguata prima di passare alla successiva e garantendo un prodotto finale di qualità, in linea con le aspettative del proponente.
+Le metriche per le quali non sono previste soglie quantitative vengono
+monitorate riportandone il valore rilevato, senza assegnare una classificazione
+non pertinente.
 
-% ------------------------------------------------------------
-\subsection{Studio preliminare dei Capitolati}
-% ------------------------------------------------------------
+\subsection{Andamento delle metriche}
 
-\begin{table}[htbp]
-	\centering
-	\renewcommand{\arraystretch}{1.3}
-	\small
-	\begin{tabularx}{\textwidth}{|*{3}{>{\centering\arraybackslash}X|}}
-		\hline
-		\rowcolor[gray]{0.88}
-		\textbf{Data di inizio} & \textbf{Data di fine} & \textbf{Aggiudicazione appalto} \\
-		\hline
-		2026-10-13 & 2026-10-30 & 2026-11-03 \\ \hline
-	\end{tabularx}
-	\caption{Periodo dello studio preliminare dei Capitolati}
-	\label{tab:periodo_capitolati}
-\end{table}
+Le metriche MPC-1 e MPC-2 sono cumulative: il valore dell'ultimo sprint riassume
+l'andamento dall'inizio del progetto. Le altre metriche di processo sono invece
+calcolate sul singolo sprint, per cui il loro andamento è riportato sprint per
+sprint nelle Figure~\ref{fig:cruscotto-andamento} e~\ref{fig:cruscotto-prrt}.
 
-\subsubsection{Attività}
-Il gruppo \textbf{\nomegruppo} ha analizzato con attenzione i capitolati proposti, valutandone vantaggi e svantaggi per individuare quello più adatto alle competenze e agli interessi dei suoi membri. Gli esiti di questa analisi sono raccolti nel documento \textit{Valutazione dei Capitolati}, che motiva la scelta del capitolato \textbf{C0: AIRA}, proposto da Sanmarco Informatica. La scelta del capitolato rappresenta un passaggio fondamentale, poiché da essa dipende la successiva \textit{Analisi dei Requisiti} e, di conseguenza, l'intera definizione dei requisiti del progetto.
+% Grafici generati dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_andamento.tex}{\input{chapter/generati/cruscotto_andamento}}{}
 
-\subsubsection{Periodo di sviluppo della candidatura}
-Nella fase iniziale il gruppo si è concentrato sulla definizione delle linee guida necessarie a un'esecuzione efficace del progetto e sulla costruzione della propria identità. In questo periodo:
+Il \textit{Task Completion Rate} (MPC-4) resta inferiore alla soglia in tutti gli
+sprint e cala dal 50\% dello Sprint 1 al 28\% dello Sprint 3. Oltre al ritardo
+effettivo di alcune attività, incide la chiusura tardiva delle \textit{issue}:
+molte attività concluse sono state chiuse solo nello Sprint 3.
+
+La \textit{Review Coverage} (MPC-6) è dell'80\% nello Sprint 1, a causa di due
+\textit{Pull Request} di configurazione unite senza approvazione. Dallo Sprint 2,
+con l'introduzione delle regole di approvazione obbligatoria, tutte le
+\textit{Pull Request} sono state verificate da un membro diverso dall'autore.
+
+Il \textit{PR Resolution Time} (MPC-5) rientra nella soglia accettabile in tutti
+gli sprint, con il valore ottimale raggiunto nello Sprint 2.
+
+Il \textit{Requirements Stability Index} (MPC-3) non è disponibile negli sprint
+1--3, perché l'\textit{Analisi dei Requisiti} è stata integrata nel ramo
+principale solo nello Sprint 3 e manca quindi una versione con cui confrontarla.
+
+Il \textit{Quality Metrics Compliance Rate} (MPC-7) cresce dal 20\% al 50\%, ma
+resta inferiore alla soglia: le metriche ancora fuori soglia sono quelle legate
+all'avanzamento delle attività (MPC-1, MPC-2 e MPC-4).
+
+\subsection{Andamento delle ore}
+
+L'andamento dell'impegno orario viene monitorato attraverso il confronto tra
+le ore residue del progetto al termine di ogni sprint e l'andamento ideale,
+che prevede un consumo costante delle ore preventivate. Questa analisi permette
+di individuare eventuali scostamenti dalla pianificazione e valutare
+l'accuratezza delle stime effettuate dal gruppo.
+
+Il consuntivo delle ore e il relativo grafico delle ore residue sono riportati,
+per ciascuno sprint, nel \textit{Piano di Progetto}.
+
+\subsection{Metriche di prodotto}
+
+Le metriche di prodotto (MPD) consentono di valutare la qualità degli artefatti
+realizzati e il livello di soddisfacimento dei requisiti individuati per il
+progetto.
+
+Alcune metriche possono essere applicate alla documentazione già prodotta,
+mentre quelle relative al soddisfacimento dei requisiti richiedono la
+disponibilità di funzionalità implementate e verificabili. Per questo motivo,
+i valori non ancora misurabili vengono indicati come N.D.
+
+La Tabella~\ref{tab:cruscotto-prodotto} riporta il riepilogo delle metriche
+di qualità del prodotto e dei relativi valori rilevati, rispetto alle soglie
+definite nella Sezione~\ref{sec:metriche-prodotto}.
+
+% Tabella generata dallo script delle ore (.github/scripts/ore/ore.py)
+\IfFileExists{chapter/generati/cruscotto_prodotto.tex}{\input{chapter/generati/cruscotto_prodotto}}{}
+
+La metrica MPD-1 viene rilevata mediante l'analisi della documentazione,
+verificandone la leggibilità. L'indice di Gulpease è calcolato sul testo discorsivo dei
+documenti, escludendo tabelle ed elenchi di codici che altererebbero il
+conteggio delle frasi.
+
+\subsection{Considerazioni}
+
+Il cruscotto costituisce uno strumento di supporto al controllo della qualità
+durante l'intero ciclo di vita del progetto. La raccolta periodica dei dati
+permette di individuare tempestivamente eventuali scostamenti rispetto agli
+obiettivi prefissati e di valutare l'andamento delle attività nel corso delle
+sprint.
+
+Dai valori rilevati negli sprint 1--3 emergono le seguenti considerazioni:
+
 \begin{itemize}
-	\item sono stati discussi i capitolati, dando a ciascun membro la possibilità di esprimere preferenze e perplessità sulle diverse proposte;
-	\item sono stati contattati i proponenti dei capitolati di maggiore interesse, con i quali si sono svolti incontri conoscitivi utili a chiarire i dubbi e a preparare la candidatura;
-	\item sono state prese le prime decisioni organizzative: la scelta del nome del gruppo, la realizzazione del logo, la creazione di un indirizzo e-mail di riferimento e la scelta degli strumenti di comunicazione interna;
-	\item è stata avviata la stesura delle \textit{Norme di Progetto} e del \textit{Glossario}, che raccoglie i termini specifici utilizzati nei documenti;
-	\item sono stati redatti i documenti richiesti per la candidatura: la \textit{Lettera di Presentazione}, la \textit{Valutazione dei Capitolati} e il \textit{Preventivo Costi e Impegni};
-	\item sono stati redatti i verbali delle riunioni interne ed esterne, per tenere traccia delle decisioni prese e delle attività da svolgere.
+    \item \textbf{Schedule Performance Index e Cost Performance Index:} i valori
+    cumulati al termine dello Sprint 3 (0,67 e 0,76) sono inferiori alla soglia.
+    Le attività completate valgono meno di quelle pianificate e il loro valore
+    stimato è inferiore alle ore effettivamente consumate. Negli sprint 1 e 2 i
+    due indici risultano ancora più bassi, perché la maggior parte delle
+    \textit{issue} è stata chiusa solo nello Sprint 3;
+    \item \textbf{Metriche non cumulative:} l'andamento sprint per sprint è
+    commentato nella sezione precedente;
+    \item \textbf{Andamento delle ore:} le ore consumate sono inferiori a quelle
+    previste dall'andamento ideale, come mostrato dal consuntivo riportato nel
+    \textit{Piano di Progetto}.
 \end{itemize}
 
-% ------------------------------------------------------------
-\subsection{Requirements and Technology Baseline}
-% ------------------------------------------------------------
+I valori rilevati vengono analizzati dal gruppo per individuare le cause di
+eventuali risultati non soddisfacenti e stabilire le azioni correttive
+necessarie. Tali interventi vengono successivamente monitorati nelle sprint
+seguenti, secondo il processo di miglioramento continuo descritto nella
+Sezione~\ref{sec:miglioramento}.
 
-\begin{table}[htbp]
-	\centering
-	\renewcommand{\arraystretch}{1.3}
-	\small
-	\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
-		\hline
-		\rowcolor[gray]{0.88}
-		\textbf{Data di inizio} & \textbf{Data di fine} \\
-		\hline
-		2026-11-04 & 2027-01-10 \\ \hline
-	\end{tabularx}
-	\caption{Periodo della Requirements and Technology Baseline}
-	\label{tab:periodo_rtb}
-\end{table}
+% =====================================================================
+% A OGNI FINE SPRINT
+%
+% - rigenerare le tabelle con lo script delle ore, dalla radice del
+%   repository: python .github/scripts/ore/ore.py N (N = sprint concluso);
+% - aggiornare le considerazioni con i nuovi valori.
+%
+% DA COMPLETARE DOPO LA PoC (PROOF OF CONCEPT)
+%
+% Integrare il cruscotto con i risultati effettivamente ottenuti durante
+% la sperimentazione. In particolare:
+%
+% - riportare i valori delle metriche di prodotto effettivamente misurabili;
+% - verificare il soddisfacimento dei requisiti obbligatori, desiderabili
+%   e opzionali sulla base delle funzionalità effettivamente realizzate;
+% - inserire eventuali grafici sull'andamento delle metriche nel tempo;
+% - commentare i risultati ottenuti, evidenziando gli scostamenti dalle
+%   soglie e le eventuali criticità;
+% - collegare le criticità rilevate alle azioni correttive individuate
+%   nella sezione sul miglioramento continuo.
+%
+% =====================================================================
 
-Il primo passo della Requirements and Technology Baseline consiste nella definizione, condivisa con il proponente, dei requisiti che il prodotto dovrà soddisfare. In questa fase il gruppo, nel ruolo di fornitore, è responsabile delle scelte relative alle tecnologie, ai framework e alle librerie da adottare, così da garantire l'adeguatezza e la fattibilità del progetto. La validità di tali scelte viene poi dimostrata attraverso la realizzazione di un Proof of Concept coerente con gli obiettivi stabiliti.
-
-Le scelte tecnologiche e i dettagli implementativi vengono documentati con cura. Documentazione e codice sono conservati in due repository distinti, uno dedicato alla documentazione e uno al codice, entrambi accessibili al proponente e ai committenti: in questo modo costituiscono un punto di riferimento per seguire l'avanzamento del progetto e garantiscono piena trasparenza sulle decisioni prese e sulle attività svolte.
-
-La Requirements and Technology Baseline si articola nelle seguenti fasi principali:
-\begin{itemize}
-	\item \textbf{Analisi e documentazione}: analisi accurata dei requisiti, basata sul capitolato e sugli incontri con il proponente, svolta in parallelo alla stesura della documentazione necessaria;
-	\item \textbf{Definizione delle tecnologie}: selezione ponderata delle tecnologie da utilizzare, valutate in base a criteri quali maturità, scalabilità e adattabilità alle esigenze specifiche del progetto;
-	\item \textbf{Sviluppo del Proof of Concept}: realizzazione di un prototipo funzionante che dimostri la validità delle scelte effettuate e offra un esempio concreto delle soluzioni proposte.
-\end{itemize}
-
-\subsubsection{Attività}
-Durante la Requirements and Technology Baseline il gruppo si dedica alla redazione dei seguenti documenti:
-\begin{itemize}
-	\item \textbf{Norme di Progetto}: definiscono con precisione le regole che ogni membro del gruppo è tenuto a seguire durante lo sviluppo. Costituiscono un punto di riferimento comune che favorisce la coerenza del lavoro e rappresentano la base su cui poggiano tutte le fasi successive, contribuendo in modo determinante alla qualità dei prodotti;
-	\item \textbf{Piano di Progetto}: descrive la strategia, gli obiettivi, le tappe fondamentali e le scadenze del progetto, con lo scopo di distribuire in modo efficace attività, compiti e risorse tra i membri del gruppo. Comprende una pianificazione dettagliata, un preventivo dei costi delle attività e un consuntivo di periodo, che riporta il bilancio delle ore e delle spese sostenute in uno specifico intervallo di tempo;
-	\item \textbf{Piano di Qualifica}: individua i metodi e le strategie per garantire la qualità del prodotto finale, stabilendo gli standard e le procedure con cui monitorare, verificare e validare i risultati del progetto. Guida il gruppo nelle attività di controllo della qualità, assicurando il soddisfacimento dei requisiti;
-	\item \textbf{Analisi dei Requisiti}: raccoglie, identifica e documenta le esigenze del sistema da realizzare, descrivendone in dettaglio funzionalità, vincoli, prestazioni e interfacce. Ha l'obiettivo di definire con chiarezza le aspettative del proponente e degli altri stakeholder, fornendo una base solida per le successive attività di progettazione, implementazione e test;
-	\item \textbf{Glossario}: raccoglie e definisce i termini specifici utilizzati nella documentazione, così da evitare ambiguità e garantire una comprensione condivisa tra tutti i soggetti coinvolti.
-\end{itemize}
-
-\subsubsection{Periodi}
-% Ogni sprint ha il proprio file in chapter/sprint/sprint_N.tex.
-% Il consuntivo di ogni sprint (ore, avanzamento, Burndown) è generato dallo
-% script delle ore in chapter/generati/ e incluso solo se presente.
-
-\input{chapter/sprint/sprint_1}
-
-\input{chapter/sprint/sprint_2}
-
-\input{chapter/sprint/sprint_3}
-
-\input{chapter/sprint/sprint_4}
-
-\input{chapter/sprint/sprint_5}
-
-% ------------------------------------------------------------
-\subsection{Product Baseline}
-% ------------------------------------------------------------
-
-\begin{table}[htbp]
-	\centering
-	\renewcommand{\arraystretch}{1.3}
-	\small
-	\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
-		\hline
-		\rowcolor[gray]{0.88}
-		\textbf{Data di inizio} & \textbf{Data di fine} \\
-		\hline
-		2027-01-11 & 2027-03-19 \\ \hline
-	\end{tabularx}
-	\caption{Periodo della Product Baseline}
-	\label{tab:periodo_pb}
-\end{table}
-
-Nella Product Baseline le attività del gruppo si concentrano sullo sviluppo del Minimum Viable Product, a partire dai requisiti concordati con il proponente nel corso della Requirements and Technology Baseline. Il lavoro prende avvio da una fase di progettazione, volta a individuare i componenti principali del sistema e le relazioni tra di essi, così da definire un'architettura solida. Segue la fase di codifica, in cui i requisiti e i casi d'uso concordati vengono implementati, accompagnata dalla verifica del codice prodotto. In parallelo viene redatta la documentazione di prodotto, che comprende la \textit{Specifica Tecnica} e il \textit{Manuale Utente}.
-
-La Product Baseline si articola nelle seguenti fasi principali:
-\begin{itemize}
-	\item \textbf{Analisi preliminare della progettazione}: studio iniziale dei principi di progettazione e dei design pattern, con l'obiettivo di individuare l'architettura più adatta al prodotto;
-	\item \textbf{Progettazione logica}: definizione di una visione generale dell'architettura, basata sull'\textit{Analisi dei Requisiti}, con l'individuazione delle componenti principali, delle loro funzionalità essenziali e delle relazioni tra di esse;
-	\item \textbf{Progettazione di dettaglio}: descrizione approfondita delle singole unità architetturali, delle loro funzionalità e delle dipendenze reciproche;
-	\item \textbf{Sviluppo del Minimum Viable Product}: codifica del prodotto secondo l'architettura definita, implementando le funzionalità individuate;
-	\item \textbf{Redazione e aggiornamento della documentazione}: attività svolta in parallelo alle precedenti, affinché il lavoro risulti adeguatamente documentato per il gruppo, per il proponente e per l'utente finale.
-\end{itemize}
-
-\subsubsection{Attività}
-Durante la Product Baseline il gruppo si dedica alle seguenti attività:
-\begin{itemize}
-	\item \textbf{Specifica Tecnica}: descrive l'architettura del prodotto, i design pattern adottati e le tecnologie utilizzate, motivando le scelte progettuali e fornendo una guida per lo sviluppo e la manutenzione del sistema;
-	\item \textbf{Manuale Utente}: illustra all'utente finale come installare, configurare e utilizzare il prodotto, descrivendone le funzionalità;
-	\item \textbf{Minimum Viable Product}: sviluppo e verifica del prodotto, nella sua versione minima che soddisfa i requisiti obbligatori concordati con il proponente;
-	\item \textbf{Aggiornamento della documentazione esistente}: \textit{Analisi dei Requisiti}, \textit{Norme di Progetto}, \textit{Piano di Progetto}, \textit{Piano di Qualifica} e \textit{Glossario} vengono mantenuti aggiornati in base all'avanzamento del progetto e alle osservazioni ricevute nella revisione RTB.
-\end{itemize}
-
-\subsubsection{Periodi}
-
-\input{chapter/sprint/sprint_6}
-
-\input{chapter/sprint/sprint_7}
-
-\input{chapter/sprint/sprint_8}
-
-\input{chapter/sprint/sprint_9}
-
-\input{chapter/sprint/sprint_10}
