@@ -1,7 +1,8 @@
 # =====================================================================
 #  CONFIGURAZIONE DELLO SCRIPT DELLE ORE
 #
-#  Contiene i dati che NON stanno nel GitHub Project: tariffe e ore del
+#  Contiene i dati che NON stanno nel registro delle ore né nel GitHub
+#  Project: indirizzo del registro, tariffe e ore del
 #  Preventivo, membri del gruppo, Responsabile di ogni sprint.
 #  Si aggiorna man mano, non va svuotato a ogni sprint: a ogni nuovo
 #  sprint si aggiunge il suo Responsabile in [sprint].
@@ -12,6 +13,22 @@
 #  Si modifica con una pull request, come i documenti.
 # =====================================================================
 
+# Registro delle ore: foglio Google con le risposte del modulo in cui ognuno
+# indica le attività svolte e i minuti impiegati. È la fonte delle ore dei
+# consuntivi. Il foglio deve essere visibile a chi ha il link.
+# https://docs.google.com/spreadsheets/d/1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ
+[registro]
+foglio = "1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ"  # si legge nell'indirizzo, dopo /d/
+scheda = 1144362317            # scheda "Registro": numero dopo gid= nell'indirizzo
+# Nomi delle colonne, esattamente come compaiono nella scheda
+data = "Data"                  # AAAA-MM-GG: determina lo sprint
+persona = "Persona"            # nome come in [membri]
+ruolo = "Ruolo"                # nome come in [ruoli]
+minuti = "Minuti"              # numero intero
+descrizione = "Descrizione"
+issue = "Issue"
+
+# Dal Project si leggono le date degli sprint e le issue per le metriche del cruscotto
 [project]
 organizzazione = "Team-13oolean"
 numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/projects/1
@@ -21,14 +38,16 @@ vista = "Ore"
 # Repository delle pull request (per PR Resolution Time e Review Coverage)
 repository = "Team-13oolean/Documentazione"
 
-# Nomi dei campi, esattamente come compaiono nel Project
+# Nomi dei campi, esattamente come compaiono nel Project.
+# "Ruolo", "Ore effettive", "Verificatore" e "Ore verifica" non sono più usati
+# per i consuntivi: le ore svolte si leggono dal registro ([registro]).
 [campi]
 sprint = "Sprint"              # Iteration, Sprint 1-10
 ruolo = "Ruolo"                # Single select, 6 ruoli
 ore_effettive = "Ore effettive" # Number: ore svolte sull'issue
 ore_preventivate = "Ore preventivate" # Number: stima dell'issue (stesura e verifica), da
                                # compilare quando l'issue entra nello sprint; serve per SPI e CPI
-rendicontare = "Da rendicontare" # Single select: le ore contano solo se vale "Sì"
+rendicontare = "Da rendicontare" # Single select: le metriche contano solo le issue con "Sì"
 rendicontare_si = "Sì"
 verificatore = "Verificatore"  # Single select con i nomi di [membri]: chi ha verificato l'issue
 ore_verifica = "Ore verifica"  # Number: ore di verifica, contate al Verificatore
@@ -81,7 +100,7 @@ cartella = "src/RTB/Analisi dei requisiti/chapter/requisiti"
 
 # ---------------------------------------------------------------------
 #  Ruoli: dal Preventivo costi e impegni (570 ore, 11.310 euro).
-#  I nomi devono coincidere con le opzioni del campo Ruolo del Project.
+#  I nomi devono coincidere con quelli della colonna Ruolo del registro.
 # ---------------------------------------------------------------------
 [ruoli.Responsabile]
 sigla = "Re"
@@ -114,7 +133,8 @@ tariffa = 15
 ore_totali = 138
 
 # ---------------------------------------------------------------------
-#  Membri: login GitHub = nome da riportare nei documenti.
+#  Membri: login GitHub = nome da riportare nei documenti, uguale a quello
+#  della colonna Persona del registro.
 #  DA VERIFICARE: abbinamento ricavato da issue e verbali.
 #  Ogni membro si impegna a 95 ore (Preventivo, Impegno formale); la
 #  ripartizione individuale per ruolo non è fissata.
