@@ -1,0 +1,166 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- CODIFICA, LINGUA E TIPOGRAFIA ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype} 
+
+% --- GEOMETRIA E LAYOUT ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+
+% --- COLLEGAMENTI E METADATI PDF ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!70!black,
+    citecolor=black,
+    pdftitle={Verbale Interno N. 6 - 13oolean},
+    pdfauthor={13oolean}
+]{hyperref}
+
+% --- DEFINIZIONE METADATI E COMANDI RIUTILIZZABILI ---
+\newcommand{\GroupName}{13oolean}
+\newcommand{\GroupEmail}{\href{mailto:gruppo13oolean@gmail.com}{gruppo13oolean@gmail.com}}
+\newcommand{\DocTitle}{Verbale Riunione Interna \#6}
+\newcommand{\DocDate}{2026-11-28}
+
+% --- CONFIGURAZIONE INTESTAZIONI E PIÈ DI PAGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{\GroupName}}
+\chead{\DocTitle}
+\rhead{\DocDate}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% FRONTESPIZIO
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    
+    \includegraphics[width=0.45\textwidth]{../../../shared/logo_unipd.png}\par
+    \vspace{0.8cm}
+    
+    {\scshape\large Università degli Studi di Padova\par}
+    {\large Corso di Laurea Triennale in Informatica\par}
+    {\large Corso di Ingegneria del Software -- A.A. 2026/2027\par}
+    
+    \vspace{1cm}
+    \includegraphics[width=0.35\textwidth]{../../../shared/logo_gruppo.jpeg}\par
+    \vspace{0.8cm}
+
+    {\large Gruppo: \textbf{\GroupName}\par}
+    {\large Email: \GroupEmail\par}
+
+    \vfill
+
+    {\Huge\bfseries \DocTitle\par}
+    \vspace{0.3cm}
+    {\large Data: \DocDate\par}
+    
+    \vspace{1.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% INDICE E INIZIO CONTENUTO
+% ------------------------------------------------------------------------------
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Informazioni Generali}
+\begin{itemize}
+    \item \textbf{Luogo / Piattaforma:} Server Discord
+    \item \textbf{Data:} \DocDate
+    \item \textbf{Orario:} 15:30 -- 17:00
+    \item \textbf{Responsabile:} Davide Menegaldo
+    \item \textbf{Verificatore:} Giacomo Lazzarotto
+    \item \textbf{Scriba:} Francesco Cirigliano
+    \item \textbf{Partecipanti:}
+        \begin{itemize}
+            \item Andrea Guerra
+            \item Francesco Cirigliano
+            \item Gabriele Maria D'Amico
+            \item Giacomo Lazzarotto
+            \item Davide Menegaldo
+            \item Michele Tosato
+        \end{itemize}
+\end{itemize}
+\clearpage
+
+
+\section{Ordine del Giorno}
+\begin{enumerate}
+    \item Approvazione analisi dei requisiti da sottoporre alla proponente.
+    \item Stesura piano di progetto.
+    \item Assegnazione nuovi ruoli per sprint 2.
+\end{enumerate}
+
+
+\section{Resoconto della Riunione}
+
+\subsection{Approvazione analisi dei requisiti da sottoporre alla proponente.}
+Il gruppo ha esaminato la bozza dell'analisi dei requisiti e l'ha approvata internamente, ritenendola pronta per essere sottoposta alla proponente. Una volta conclusa l'approvazione, il gruppo ha contattato la proponente per condividere il documento e avviare la fase di validazione dei requisiti individuati.
+
+\subsection{Stesura piano di progetto.}
+Il gruppo ha discusso della stesura del \textit{Piano di Progetto}, concentrandosi sull'assegnazione dei task per la scrittura del documento. Le sezioni da redigere sono state suddivise tra i membri, in modo da distribuire equamente il carico di lavoro e rispettare la rotazione dei ruoli.
+
+\subsection{Assegnazione nuovi ruoli per sprint 2}
+Il gruppo ha proceduto all'assegnazione dei nuovi ruoli per lo sprint 2, applicando la rotazione prevista in modo che ogni membro ricopra un ruolo diverso rispetto allo sprint precedente. 
+
+\clearpage
+\section{Decisioni Prese}
+
+\begin{table}[htbp]
+\centering
+\caption{Riepilogo delle decisioni assunte durante la riunione}
+\label{tab:decisioni}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Codice} & \textbf{Decisione} \\
+\midrule
+DEC-6.1 & Adozione di GitHub Projects per semplificare l'organizzazione del lavoro e l'assegnazione delle issue. \\
+DEC-6.2 & Assegnato il compito di stesura del verbale. \\
+DEC-6.3 & Fissata la prossima riunione interna per il 2026-11-16 alle ore 15:30. \\
+DEC-6.4 & Avvio dello studio individuale delle tecnologie da utilizzare e allineamento dell'ambiente di sviluppo su Ubuntu. \\
+DEC-6.5 & Invio di una mail all'azienda proponente per organizzare un incontro volto a chiarire l'\textit{Analisi dei Requisiti} e il coordinamento periodico. \\
+DEC-6.6 & Redazione di una versione base ad alto livello dell'\textit{Analisi dei Requisiti}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Azioni da Svolgere}
+
+\begin{table}[htbp]
+\centering
+\caption{Elenco delle azioni e task assegnati}
+\label{tab:azioni}
+\begin{tabularx}{\textwidth}{l l X l c}
+\toprule
+\textbf{Codice} & \textbf{Rif.} & \textbf{Descrizione Task} & \textbf{Assegnatario} & \textbf{Scadenza} \\
+\midrule
+T-6.1 & DEC-6.2 & Stesura del verbale relativo alla riunione tenuta il 19-10-2026 & Gabriele & 2026-11-16 \\
+T-6.2 & DEC-6.1 & Configurazione e avvio di GitHub Projects & Francesco Cirigliano  & 2026-11-16 \\
+T-6.3 & DEC-6.6 & Stesura base dell'\textit{Analisi dei Requisiti} & Tutti & 2026-11-16 \\
+T-6.4 & DEC-6.5 & Contattare l'azienda proponente per fissare un incontro & Michele Tosato & 2026-11-13 \\
+T-6.5 & DEC-6.4 & Studio dei linguaggi, dello stack tecnologico e setup dell'ambiente di sviluppo & Tutti & In corso \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
