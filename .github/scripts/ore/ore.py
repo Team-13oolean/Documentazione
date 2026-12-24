@@ -3,14 +3,17 @@ ore.py -- genera il consuntivo di uno sprint del Piano di Progetto leggendo
 le ore svolte dal registro delle ore (foglio Google compilato con un modulo)
 e i dati fissi da pianificazione.toml.
 
-Modello adottato dal gruppo: per ogni attività svolta ciascuno compila il
-modulo con data, persona, ruolo, minuti, descrizione e issue. Ogni risposta è
-una riga del registro; anche la verifica è una riga a sé, nel ruolo
-Verificatore. Lo script conta tutte le righe del registro, converte i minuti
-in ore e assegna ogni riga allo sprint in cui cade la sua data. Le righe con
-dati mancanti o non validi vengono ignorate e segnalate con un avviso.
-Dal GitHub Project si leggono le date degli sprint e i dati delle issue
-(ore preventivate, chiusura) usati dalle metriche del cruscotto.
+Modello adottato dal gruppo: ogni riga del registro è un'attività di una
+persona in un ruolo (la verifica è una riga a sé, nel ruolo Verificatore), con
+i minuti preventivati (colonna "Prev") e quelli svolti (colonna "Minuti").
+Ogni riga appartiene allo sprint in cui cade la sua data; le date degli sprint
+sono nella scheda "Parametri" dello stesso foglio.
+  - Attività pianificata: riga con "Prev".
+  - Attività completata: "Minuti" compilato nella stessa riga, oppure in una
+    riga successiva senza "Prev" con stessa persona, ruolo e issue (è il caso
+    delle risposte del modulo).
+  - Le ore svolte contano sempre, anche senza "Prev".
+Le righe con dati mancanti o non validi sono ignorate e segnalate.
 Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
 (sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
 
@@ -30,12 +33,13 @@ e nella cartella indicata in [uscita] cruscotto (Piano di Qualifica):
 L'RSI confronta i requisiti dell'Analisi dei Requisiti nel ramo di [requisiti]
 all'inizio e alla fine dello sprint: aggiornare il ramo con git fetch prima di
 lanciare lo script.
-Le metriche che il Project e GitHub non permettono di ricavare risultano N.D.
+Le metriche che il registro e GitHub non permettono di ricavare risultano N.D.;
+SPI, CPI e TCR lo sono finché non è compilata la colonna "Prev".
 I file si possono rigenerare quante volte serve: vengono sovrascritti.
 
 Requisiti: Python 3.11+, connessione a Internet (il foglio del registro deve
-essere visibile a chi ha il link) e GitHub CLI (`gh`) autenticato con lo scope
-"read:project" (gh auth refresh -s read:project). Per il Gulpease serve
+essere visibile a chi ha il link) e GitHub CLI (`gh`) autenticato, per le
+metriche sulle pull request. Per il Gulpease serve
 pdftotext (Poppler); se manca, la metrica risulta N.D.
 
 Uso, dalla radice del repository:
@@ -64,6 +68,8 @@ PERCORSO_CSV = "chapter/generati"
 # Stesso percorso per i file del cruscotto, visti dal Piano di Qualifica
 PERCORSO_CSV_QUALIFICA = "chapter/generati"
 
+# Lettura del GitHub Project: non più usata, le ore e le metriche si ricavano dal
+# registro (vedi leggi_registro). Riguarda QUERY, interroga, leggi_project e filtro_vista.
 QUERY = """
 query($org: String!, $num: Int!, $campo: String!, $dopo: String) {
   organization(login: $org) {
@@ -170,12 +176,10 @@ def leggi_project(conf):
     return sprint, issue
 
 
-def leggi_registro(conf, sprint, avvisi):
-    """Righe valide del registro delle ore ([registro]), con i minuti convertiti in ore e lo
-    sprint ricavato dalla data. Le righe non valide sono ignorate e segnalate in avvisi."""
-    reg = conf["registro"]
-    indirizzo = (f"https://docs.google.com/spreadsheets/d/{reg['foglio']}/export"
-                 f"?format=csv&gid={reg['scheda']}")
+def leggi_scheda(foglio, scheda, colonne):
+    """Righe non vuote di una scheda del foglio Google, come coppie (numero di riga, valori).
+    colonne: chiave usata dallo script -> nome della colonna nella scheda."""
+    indirizzo = f"https://docs.google.com/spreadsheets/d/{foglio}/export?format=csv&gid={scheda}"
     try:
         with urllib.request.urlopen(indirizzo, timeout=30) as risposta:
             # Se il foglio non è condiviso, Google risponde con la pagina di accesso (HTML)
@@ -185,37 +189,79 @@ def leggi_registro(conf, sprint, avvisi):
             testo = risposta.read().decode("utf-8-sig")
     except OSError as e:
         sys.exit(f"Errore nella lettura del registro delle ore: {e}")
-
     lettore = csv.DictReader(io.StringIO(testo, newline=""))
-    colonne = {k: reg[k] for k in ("data", "persona", "ruolo", "minuti", "descrizione", "issue")}
     mancanti = [c for c in colonne.values() if c not in (lettore.fieldnames or [])]
     if mancanti:
-        sys.exit(f"Nel registro delle ore mancano le colonne: {', '.join(mancanti)}.")
-
-    login = {nome: l for l, nome in conf["membri"].items()}  # nome -> login
+        sys.exit(f"Nel foglio delle ore (gid {scheda}) mancano le colonne: {', '.join(mancanti)}.")
     righe = []
     for n, valori in enumerate(lettore, start=2):  # la riga 1 è l'intestazione
         r = {k: (valori[c] or "").strip() for k, c in colonne.items()}
-        if not any(r.values()):
-            continue
+        if any(r.values()):
+            righe.append((n, r))
+    return righe
+
+
+def leggi_sprint(conf):
+    """Date degli sprint ([calendario]): numero -> (inizio, fine)."""
+    cal = conf["calendario"]
+    righe = leggi_scheda(conf["registro"]["foglio"], cal["scheda"],
+                         {k: cal[k] for k in ("sprint", "inizio", "fine")})
+    try:
+        return {int(r["sprint"]): (date.fromisoformat(r["inizio"]), date.fromisoformat(r["fine"]))
+                for _, r in righe}
+    except ValueError as e:
+        sys.exit(f"Date degli sprint non valide nel foglio delle ore: {e}")
+
+
+def leggi_registro(conf, sprint, avvisi):
+    """Righe valide del registro delle ore ([registro]), con i minuti convertiti in ore (0 se
+    mancano) e lo sprint ricavato dalla data. "completata" è lo sprint in cui è stata svolta
+    un'attività pianificata, None se non lo è ancora. Le righe non valide sono ignorate e
+    segnalate in avvisi."""
+    reg = conf["registro"]
+    colonne = {k: reg[k] for k in ("data", "persona", "ruolo", "preventivo", "minuti",
+                                   "descrizione", "issue")}
+    login = {nome: l for l, nome in conf["membri"].items()}  # nome -> login
+    righe = []
+    for n, r in leggi_scheda(reg["foglio"], reg["scheda"], colonne):
         rif = f"registro, riga {n} ({r['issue'] or 'senza issue'} {r['descrizione']})"
         try:
             giorno = date.fromisoformat(r["data"])
         except ValueError:
             avvisi.append(f"{rif}: data mancante o non valida ('{r['data']}'), ignorata"); continue
         s = next((k for k, (inizio, fine) in sprint.items() if inizio <= giorno <= fine), None)
+        valido = lambda x: not x or (re.fullmatch(r"[0-9]+", x) and int(x) > 0)
+        if not valido(r["preventivo"]):  # i minuti svolti contano comunque
+            avvisi.append(f"{rif}: {reg['preventivo']} non valido ('{r['preventivo']}'), non considerato")
+            r["preventivo"] = ""
         if s is None:
             avvisi.append(f"{rif}: la data {giorno} non cade in nessuno sprint, ignorata")
         elif r["persona"] not in login:
             avvisi.append(f"{rif}: persona '{r['persona']}' non presente in [membri], ignorata")
         elif r["ruolo"] not in conf["ruoli"]:
             avvisi.append(f"{rif}: ruolo '{r['ruolo']}' non presente in [ruoli], ignorata")
-        elif not re.fullmatch(r"[0-9]+", r["minuti"]) or int(r["minuti"]) == 0:
-            avvisi.append(f"{rif}: minuti mancanti o non validi ('{r['minuti']}'), ignorata")
+        elif not valido(r["minuti"]):
+            avvisi.append(f"{rif}: {reg['minuti']} non valido ('{r['minuti']}'), ignorata")
+        elif not r["preventivo"] and not r["minuti"]:
+            avvisi.append(f"{rif}: mancano sia {reg['preventivo']} sia {reg['minuti']}, ignorata")
         else:
-            righe.append({"sprint": s, "membro": login[r["persona"]], "ruolo": r["ruolo"],
-                          "ore": int(r["minuti"]) / 60, "descrizione": r["descrizione"],
-                          "issue": r["issue"]})
+            righe.append({"riga": n, "data": giorno, "sprint": s, "membro": login[r["persona"]],
+                          "ruolo": r["ruolo"], "prev": int(r["preventivo"] or 0) / 60,
+                          "ore": int(r["minuti"] or 0) / 60, "descrizione": r["descrizione"],
+                          "issue": r["issue"], "completata": s if r["minuti"] else None})
+
+    # Una riga svolta senza Prev (risposta del modulo) completa l'ultima attività pianificata
+    # entro la sua data con stessa persona, ruolo e issue
+    for r in righe:
+        r["senza_prev"] = not r["prev"]
+        if r["prev"] or not r["issue"]:
+            continue
+        piano = [p for p in righe if p["prev"] and p["data"] <= r["data"]
+                 and all(p[k] == r[k] for k in ("membro", "ruolo", "issue"))]
+        if piano:
+            p = max(piano, key=lambda p: p["data"])
+            p["completata"] = min(p["completata"] or r["sprint"], r["sprint"])
+            r["senza_prev"] = False
     return righe
 
 
@@ -342,6 +388,17 @@ def perc(x):
     return num(100 * x) + "\\%"
 
 
+def intervalli(numeri):
+    """Numeri crescenti in forma compatta: [2, 3, 4, 7] -> "2-4, 7"."""
+    gruppi = []
+    for n in numeri:
+        if gruppi and n == gruppi[-1][1] + 1:
+            gruppi[-1][1] = n
+        else:
+            gruppi.append([n, n])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in gruppi)
+
+
 def grassetto(x):
     return f"\\textbf{{{x}}}"
 
@@ -407,9 +464,9 @@ def main():
     uscita = Path(a.uscita or conf["uscita"]["cartella"])
     uscita.mkdir(parents=True, exist_ok=True)
 
-    SPRINT, ISSUE = leggi_project(conf)
+    SPRINT = leggi_sprint(conf)
     if N not in SPRINT:
-        sys.exit(f"Lo Sprint {N} non esiste nel Project (sprint trovati: {sorted(SPRINT)}).")
+        sys.exit(f"Lo Sprint {N} non esiste nel foglio delle ore (sprint trovati: {sorted(SPRINT)}).")
     ULTIMO = max(SPRINT)
     INIZIO_PROGETTO, FINE_PROGETTO = SPRINT[min(SPRINT)][0], SPRINT[ULTIMO][1]
 
@@ -417,7 +474,10 @@ def main():
     avvisi = []
     ore = defaultdict(float)
     attivita = []  # righe del registro dello sprint N
-    for r in leggi_registro(conf, SPRINT, avvisi):
+    REGISTRO = leggi_registro(conf, SPRINT, avvisi)
+    for r in REGISTRO:
+        if not r["ore"]:  # attività pianificata, non ancora svolta
+            continue
         ore[(r["sprint"], r["membro"], r["ruolo"])] += r["ore"]
         if r["sprint"] == N:
             attivita.append((r["issue"], r["descrizione"], r["membro"], r["ruolo"], r["ore"]))
@@ -529,14 +589,13 @@ def main():
     uscita_q = Path(a.uscita or conf["uscita"]["cruscotto"])
     uscita_q.mkdir(parents=True, exist_ok=True)
 
-    # Issue rendicontabili pianificate negli sprint (anche quelle ancora senza ore)
-    pianificate = [(int(i["sprint"].split()[-1]), i) for i in ISSUE
-                   if i["sprint"] and i["rendicontare"] == conf["campi"]["rendicontare_si"]]
-    completata = lambda i, entro: i["chiusa"] is not None and i["chiusa"] <= entro
-    for s, i in pianificate:
-        if s <= N and not i["ore_preventivate"]:
-            avvisi.append(f"#{i['numero']} {i['titolo']}: senza '{conf['campi']['ore_preventivate']}', "
-                          "conta 0 in SPI e CPI")
+    # Attività pianificate: righe del registro con il preventivo
+    PIANIFICATE = [r for r in REGISTRO if r["prev"]]
+    completata = lambda r, s: r["completata"] is not None and r["completata"] <= s
+    senza_prev = [r["riga"] for r in REGISTRO if r["senza_prev"] and r["sprint"] <= N]
+    if senza_prev:
+        avvisi.append(f"registro, attività senza '{conf['registro']['preventivo']}', non contate come "
+                      f"pianificate in SPI, CPI e TCR: {len(senza_prev)} (righe {intervalli(senza_prev)})")
     PR = leggi_pull_request(conf["project"]["repository"])
 
     def misura(s):
@@ -544,20 +603,20 @@ def main():
         inizio, fine = SPRINT[s]
         v = {}
         # SPI e CPI, cumulati dall'inizio del progetto:
-        # PV = ore preventivate delle issue pianificate fino allo sprint s,
-        # EV = ore preventivate di quelle completate entro la fine dello sprint s,
-        # AC = ore effettive e di verifica rendicontate fino allo sprint s.
-        fino_a_s = [i for t, i in pianificate if t <= s]
-        pv = sum(i["ore_preventivate"] or 0 for i in fino_a_s)
-        ev = sum(i["ore_preventivate"] or 0 for i in fino_a_s if completata(i, fine))
+        # PV = ore preventivate delle attività pianificate fino allo sprint s,
+        # EV = ore preventivate di quelle completate entro lo sprint s,
+        # AC = ore svolte fino allo sprint s.
+        fino_a_s = [r for r in PIANIFICATE if r["sprint"] <= s]
+        pv = sum(r["prev"] for r in fino_a_s)
+        ev = sum(r["prev"] for r in fino_a_s if completata(r, s))
         ac = cumulate(s)
         v["spi"] = ev / pv if pv else None
-        v["cpi"] = ev / ac if ac else None
+        v["cpi"] = ev / ac if pv and ac else None
         # RSI: requisiti dell'Analisi dei Requisiti invariati nello sprint s
         v["rsi"] = stabilita_requisiti(conf["requisiti"], inizio, fine)
-        # TCR: issue dello sprint s completate entro la sua fine (non cumulativo)
-        dello_sprint = [i for t, i in pianificate if t == s]
-        v["tcr"] = (sum(completata(i, fine) for i in dello_sprint) / len(dello_sprint)
+        # TCR: attività pianificate nello sprint s completate entro la sua fine (non cumulativo)
+        dello_sprint = [r for r in PIANIFICATE if r["sprint"] == s]
+        v["tcr"] = (sum(completata(r, s) for r in dello_sprint) / len(dello_sprint)
                     if dello_sprint else None)
         # PRRT e RC: pull request unite in main durante lo sprint s
         pr = [p for p in PR if inizio <= p["unita"].date() <= fine]
