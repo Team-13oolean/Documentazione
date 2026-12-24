@@ -1,9 +1,9 @@
 # =====================================================================
 #  CONFIGURAZIONE DELLO SCRIPT DELLE ORE
 #
-#  Contiene i dati che NON stanno nel registro delle ore: indirizzo del
-#  registro, tariffe e ore del Preventivo, membri del gruppo,
-#  Responsabile di ogni sprint.
+#  Contiene i dati che NON stanno nel registro delle ore né nel GitHub
+#  Project: indirizzo del registro, tariffe e ore del Preventivo, membri
+#  del gruppo, Responsabile di ogni sprint.
 #  Si aggiorna man mano, non va svuotato a ogni sprint: a ogni nuovo
 #  sprint si aggiunge il suo Responsabile in [sprint].
 #  Le date degli sprint NON vanno qui: lo script le legge dalla
@@ -15,8 +15,7 @@
 
 # Registro delle ore: foglio Google con le risposte del modulo in cui ognuno
 # indica le attività svolte e i minuti impiegati. È la fonte delle ore dei
-# consuntivi e di SPI, CPI e TCR del cruscotto. Il foglio deve essere
-# visibile a chi ha il link.
+# consuntivi e del CPI. Il foglio deve essere visibile a chi ha il link.
 # https://docs.google.com/spreadsheets/d/1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ
 [registro]
 foglio = "1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ"  # si legge nell'indirizzo, dopo /d/
@@ -25,10 +24,9 @@ scheda = 1144362317            # scheda "Registro": numero dopo gid= nell'indiri
 data = "Data"                  # AAAA-MM-GG: determina lo sprint
 persona = "Persona"            # nome come in [membri]
 ruolo = "Ruolo"                # nome come in [ruoli]
-preventivo = "Prev"            # minuti preventivati (numero intero): riga = attività pianificata
-minuti = "Minuti"              # minuti svolti (numero intero); vuoto = attività non ancora svolta
+minuti = "Minuti"              # numero intero
 descrizione = "Descrizione"
-issue = "Issue"
+issue = "Issue"                # numero dell'issue, vuoto se l'attività non ne ha una
 
 # Date degli sprint: scheda "Parametri" dello stesso foglio
 [calendario]
@@ -37,31 +35,23 @@ sprint = "Sprint"              # numero dello sprint
 inizio = "Inizio"              # AAAA-MM-GG
 fine = "Fine"
 
-# Lo script usa solo "repository". Le altre voci e la sezione [campi] servivano
-# a leggere il GitHub Project, sostituito dal registro delle ore.
+# GitHub Project: fonte del lavoro pianificato (SPI, CPI e TCR del cruscotto)
 [project]
 organizzazione = "Team-13oolean"
 numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/projects/1
-# Lo script conta solo le issue che rispettano il filtro di questa vista.
-# Per leggere tutto il Project, togliere la riga (o lasciare vista = "").
-vista = "Ore"
 # Repository delle pull request (per PR Resolution Time e Review Coverage)
 repository = "Team-13oolean/Documentazione"
 
-# NON PIÙ USATA. Nomi dei campi, esattamente come compaiono nel Project
+# Nomi dei campi, esattamente come compaiono nel Project
 [campi]
 sprint = "Sprint"              # Iteration, Sprint 1-10
-ruolo = "Ruolo"                # Single select, 6 ruoli
-ore_effettive = "Ore effettive" # Number: ore svolte sull'issue
 ore_preventivate = "Ore preventivate" # Number: stima dell'issue (stesura e verifica), da
-                               # compilare quando l'issue entra nello sprint; serve per SPI e CPI
-rendicontare = "Da rendicontare" # Single select: le ore contano solo se vale "Sì"
+                               # compilare quando l'issue entra nello sprint
+rendicontare = "Da rendicontare" # Single select: gli indici contano solo le issue con "Sì"
 rendicontare_si = "Sì"
-verificatore = "Verificatore"  # Single select con i nomi di [membri]: chi ha verificato l'issue
-ore_verifica = "Ore verifica"  # Number: ore di verifica, contate al Verificatore
-stato = "Status"
+
 # Il preventivo per ruolo è quello della candidatura, riportato in [ruoli].
-# I minuti preventivati nel registro servono solo per le metriche del cruscotto.
+# Le "Ore preventivate" delle issue servono solo per le metriche del cruscotto.
 
 # Cartella in cui lo script scrive i file LaTeX generati (dalla radice del repository)
 [uscita]
