@@ -24,8 +24,6 @@ corrispondenti livelli di test, eseguiti risalendo dal codice al prodotto comple
 
 I test di sistema e di accettazione sono descritti nelle apposite sottosezioni di
 questa sezione.
-Test di unità e di integrazione saranno definiti dopo la realizzazione del \emph{PoC}, insieme
-alla Specifica Tecnica.
 
 \subsection{Analisi statica e dinamica}
 
@@ -74,11 +72,11 @@ Ogni test riportato nelle tabelle di questo documento ha uno stato, indicato con
 
 \subsection{Test di unità}
 I test di unità verificano il comportamento di ciascun modulo del PoC isolato dalle sue
-dipendenze, sostituite da mock o stub. Il PoC realizza il flusso che porta un ordine
-ricevuto via e-mail in PDF fino a un ordine sul portale B2B simulato, attraverso i moduli
-di acquisizione, estrazione, interpretazione, validazione e integrazione, un nucleo comune
-e un modulo di monitoraggio. Trascrizione audio e OCR sono rimandati e non rientrano in
-questa tabella.
+dipendenze, sostituite da mock o stub. Il PoC realizza il flusso che porta un ordine ricevuto via e-mail (PDF, anche scansionato) 
+o come file audio fino a un ordine sul portale B2B simulato, attraverso i moduli di acquisizione, estrazione, interpretazione, validazione e integrazione, un nucleo comune
+e un modulo di monitoraggio. Trascrizione audio e OCR rientrano nel perimetro del PoC, mentre identificazione del
+mittente, gestione dei tenant e anonimizzazione dei dati ne sono escluse e non sono
+coperte da questi test.
 % TODO: aggiornare l'elenco quando la Specifica Tecnica definirà le unità reali
 % (classi e componenti) e se cambia il perimetro del PoC concordato con il responsabile.
 Ogni test è identificato dal codice \textbf{TU-n}; tra parentesi sono indicati i requisiti
@@ -92,11 +90,11 @@ dell'Analisi dei Requisiti coperti.
   \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Modulo} & \textbf{Stato} \\ \hline
   \endhead
   TU-1 & Verifica che il salvataggio del risultato di un modulo lo associ alla richiesta corretta e ne aggiorni lo stato. & Nucleo comune & NI \\
-  TU-2 & Verifica che siano accettate solo le transizioni di stato previste (\texttt{RICEVUTA}, \texttt{ESTRATTA}, \texttt{INTERPRETATA}, \texttt{VALIDATA}, \texttt{INOLTRATA}) e che una transizione non prevista sia rifiutata. & Nucleo comune & NI \\
+  TU-2 & Verifica che siano accettate solo le transizioni di stato previste e che ogni altra sia rifiutata: \texttt{RICEVUTA} $\rightarrow$ \texttt{ESTRATTA} $\rightarrow$ \texttt{INTERPRETATA} $\rightarrow$ \texttt{VALIDATA} $\rightarrow$ \texttt{INOLTRATA}; da \texttt{RICEVUTA}, \texttt{ESTRATTA} e \texttt{INTERPRETATA} verso \texttt{NON\_RIUSCITA}; da \texttt{VALIDATA} verso \texttt{INOLTRO\_FALLITO}; da \texttt{INOLTRO\_FALLITO} verso \texttt{INOLTRATA} (ritento). & Nucleo comune & NI \\
   TU-3 & Verifica che ogni cambio di stato pubblichi un evento contenente l'identificativo della richiesta. & Nucleo comune & NI \\
   TU-4 & Verifica che il passaggio a \texttt{NON\_RIUSCITA} registri il motivo nei log. (R56-F-O, R60-F-O) & Nucleo comune & NI \\
   TU-5 & Verifica che lo scheduler individui le richieste rimaste a metà e ripubblichi l'evento del modulo successivo. (R2-P-O) & Nucleo comune & NI \\
-  TU-6 & Verifica che lo scheduler ignori le richieste in stato finale (\texttt{INOLTRATA}, \texttt{NON\_RIUSCITA}, \texttt{INOLTRO\_FALLITO}). & Nucleo comune & NI \\
+  TU-6 & Verifica che lo scheduler ignori le richieste in stato finale (\texttt{INOLTRATA}, \texttt{NON\_RIUSCITA}). & Nucleo comune & NI \\
   TU-7 & Verifica che, dopo il numero massimo di tentativi configurato, una richiesta non elaborabile passi a \texttt{NON\_RIUSCITA}. (R32-F-O, R36-F-O, R58-F-O) & Nucleo comune & NI \\
   TU-8 & Verifica che un'e-mail con allegato PDF generi una richiesta in stato \texttt{RICEVUTA} con mittente, oggetto, testo e allegato. (R1-F-O, R2-F-O) & Acquisizione & NI \\
   TU-9 & Verifica che un'e-mail già acquisita (stesso identificativo di messaggio) sia scartata come duplicata e registrata nei log. (R14-F-O) & Acquisizione & NI \\
@@ -104,7 +102,7 @@ dell'Analisi dei Requisiti coperti.
   TU-11 & Verifica che un errore di accesso alla casella sia registrato nei log e che il monitoraggio riprenda al ciclo successivo senza perdere le richieste già acquisite. (R7-F-O) & Acquisizione & NI \\
   TU-12 & Verifica che il testo sia estratto da un PDF con testo selezionabile e che la richiesta passi a \texttt{ESTRATTA}. (R25-F-O) & Estrazione & NI \\
   TU-13 & Verifica che un PDF corrotto o protetto produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log. (R26-F-O) & Estrazione & NI \\
-  TU-14 & Verifica che un PDF scansionato, senza testo estraibile, produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log, finché l'OCR non rientra nel PoC. & Estrazione & NI \\
+  TU-14 & Verifica che da un PDF scansionato il testo sia estratto tramite OCR e la richiesta passi a \texttt{ESTRATTA}. (R25-F-O) & Estrazione & NI \\
   TU-15 & Verifica che, con una risposta simulata valida dell'LLM, codici articolo, quantità e cliente siano interpretati e la richiesta passi a \texttt{INTERPRETATA}. (R31-F-O, R35-F-O) & Interpretazione & NI \\
   TU-16 & Verifica che una risposta dell'LLM non interpretabile (formato errato) sia gestita come errore, ritentata e poi portata a \texttt{NON\_RIUSCITA}. (R36-F-O) & Interpretazione & NI \\
   TU-17 & Verifica che una richiesta con intenzione non determinabile o non supportata produca una richiesta \texttt{NON\_RIUSCITA} registrata nei log. (R33-F-O) & Interpretazione & NI \\
@@ -121,6 +119,12 @@ dell'Analisi dei Requisiti coperti.
   TU-28 & Verifica che un errore di caricamento dei dati dal backend sia segnalato all'utente. & Monitoraggio & NI \\
   TU-29 & Verifica che il mock accetti un ordine conforme rispondendo con esito positivo e rifiuti un ordine non conforme. & Mock B2B & NI \\
   TU-30 & Verifica che il mock possa simulare l'indisponibilità del portale, per consentire i test sui casi di errore. & Mock B2B & NI \\
+  TU-31 & Verifica che un file audio (messaggio vocale) generi una richiesta in stato \texttt{RICEVUTA} con il file associato. (R6-F-O) & Acquisizione & NI \\
+  TU-32 & Verifica che il messaggio vocale sia trascritto in testo e la richiesta passi a \texttt{ESTRATTA}. (R20-F-O) & Estrazione & NI \\
+  TU-33 & Verifica che una trascrizione fallita o non intelligibile produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log. (R21-F-O) & Estrazione & NI \\
+  TU-34 & Verifica che un errore dell'OCR produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log. (R24-F-O) & Estrazione & NI \\
+  TU-35 & Verifica che un testo estratto con OCR con confidenza inferiore alla soglia parametrizzabile produca una richiesta \texttt{NON\_RIUSCITA} con l'elemento non estratto nei log. (R29-F-O, R30-F-O) & Estrazione & NI \\
+  TU-36 & Verifica che lo scheduler riprenda le richieste in \texttt{INOLTRO\_FALLITO}, ritenti l'inoltro e, se riuscito, le porti a \texttt{INOLTRATA}. (R48-F-O) & Nucleo comune & NI \\
   \hline
 \end{longtable}
 
@@ -150,6 +154,10 @@ sostituire le dipendenze interne. Ogni test è identificato dal codice \textbf{T
   TI-10 & Verifica che la pagina Angular legga dal backend richieste in tutti gli stati e ne mostri elenco e dettaglio. (R87-F-O, R88-F-O) & Monitoraggio, nucleo & NI \\
   TI-11 & Verifica che l'avvio con Docker Compose attivi tutti i servizi (backend, database, frontend, Mock B2B) e che comunichino tra loro. & Tutti i servizi & NI \\
   TI-12 & Verifica il flusso completo: da un'e-mail con PDF d'ordine si ottiene l'ordine nel Mock B2B, lo stato \texttt{INOLTRATA} e la sua visibilità nel monitoraggio. (R1-F-O, R49-F-O) & Tutti i moduli & NI \\
+  TI-13 & Verifica che, tornato disponibile il Mock B2B, lo scheduler riprenda la richiesta in \texttt{INOLTRO\_FALLITO} e la porti a \texttt{INOLTRATA}. (R48-F-O) & Integrazione, Mock B2B, scheduler & NI \\
+  TI-14 & Verifica il flusso completo a partire da un file audio di un ordine: acquisizione, trascrizione, interpretazione, validazione e inoltro fino a \texttt{INOLTRATA}. (R20-F-O, R49-F-O) & Tutti i moduli & NI \\
+  TI-15 & Verifica il flusso completo a partire da un'e-mail con PDF d'ordine scansionato: OCR, interpretazione, validazione e inoltro fino a \texttt{INOLTRATA}. (R25-F-O, R49-F-O) & Tutti i moduli & NI \\
+  TI-16 & Verifica che i motori reali di trascrizione e di OCR producano testo utilizzabile da un audio e da un PDF scansionato di prova. Test eseguito fuori dalla CI per tempi e risorse richiesti. & Estrazione, motori di trascrizione e OCR & NI \\
   \hline
 \end{longtable}
 
