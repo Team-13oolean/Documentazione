@@ -232,7 +232,7 @@ def requisiti_al(conf_req, giorno):
     if not rif:
         return {}
     cartella = conf_req["cartella"].rstrip("/") + "/"
-    file = subprocess.run(["git", "ls-tree", "--name-only", rif, cartella], cwd=radice,
+    file = subprocess.run(["git", "ls-tree", "-r", "--name-only", rif, cartella], cwd=radice,
                           capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
     requisiti = {}
     for nome in (x for x in file if x.endswith(".tex")):
