@@ -31,11 +31,26 @@ Per il terzo sprint il gruppo ha pianificato le seguenti attività:
 \end{itemize}
 
 \subparagraph{Resoconto}
-% TODO: da redigere al termine dello sprint (2026-12-13).
+Lo sprint è stato dedicato soprattutto alla documentazione. Per il \textit{Piano di Progetto} sono stati completati il template (2026-12-02), l'introduzione (2026-12-09), la pianificazione (2026-12-12) e il modello di sviluppo (2026-12-13), mentre l'analisi dei rischi è stata integrata il 2026-12-14, il giorno dopo la fine dello sprint. Per il \textit{Piano di Qualifica} è stato predisposto il template (2026-12-10) e la stesura è stata suddivisa tra i membri del gruppo. La maggior parte delle sezioni è stata redatta entro la fine dello sprint, ma la verifica è proseguita in quello successivo: la prima versione completa non è quindi stata raggiunta entro la scadenza.
+
+L'azienda proponente non ha fornito il riscontro atteso sull'\textit{Analisi dei Requisiti} e l'incontro è stato riportato allo sprint successivo. Di conseguenza non è stato possibile condividere il perimetro del Proof of Concept. Il gruppo ha comunque avviato le attività che non dipendono dalle indicazioni dell'azienda: sono stati predisposti il repository del codice, il workflow di sviluppo, la pipeline di integrazione continua e lo scheletro del servizio Spring Boot. L'interfaccia Angular e le prove di fattibilità delle tecnologie sono state invece rimandate allo sprint successivo.
+
+Oltre a quanto pianificato, il gruppo ha realizzato uno script che genera i consuntivi degli sprint a partire dalle ore registrate in GitHub Projects, ha aggiornato le regole di approvazione delle Pull Request e ha introdotto nel sito la sezione dedicata agli ultimi documenti pubblicati.
 
 % Consuntivo dello sprint: generato dallo script delle ore
 \IfFileExists{chapter/generati/sprint_3_consuntivo.tex}{\input{chapter/generati/sprint_3_consuntivo}}{}
 
-% Da scommentare e redigere al termine dello sprint:
-% \subparagraph{Retrospettiva}
-% Azioni correttive emerse e rischi occorsi (riferimenti alla sezione Analisi dei rischi).
+\subparagraph{Retrospettiva}
+Dalla retrospettiva svolta il 2026-12-11 sono emerse alcune criticità, riconducibili ai seguenti rischi:
+\begin{itemize}
+	\item \textbf{RO5} (Sezione~\ref{sec:RO5}): l'azienda proponente non ha risposto alle richieste inoltrate, rallentando la validazione dei requisiti e la definizione del Proof of Concept;
+	\item \textbf{RO1} (Sezione~\ref{sec:RO1}) e \textbf{RO3} (Sezione~\ref{sec:RO3}): le difficoltà di coordinamento interno hanno contribuito al mancato rispetto di alcune scadenze, tra cui quella del \textit{Piano di Qualifica};
+	\item \textbf{RP2} (Sezione~\ref{sec:RP2}): il carico di lavoro non è stato distribuito in modo equilibrato e si è concentrato su un numero ridotto di membri.
+\end{itemize}
+
+Per lo sprint successivo il gruppo ha individuato le seguenti azioni correttive:
+\begin{itemize}
+	\item suddivisione delle attività in \textit{issue} di dimensione contenuta, assegnate in modo uniforme e con scadenze esplicite;
+	\item controllo periodico dell'avanzamento, per individuare tempestivamente eventuali ritardi;
+	\item avvio delle componenti del Proof of Concept che non dipendono dalle indicazioni dell'azienda proponente, organizzate in moduli indipendenti.
+\end{itemize}
