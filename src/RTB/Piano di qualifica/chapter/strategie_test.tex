@@ -32,19 +32,19 @@ La verifica si compone di due tipi di analisi complementari.
 \paragraph{Analisi statica.}
 Controlla gli artefatti senza eseguirli e si divide in due attività distinte.
 \begin{itemize}
+  \item \textbf{Controlli automatici}: eseguiti dalla pipeline di CI a ogni Pull Request,
+        senza intervento umano. Verificano le regole che si possono automatizzare, tra cui
+        stile e formattazione, la compilazione e i possibili errori individuabili senza
+        eseguire il codice o il documento. Il loro superamento è condizione necessaria, ma
+        non sostitutiva, della revisione manuale.
+        % TODO: elencare le automazioni effettivamente attive per la documentazione
+        % (es. compilazione e marcatura del glossario) e, dopo il PoC, per il codice:
+        % strumenti scelti, aspetti verificati e soglie che bloccano il merge.
   \item \textbf{Revisione manuale}: svolta dal verificatore durante la revisione della
-        Pull Request, su documentazione e codice. Per i documenti controlla coerenza di
-        stile, correttezza formale e coerenza dei contenuti, come previsto dalle Norme di
-        Progetto; per il codice controlla la correttezza della logica, la leggibilità e la
+        Pull Request, limitata a ciò che non si può automatizzare. Per i documenti
+        controlla correttezza e coerenza dei contenuti e rispetto delle Norme di Progetto;
+        per il codice controlla la correttezza della logica, le scelte di progetto e la
         pertinenza delle modifiche rispetto alla issue.
-  \item \textbf{Analisi statica automatica del codice}: eseguita dalla pipeline di CI a ogni
-        Pull Request, senza intervento umano. Segnala le violazioni delle regole di stile e
-        formattazione, i possibili errori e gli altri problemi individuabili senza eseguire
-        il codice. Il superamento di questi controlli è condizione necessaria, ma non
-        sostitutiva, della revisione manuale.
-        % TODO (dopo il PoC): indicare gli strumenti scelti e, per ciascuno, quali aspetti
-        % del codice verifica (es. stile e formattazione, complessità, duplicazioni,
-        % vulnerabilità delle dipendenze), insieme alle soglie che bloccano il merge.
 \end{itemize}
 
 \paragraph{Analisi dinamica.}
@@ -72,11 +72,13 @@ Ogni test riportato nelle tabelle di questo documento ha uno stato, indicato con
 
 \subsection{Test di unità}
 I test di unità verificano il comportamento di ciascun modulo del PoC isolato dalle sue
-dipendenze, sostituite da mock o stub. Il PoC realizza il flusso che porta un ordine ricevuto via e-mail (PDF, anche scansionato) 
-o come file audio fino a un ordine sul portale B2B simulato, attraverso i moduli di acquisizione, estrazione, interpretazione, validazione e integrazione, un nucleo comune
-e un modulo di monitoraggio. Trascrizione audio e OCR rientrano nel perimetro del PoC, mentre identificazione del
-mittente, gestione dei tenant e anonimizzazione dei dati ne sono escluse e non sono
-coperte da questi test.
+dipendenze, sostituite da mock o stub. Il PoC realizza il flusso che porta un ordine
+ricevuto via e-mail (PDF, anche scansionato) o come file audio fino a un ordine sul
+portale B2B simulato, attraverso i moduli di acquisizione, estrazione, interpretazione,
+validazione e integrazione, un nucleo comune e un modulo di monitoraggio. Trascrizione
+audio, OCR e revisione umana delle richieste non riuscite rientrano nel perimetro del
+PoC, mentre identificazione del mittente, gestione dei tenant e anonimizzazione dei dati
+ne sono escluse e non sono coperte da questi test.
 % TODO: aggiornare l'elenco quando la Specifica Tecnica definirà le unità reali
 % (classi e componenti) e se cambia il perimetro del PoC concordato con il responsabile.
 Ogni test è identificato dal codice \textbf{TU-n}; tra parentesi sono indicati i requisiti
@@ -90,11 +92,12 @@ dell'Analisi dei Requisiti coperti.
   \hline \textbf{Codice} & \textbf{Descrizione} & \textbf{Modulo} & \textbf{Stato} \\ \hline
   \endhead
   TU-1 & Verifica che il salvataggio del risultato di un modulo lo associ alla richiesta corretta e ne aggiorni lo stato. & Nucleo comune & NI \\
-  TU-2 & Verifica che siano accettate solo le transizioni di stato previste e che ogni altra sia rifiutata: \texttt{RICEVUTA} $\rightarrow$ \texttt{ESTRATTA} $\rightarrow$ \texttt{INTERPRETATA} $\rightarrow$ \texttt{VALIDATA} $\rightarrow$ \texttt{INOLTRATA}; da \texttt{RICEVUTA}, \texttt{ESTRATTA} e \texttt{INTERPRETATA} verso \texttt{NON\_RIUSCITA}; da \texttt{VALIDATA} verso \texttt{INOLTRO\_FALLITO}; da \texttt{INOLTRO\_FALLITO} verso \texttt{INOLTRATA} (ritento). & Nucleo comune & NI \\
+  TU-2 & Verifica che siano accettate solo le transizioni di stato previste e che ogni altra sia rifiutata: \texttt{RICEVUTA} $\rightarrow$ \texttt{ESTRATTA} $\rightarrow$ \texttt{INTERPRETATA} $\rightarrow$ \texttt{VALIDATA} $\rightarrow$ \texttt{INOLTRATA}; da \texttt{RICEVUTA}, \texttt{ESTRATTA} e \texttt{INTERPRETATA} verso \texttt{NON\_RIUSCITA}; da \texttt{VALIDATA} verso \texttt{INOLTRO\_FALLITO}; da \texttt{INOLTRO\_FALLITO} verso \texttt{INOLTRATA} (ritento); da \texttt{NON\_RIUSCITA} verso \texttt{IN\_REVISIONE} (instradamento nella coda di revisione umana); da \texttt{IN\_REVISIONE} verso \texttt{VALIDATA} (approvazione) e verso \texttt{SCARTATA} (scarto). & Nucleo comune & NI \\
+  % TODO: confermare con il responsabile nomi e passaggi degli stati di revisione.
   TU-3 & Verifica che ogni cambio di stato pubblichi un evento contenente l'identificativo della richiesta. & Nucleo comune & NI \\
   TU-4 & Verifica che il passaggio a \texttt{NON\_RIUSCITA} registri il motivo nei log. (R56-F-O, R60-F-O) & Nucleo comune & NI \\
   TU-5 & Verifica che lo scheduler individui le richieste rimaste a metà e ripubblichi l'evento del modulo successivo. (R2-P-O) & Nucleo comune & NI \\
-  TU-6 & Verifica che lo scheduler ignori le richieste in stato finale (\texttt{INOLTRATA}, \texttt{NON\_RIUSCITA}). & Nucleo comune & NI \\
+  TU-6 & Verifica che lo scheduler ignori le richieste in stato finale (\texttt{INOLTRATA}, \texttt{SCARTATA}) e quelle che attendono un intervento umano (\texttt{NON\_RIUSCITA}, \texttt{IN\_REVISIONE}), che non devono essere riprese automaticamente. & Nucleo comune & NI \\
   TU-7 & Verifica che, dopo il numero massimo di tentativi configurato, una richiesta non elaborabile passi a \texttt{NON\_RIUSCITA}. (R32-F-O, R36-F-O, R58-F-O) & Nucleo comune & NI \\
   TU-8 & Verifica che un'e-mail con allegato PDF generi una richiesta in stato \texttt{RICEVUTA} con mittente, oggetto, testo e allegato. (R1-F-O, R2-F-O) & Acquisizione & NI \\
   TU-9 & Verifica che un'e-mail già acquisita (stesso identificativo di messaggio) sia scartata come duplicata e registrata nei log. (R14-F-O) & Acquisizione & NI \\
@@ -119,12 +122,20 @@ dell'Analisi dei Requisiti coperti.
   TU-28 & Verifica che un errore di caricamento dei dati dal backend sia segnalato all'utente. & Monitoraggio & NI \\
   TU-29 & Verifica che il mock accetti un ordine conforme rispondendo con esito positivo e rifiuti un ordine non conforme. & Mock B2B & NI \\
   TU-30 & Verifica che il mock possa simulare l'indisponibilità del portale, per consentire i test sui casi di errore. & Mock B2B & NI \\
-  TU-31 & Verifica che un file audio (messaggio vocale) generi una richiesta in stato \texttt{RICEVUTA} con il file associato. (R6-F-O) & Acquisizione & NI \\
+  TU-31 & Verifica che un file audio (messaggio vocale) generi una richiesta in stato \texttt{RICEVUTA} con il file associato. (R6-F-D) & Acquisizione & NI \\
   TU-32 & Verifica che il messaggio vocale sia trascritto in testo e la richiesta passi a \texttt{ESTRATTA}. (R20-F-O) & Estrazione & NI \\
   TU-33 & Verifica che una trascrizione fallita o non intelligibile produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log. (R21-F-O) & Estrazione & NI \\
   TU-34 & Verifica che un errore dell'OCR produca una richiesta \texttt{NON\_RIUSCITA} con motivo nei log. (R24-F-O) & Estrazione & NI \\
   TU-35 & Verifica che un testo estratto con OCR con confidenza inferiore alla soglia parametrizzabile produca una richiesta \texttt{NON\_RIUSCITA} con l'elemento non estratto nei log. (R29-F-O, R30-F-O) & Estrazione & NI \\
   TU-36 & Verifica che lo scheduler riprenda le richieste in \texttt{INOLTRO\_FALLITO}, ritenti l'inoltro e, se riuscito, le porti a \texttt{INOLTRATA}. (R48-F-O) & Nucleo comune & NI \\
+  TU-37 & Verifica che una richiesta \texttt{NON\_RIUSCITA} possa essere instradata nella coda di revisione umana, passando a \texttt{IN\_REVISIONE} e conservando il motivo e l'elemento problematico. (R93-F-Op) & Nucleo comune & NI \\
+  TU-38 & Verifica che l'instradamento nella coda di revisione sia rifiutato per una richiesta che non è \texttt{NON\_RIUSCITA}. (R93-F-Op) & Nucleo comune & NI \\
+  TU-39 & Verifica che la pagina mostri l'elenco delle richieste in revisione umana. (R94-F-Op) & Monitoraggio & NI \\
+  TU-40 & Verifica che per ogni richiesta in revisione siano mostrati il motivo dell'anomalia e l'elemento segnalato. (R95-F-Op) & Monitoraggio & NI \\
+  TU-41 & Verifica che i dati di una richiesta in revisione possano essere corretti o completati e che la modifica sia salvata e registrata nello storico. (R96-F-Op) & Nucleo comune & NI \\
+  TU-42 & Verifica che una richiesta in revisione possa essere approvata e che l'approvazione ne avvii l'inoltro automatico. (R97-F-Op) & Nucleo comune & NI \\
+  TU-43 & Verifica che una richiesta in revisione possa essere scartata e che il motivo dello scarto sia tracciato. (R98-F-Op) & Nucleo comune & NI \\
+  TU-44 & Verifica che approvazione, scarto e correzione siano rifiutati per una richiesta che non è in revisione. (R96-F-Op, R97-F-Op, R98-F-Op) & Nucleo comune & NI \\
   \hline
 \end{longtable}
 
@@ -158,6 +169,8 @@ sostituire le dipendenze interne. Ogni test è identificato dal codice \textbf{T
   TI-14 & Verifica il flusso completo a partire da un file audio di un ordine: acquisizione, trascrizione, interpretazione, validazione e inoltro fino a \texttt{INOLTRATA}. (R20-F-O, R49-F-O) & Tutti i moduli & NI \\
   TI-15 & Verifica il flusso completo a partire da un'e-mail con PDF d'ordine scansionato: OCR, interpretazione, validazione e inoltro fino a \texttt{INOLTRATA}. (R25-F-O, R49-F-O) & Tutti i moduli & NI \\
   TI-16 & Verifica che i motori reali di trascrizione e di OCR producano testo utilizzabile da un audio e da un PDF scansionato di prova. Test eseguito fuori dalla CI per tempi e risorse richiesti. & Estrazione, motori di trascrizione e OCR & NI \\
+  TI-17 & Verifica che una richiesta \texttt{NON\_RIUSCITA}, instradata in revisione, corretta e approvata, sia inoltrata al Mock B2B e termini in \texttt{INOLTRATA}. (R93-F-Op, R96-F-Op, R97-F-Op, R49-F-O) & Nucleo, monitoraggio, integrazione, Mock B2B & NI \\
+  TI-18 & Verifica che una richiesta in revisione scartata non sia inoltrata e compaia nel monitoraggio come scartata, con il motivo. (R98-F-Op, R87-F-O) & Nucleo, monitoraggio & NI \\
   \hline
 \end{longtable}
 
