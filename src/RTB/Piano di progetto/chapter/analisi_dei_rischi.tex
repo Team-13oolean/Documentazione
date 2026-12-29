@@ -1,3 +1,4 @@
+
 % Intestazione
 \fancyhead[L]{2 \hspace{0.2cm} Analisi dei rischi}
 
@@ -53,11 +54,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT1: Complessità delle nuove tecnologie}
 \label{sec:RT1}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Complessità delle nuove tecnologie}} \\ \hline
     \textbf{Descrizione} & Il progetto AIRA prevede l'utilizzo di diverse tecnologie e strumenti, tra cui Java con Spring Boot, Angular, LangChain4j e modelli di Intelligenza Artificiale per l'elaborazione del linguaggio naturale. Il team potrebbe non possedere un'esperienza sufficiente nell'utilizzo di tutti questi strumenti e nella loro integrazione all'interno di un'unica architettura software. \\ \hline
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
@@ -73,11 +74,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT2: Errori nell'estrazione dei dati da input multimodali}
 \label{sec:RT2}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Errori nell'estrazione dei dati da input multimodali}} \\ \hline
     \textbf{Descrizione} & AIRA deve essere in grado di acquisire ed elaborare informazioni provenienti da canali differenti, come e-mail, messaggi testuali, note vocali, immagini e documenti PDF. L'utilizzo di tecnologie OCR e Speech-to-Text potrebbe non garantire un'estrazione sempre corretta, soprattutto in presenza di immagini poco leggibili, registrazioni audio disturbate, documenti scansionati di bassa qualità o informazioni incomplete. \\ \hline
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
@@ -93,11 +94,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT3: Interpretazione errata delle richieste da parte dei modelli AI}
 \label{sec:RT3}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Interpretazione errata delle richieste da parte dei modelli AI}} \\ \hline
     \textbf{Descrizione} & Il sistema si basa sull'utilizzo di modelli linguistici (LLM) per interpretare semanticamente le richieste ricevute, riconoscere le intenzioni degli utenti e organizzare le informazioni secondo specifici template strutturati. I modelli potrebbero interpretare in modo errato descrizioni informali, abbreviazioni, codici incompleti o richieste ambigue, producendo informazioni non corrispondenti all'intenzione originale del mittente. \\ \hline
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
@@ -113,11 +114,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT4: Problemi di integrazione con i sistemi aziendali esterni}
 \label{sec:RT4}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Problemi di integrazione con i sistemi aziendali esterni}} \\ \hline
     \textbf{Descrizione} & AIRA deve comunicare con applicativi aziendali esterni, come portali B2B, ERP e CRM, attraverso servizi API REST. Differenze nelle modalità di autenticazione, nelle strutture dei dati, nei protocolli di comunicazione o nella documentazione delle API potrebbero rendere complessa l'integrazione tra il sistema sviluppato e le piattaforme di destinazione. \\ \hline
     \textbf{Probabilità di occorrenza} & Bassa \\ \hline
@@ -133,11 +134,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT5: Vulnerabilità nella sicurezza e nella gestione dei dati}
 \label{sec:RT5}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Vulnerabilità nella sicurezza e nella gestione dei dati}} \\ \hline
     \textbf{Descrizione} & AIRA gestisce informazioni aziendali potenzialmente sensibili provenienti da clienti differenti e da molteplici canali di comunicazione. La presenza di vulnerabilità nei meccanismi di autenticazione, autorizzazione, filtraggio degli input o isolamento dei dati tra clienti (tenant) potrebbe consentire accessi non autorizzati o la commistione di informazioni appartenenti ad aziende diverse. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -153,11 +154,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT6: Perdita o interruzione delle richieste durante l'elaborazione}
 \label{sec:RT6}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Perdita o interruzione delle richieste durante l'elaborazione}} \\ \hline
     \textbf{Descrizione} & AIRA deve acquisire le richieste da più canali e gestirne l'elaborazione attraverso una pipeline composta da diverse fasi e componenti. Malfunzionamenti, interruzioni dei servizi, errori durante l'elaborazione o problemi nella comunicazione con sistemi esterni potrebbero causare la perdita di una richiesta oppure lasciare un'elaborazione in uno stato incompleto. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -173,11 +174,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RT7: Documentazione tecnica insufficiente}
 \label{sec:RT7}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Documentazione tecnica insufficiente}} \\ \hline
     \textbf{Descrizione} & Lo sviluppo di AIRA prevede l'utilizzo di tecnologie e librerie per le quali la documentazione disponibile e gli esempi pratici potrebbero essere limitati. In particolare, LangChain4j dispone di un ecosistema di esempi e risorse potenzialmente meno ampio rispetto alla versione Python LangChain. Ciò potrebbe rendere più difficile comprendere alcune funzionalità, individuare soluzioni a problemi specifici e integrare correttamente i componenti basati su modelli linguistici. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -199,11 +200,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO1: Rischi di comunicazione interna}
 \label{sec:RO1}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Rischi di comunicazione interna}} \\ \hline
     \textbf{Descrizione} & Si verificano quando le informazioni non vengono trasmesse in modo chiaro, tempestivo o completo tra i membri del gruppo. Nel caso di AIRA, la presenza di componenti differenti, come backend, frontend, database e moduli di Intelligenza Artificiale, rende particolarmente importante mantenere un coordinamento costante tra le diverse attività. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -219,11 +220,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO2: Rischi legati alla gestione dei requisiti}
 \label{sec:RO2}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Rischi legati alla gestione dei requisiti}} \\ \hline
     \textbf{Descrizione} & Il progetto AIRA comprende numerose funzionalità, tra cui l'acquisizione di input multimodali, l'elaborazione tramite modelli AI, la validazione dei dati, l'integrazione con applicativi esterni e la gestione amministrativa. La complessità della specifica potrebbe portare a interpretazioni differenti dei requisiti o a una definizione non sufficientemente precisa delle funzionalità da implementare. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -239,11 +240,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO3: Rischi legati alla gestione del tempo e delle scadenze}
 \label{sec:RO3}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Rischi legati alla gestione del tempo e delle scadenze}} \\ \hline
     \textbf{Descrizione} & Riguarda la possibilità che le attività previste per lo sviluppo di AIRA richiedano più tempo del previsto, rendendo difficile rispettare le scadenze stabilite. La presenza di componenti tecnologicamente complessi e di diverse fasi di integrazione potrebbe rendere difficile stimare correttamente la durata delle singole attività. \\ \hline
     \textbf{Probabilità di occorrenza} & Alta \\ \hline
@@ -259,11 +260,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO4: Rischi legati all'integrazione e alla verifica del sistema}
 \label{sec:RO4}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Rischi legati all'integrazione e alla verifica del sistema}} \\ \hline
     \textbf{Descrizione} & AIRA è composto da diversi moduli che devono collaborare per garantire il corretto funzionamento dell'intera pipeline, dall'acquisizione delle richieste fino all'invio dei dati ai sistemi aziendali. Una pianificazione non adeguata delle attività di integrazione e testing potrebbe portare a verificare troppo tardi la compatibilità tra i diversi componenti. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -279,11 +280,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO5: Dipendenza dalla disponibilità di materiali e supporto del proponente}
 \label{sec:RO5}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Dipendenza dalla disponibilità di materiali e supporto del proponente}} \\ \hline
     \textbf{Descrizione} & Alcune attività di sviluppo e verifica di AIRA dipendono dalla disponibilità di materiali e informazioni forniti dal proponente, tra cui dataset, dati di esempio, mock e specifiche o accessi alle API dei sistemi aziendali. I tempi di consegna e la completezza di tali materiali non dipendono direttamente dal gruppo di sviluppo. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -299,11 +300,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RO6: Ambiguità nella distribuzione delle responsabilità}
 \label{sec:RO6}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Ambiguità nella distribuzione delle responsabilità}} \\ \hline
     \textbf{Descrizione} & L'organizzazione del gruppo prevede una rotazione dei ruoli con cadenza indicativa di due settimane. Il passaggio delle responsabilità tra i membri potrebbe generare incertezze sull'assegnazione delle attività, sulla gestione delle decisioni già prese o sullo stato di avanzamento dei compiti in corso. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -325,11 +326,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RP1: Difficoltà nella gestione del tempo in presenza di altri impegni}
 \label{sec:RP1}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Difficoltà nella gestione del tempo in presenza di altri impegni}} \\ \hline
     \textbf{Descrizione} & Il rischio riguarda la possibilità che uno o più membri del gruppo incontrino difficoltà nell'organizzare il proprio tempo tra le attività progettuali e altri impegni, come esami universitari, lezioni, studio individuale o questioni personali. Una gestione non adeguata delle disponibilità potrebbe ridurre il tempo dedicato al progetto e rallentare lo svolgimento delle attività assegnate. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -345,11 +346,11 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
 \subsubsection{RP2: Rischi legati alla non conformità rispetto agli impegni dichiarati}
 \label{sec:RP2}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|X|X|}\hline
-    \rowcolor[HTML]{B7D7F0}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{4.5cm}|X|}\hline
+    \rowcolor[gray]{0.88}
     \multicolumn{2}{|c|}{\textbf{Rischi legati alla non conformità rispetto agli impegni dichiarati}} \\ \hline
     \textbf{Descrizione} & Il rischio riguarda la possibilità che uno o più membri del gruppo non rispettino le attività e le scadenze concordate. Tale situazione potrebbe verificarsi a causa di una valutazione non adeguata del tempo necessario, di difficoltà nello svolgimento delle attività assegnate o di una comunicazione insufficiente in merito alle criticità incontrate. \\ \hline
     \textbf{Probabilità di occorrenza} & Media \\ \hline
@@ -359,4 +360,3 @@ La probabilità di occorrenza e la pericolosità di ogni rischio vengono classif
     \end{tabularx}
     \caption{\textbf{RP2}: Rischi legati alla non conformità rispetto agli impegni dichiarati}
 \end{table}
-
