@@ -1,95 +1,65 @@
 # =====================================================================
-#  CONFIGURAZIONE DELLO SCRIPT DELLE ORE
+#  CONFIGURAZIONE DELLO SCRIPT DELLE ORE (ore.py)
 #
-#  Contiene i dati che NON stanno nel registro delle ore né nel GitHub
-#  Project: indirizzo del registro, tariffe e ore del Preventivo, membri
-#  del gruppo, Responsabile di ogni sprint.
-#  Si aggiorna man mano, non va svuotato a ogni sprint: a ogni nuovo
-#  sprint si aggiunge il suo Responsabile in [sprint].
-#  Le date degli sprint NON vanno qui: lo script le legge dalla
-#  scheda "Parametri" del foglio delle ore ([calendario]).
+#  Dice allo script dove trovare i dati e contiene quelli fissi: tariffe
+#  e ore del Preventivo, membri del gruppo, soglie delle metriche.
+#  Ore svolte, issue pianificate e date degli sprint NON vanno qui: si
+#  compilano nel foglio Google. Questo file cambia solo se cambiano il
+#  foglio, i repository, il gruppo o le soglie del Piano di Qualifica.
 #
 #  Formato TOML (https://toml.io/it/): righe che iniziano con # = commenti.
 #  Si modifica con una pull request, come i documenti.
 # =====================================================================
 
-# Registro delle ore: foglio Google con le risposte del modulo in cui ognuno
-# indica le attività svolte e i minuti impiegati. È la fonte delle ore dei
-# consuntivi e del CPI. Il foglio deve essere visibile a chi ha il link.
+# ---------------------------------------------------------------------
+#  1. DA DOVE LEGGERE I DATI
+# ---------------------------------------------------------------------
+
+# Foglio Google del gruppo, visibile a chi ha il link:
 # https://docs.google.com/spreadsheets/d/1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ
+# "scheda" è il numero dopo gid= nell'indirizzo. Gli altri valori sono i nomi
+# delle colonne, esattamente come compaiono nella scheda.
+
+# Scheda "Registro": le ore svolte
 [registro]
 foglio = "1mlumqg-K-frZ1Slar_hi5FFZLPYFdEO7Y39ZQ45wuEQ"  # si legge nell'indirizzo, dopo /d/
-scheda = 1144362317            # scheda "Registro": numero dopo gid= nell'indirizzo
-# Nomi delle colonne, esattamente come compaiono nella scheda
+scheda = 1144362317
 data = "Data"                  # AAAA-MM-GG: determina lo sprint
-persona = "Persona"            # nome come in [membri]
+persona = "Persona"            # nome come in [gruppo]
 ruolo = "Ruolo"                # nome come in [ruoli]
 minuti = "Minuti"              # numero intero
-descrizione = "Descrizione"
-issue = "Issue"                # numero dell'issue, vuoto se l'attività non ne ha una
+descrizione = "Descrizione"    # inizia con "Verifica:" per le ore di verifica
+issue = "Issue"                # #22 o PoC#22, vuoto se l'attività non ne ha una
 
-# Date degli sprint: scheda "Parametri" dello stesso foglio
+# Scheda "Pianificazione": le issue con date e minuti preventivati. I minuti
+# (numeri interi) sono nelle colonne con il nome dei ruoli, come in [ruoli].
+[pianificazione]
+scheda = 1898312532
+issue = "Issue"                # #22 o PoC#22
+inizio = "Inizio previsto"     # AAAA-MM-GG
+scadenza = "Scadenza"          # AAAA-MM-GG: determina lo sprint
+
+# Scheda "Parametri": le date degli sprint
 [calendario]
 scheda = 670400514
 sprint = "Sprint"              # numero dello sprint
 inizio = "Inizio"              # AAAA-MM-GG
 fine = "Fine"
 
-# GitHub Project: fonte del lavoro pianificato (SPI, CPI e TCR del cruscotto)
-[project]
-organizzazione = "Team-13oolean"
-numero = 1                     # si legge nell'indirizzo .../orgs/Team-13oolean/projects/1
-# Repository delle pull request (per PR Resolution Time e Review Coverage)
-repository = "Team-13oolean/Documentazione"
-
-# Nomi dei campi, esattamente come compaiono nel Project
-[campi]
-sprint = "Sprint"              # Iteration, Sprint 1-10
-ore_preventivate = "Ore preventivate" # Number: stima dell'issue (stesura e verifica), da
-                               # compilare quando l'issue entra nello sprint
-rendicontare = "Da rendicontare" # Single select: gli indici contano solo le issue con "Sì"
-rendicontare_si = "Sì"
-
-# Il preventivo per ruolo è quello della candidatura, riportato in [ruoli].
-# Le "Ore preventivate" delle issue servono solo per le metriche del cruscotto.
-
-# Cartella in cui lo script scrive i file LaTeX generati (dalla radice del repository)
-[uscita]
-cartella = "src/RTB/Piano di progetto/chapter/generati"   # consuntivi dello sprint
-cruscotto = "src/RTB/Piano di qualifica/chapter/generati" # tabelle del cruscotto
-
-# ---------------------------------------------------------------------
-#  Metriche del cruscotto: nomi e soglie come nel Piano di Qualifica
-#  (qualità di processo e di prodotto). Se cambiano nel documento, vanno
-#  aggiornate anche qui. I codici si possono rinumerare liberamente.
-#  id       = cosa calcola lo script (spi, cpi, rsi, tcr, prrt, rc, qmcr,
-#             gulpease); un id che lo script non conosce risulta N.D.
-#  verso    = "alto": sono migliori i valori alti; "basso": quelli bassi.
-#  unita    = "%" (valore tra 0 e 1, mostrato in percentuale) o "giorni".
-#  storico  = true per le metriche non cumulative, mostrate sprint per
-#             sprint nel grafico di andamento del cruscotto.
-# ---------------------------------------------------------------------
-[metriche]
-"MPC-1" = { id = "spi", nome = "Schedule Performance Index (SPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
-"MPC-2" = { id = "cpi", nome = "Cost Performance Index (CPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto" }
-"MPC-3" = { id = "rsi", nome = "Requirements Stability Index (RSI)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
-"MPC-4" = { id = "tcr", nome = "Task Completion Rate (TCR)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
-"MPC-5" = { id = "prrt", nome = "PR Resolution Time (PRRT)", accettabile = 3, ottimale = 1, verso = "basso", unita = "giorni", storico = true }
-"MPC-6" = { id = "rc", nome = "Review Coverage (RC)", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
-"MPC-7" = { id = "qmcr", nome = "Quality Metrics Compliance Rate (QMCR)", accettabile = 0.8, ottimale = 0.95, verso = "alto", unita = "%", storico = true }
-"MPD-1" = { id = "gulpease", nome = "Indice di Gulpease (media dei documenti)", accettabile = 40, ottimale = 60, verso = "alto" }
-"MPD-2" = { id = "req_obbligatori", nome = "Requisiti obbligatori soddisfatti", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPD-3" = { id = "req_desiderabili", nome = "Requisiti desiderabili soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
-"MPD-4" = { id = "req_opzionali", nome = "Requisiti opzionali soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+# Repository da cui leggere la chiusura delle issue e le pull request:
+# prefisso usato nel foglio per le loro issue = nome su GitHub
+[repository]
+"#" = "Team-13oolean/Documentazione"
+"PoC#" = "Team-13oolean/PoC"
 
 # Requisiti dell'Analisi dei Requisiti, per l'RSI: si leggono dal ramo
-# indicato (aggiornarlo con git fetch) all'inizio e alla fine di ogni sprint.
+# indicato (aggiornarlo con git fetch) all'inizio e alla fine di ogni sprint
 [requisiti]
 ramo = "origin/main"
 cartella = "src/RTB/Analisi dei requisiti/chapter/requisiti"
 
-# Documenti su cui calcolare l'indice di Gulpease (MPD-1): PDF compilati
-# dalla CI in output/, dalla radice del repository.
+# Documenti su cui calcolare l'indice di Gulpease: PDF compilati dalla CI in
+# output/, dalla radice del repository
 [gulpease]
 "Analisi dei Requisiti" = "output/RTB/Analisi dei requisiti/analisi_requisiti.pdf"
 "Piano di Progetto" = "output/RTB/Piano di progetto/piano_di_progetto.pdf"
@@ -97,9 +67,32 @@ cartella = "src/RTB/Analisi dei requisiti/chapter/requisiti"
 "Glossario" = "output/Documentazione interna/Glossario/glossario.pdf"
 
 # ---------------------------------------------------------------------
-#  Ruoli: dal Preventivo costi e impegni (570 ore, 11.310 euro).
-#  I nomi devono coincidere con quelli della colonna Ruolo del registro.
+#  2. DOVE SCRIVERE I FILE GENERATI (dalla radice del repository)
 # ---------------------------------------------------------------------
+
+[uscita]
+cartella = "src/RTB/Piano di progetto/chapter/generati"   # consuntivi degli sprint
+cruscotto = "src/RTB/Piano di qualifica/chapter/generati" # tabelle e grafici del cruscotto
+
+# ---------------------------------------------------------------------
+#  3. GRUPPO E PREVENTIVO DELLA CANDIDATURA (570 ore, 11.310 euro)
+# ---------------------------------------------------------------------
+
+# Nomi da riportare nei documenti, uguali a quelli della colonna Persona del
+# registro. La ripartizione individuale per ruolo non è fissata.
+[gruppo]
+ore_per_membro = 95
+membri = [
+    "Michele Tosato",
+    "Francesco Cirigliano",
+    "Andrea Guerra",
+    "Gabriele Maria D'Amico",
+    "Davide Menegaldo",
+    "Giacomo Lazzarotto",
+]
+
+# Ruoli: tariffa oraria in euro e ore totali del gruppo. Qui e in
+# ore_per_membro i valori sono in ore, come nel Preventivo dei costi.
 [ruoli.Responsabile]
 sigla = "Re"
 tariffa = 30
@@ -131,28 +124,29 @@ tariffa = 15
 ore_totali = 138
 
 # ---------------------------------------------------------------------
-#  Membri: login GitHub = nome da riportare nei documenti, uguale a quello
-#  della colonna Persona del registro.
-#  DA VERIFICARE: abbinamento ricavato da issue e verbali.
-#  Ogni membro si impegna a 95 ore (Preventivo, Impegno formale); la
-#  ripartizione individuale per ruolo non è fissata.
+#  4. METRICHE DEL CRUSCOTTO
+#
+#  Nomi e soglie come nel Piano di Qualifica: se cambiano nel documento, vanno
+#  aggiornati anche qui. I codici si possono rinumerare, tenendo MPC per le
+#  metriche di processo (le sole contate nel QMCR) e MPD per quelle di prodotto.
+#  id       = cosa calcola lo script (spi, cpi, rsi, tcr, prrt, rc, qmcr,
+#             gulpease); un id che lo script non conosce risulta N.D.
+#  verso    = "alto": sono migliori i valori alti; "basso": quelli bassi.
+#  unita    = "%" (valore tra 0 e 1, mostrato in percentuale) o "giorni";
+#             assente per SPI, CPI e Gulpease, che sono numeri puri.
+#  storico  = true per le metriche mostrate sprint per sprint nei grafici di
+#             andamento, uno per ogni unità di misura.
 # ---------------------------------------------------------------------
-[impegno]
-ore_per_membro = 95
 
-[membri]
-TOSAT0 = "Michele Tosato"
-FrancescoCirigliano = "Francesco Cirigliano"
-AndreaGuerra22 = "Andrea Guerra"
-Gabriele1004 = "Gabriele Maria D'Amico"
-Mene203 = "Davide Menegaldo"
-rplazzarotto = "Giacomo Lazzarotto"
-
-# ---------------------------------------------------------------------
-#  Responsabile di ogni sprint (login GitHub, come in [membri]).
-#  Si aggiunge una riga all'inizio di ogni sprint.
-# ---------------------------------------------------------------------
-[sprint]
-1 = "TOSAT0"
-2 = "Mene203"
-3 = "AndreaGuerra22"
+[metriche]
+"MPC-1" = { id = "spi", nome = "Schedule Performance Index (SPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto", storico = true }
+"MPC-2" = { id = "cpi", nome = "Cost Performance Index (CPI)", accettabile = 0.9, ottimale = 1.0, verso = "alto", storico = true }
+"MPC-3" = { id = "rsi", nome = "Requirements Stability Index (RSI)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-4" = { id = "tcr", nome = "Task Completion Rate (TCR)", accettabile = 0.8, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-5" = { id = "prrt", nome = "PR Resolution Time (PRRT)", accettabile = 3, ottimale = 1, verso = "basso", unita = "giorni", storico = true }
+"MPC-6" = { id = "rc", nome = "Review Coverage (RC)", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%", storico = true }
+"MPC-7" = { id = "qmcr", nome = "Quality Metrics Compliance Rate (QMCR)", accettabile = 0.8, ottimale = 0.95, verso = "alto", unita = "%", storico = true }
+"MPD-1" = { id = "gulpease", nome = "Indice di Gulpease (media dei documenti)", accettabile = 40, ottimale = 60, verso = "alto" }
+"MPD-2" = { id = "req_obbligatori", nome = "Requisiti obbligatori soddisfatti", accettabile = 1.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-3" = { id = "req_desiderabili", nome = "Requisiti desiderabili soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }
+"MPD-4" = { id = "req_opzionali", nome = "Requisiti opzionali soddisfatti", accettabile = 0.0, ottimale = 1.0, verso = "alto", unita = "%" }

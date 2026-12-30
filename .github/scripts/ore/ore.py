@@ -1,44 +1,57 @@
 """
-ore.py -- genera il consuntivo di uno sprint del Piano di Progetto leggendo
-le ore svolte dal registro delle ore (foglio Google compilato con un modulo)
-e i dati fissi da pianificazione.toml.
+ore.py -- genera il consuntivo di uno sprint del Piano di Progetto e il
+cruscotto del Piano di Qualifica, leggendo ore e pianificazione dal foglio
+Google del gruppo e i dati fissi da pianificazione.toml.
 
-Modello adottato dal gruppo: il lavoro svolto sta nel registro, quello
-pianificato nel GitHub Project.
-  - Registro: ogni riga è un'attività di una persona in un ruolo, con i minuti
-    svolti (la verifica è una riga a sé, nel ruolo Verificatore). Appartiene
-    allo sprint in cui cade la sua data; le date degli sprint sono nella scheda
-    "Parametri" dello stesso foglio. Tutte le righe contano nei consuntivi,
-    anche quelle senza issue. Le righe non valide sono ignorate e segnalate.
-  - Project: per ogni issue lo sprint, le ore preventivate e la chiusura, usati
-    per SPI, CPI e TCR. Si considerano solo le issue con "Da rendicontare" = "Sì".
-Il CPI confronta preventivo e ore svolte delle stesse issue: esclude quindi le
-righe del registro senza issue o la cui issue non ha le ore preventivate.
-Il riferimento è il preventivo della candidatura: ore per ruolo del gruppo
-(sezione [ruoli]) e 95 ore per membro (sezione [impegno]).
+Da dove arrivano i dati:
+  - Foglio Google, scheda "Registro": ogni riga è un'attività di una persona in
+    un ruolo, con i minuti svolti. Appartiene allo sprint in cui cade la sua
+    data. Tutte le righe contano nei consuntivi, anche quelle senza issue; le
+    righe non valide sono ignorate e segnalate.
+  - Foglio Google, scheda "Pianificazione": una riga per issue, con inizio
+    previsto, scadenza e minuti preventivati per ruolo. L'issue appartiene allo
+    sprint in cui cade la sua scadenza.
+  - Foglio Google, scheda "Parametri": date degli sprint.
+  - GitHub: solo la data di chiusura delle issue e le pull request, per i
+    repository indicati in [repository].
+Le issue si scrivono #22 (Documentazione) o PoC#22 (PoC), senza distinzione tra
+maiuscole e minuscole.
+
+I tempi sono letti, sommati e salvati in minuti, come nel foglio. Diventano ore
+solo dove si leggono, cioè nelle tabelle, nei testi e nei grafici dei documenti,
+e per calcolare i costi, perché le tariffe sono orarie.
+
+Preventivo e ore svolte si confrontano solo sulle attività che hanno una stima.
+Restano fuori dal confronto e dal CPI, ma non dal consuntivo, le ore di verifica
+(descrizione che inizia con "Verifica:"), quelle senza issue e quelle la cui
+issue non è nella scheda Pianificazione o non ha un preventivo. Le issue
+annullate o duplicate su GitHub sono escluse dalla pianificazione.
+L'avanzamento del progetto si misura invece sul preventivo della candidatura:
+ore per ruolo del gruppo (sezione [ruoli]) e 95 ore per membro ([gruppo]).
 
 Per lo sprint N scrive, nella cartella indicata in [uscita] cartella
 (Piano di Progetto):
   sprint_N_consuntivo.tex  ore e costi dello sprint per membro e ruolo,
-                           avanzamento per ruolo e tendenza, ore per membro,
-                           Burndown di progetto;
-  sprint_N_burndown.csv    dati del Burndown (richiede pgfplots nel documento).
+                           preventivo e consuntivo per ruolo con lo scostamento
+                           complessivo del progetto, avanzamento per ruolo e
+                           tendenza, ore per membro, Burndown di progetto;
+  sprint_N_burndown.csv    dati del Burndown in minuti, convertiti in ore dal
+                           grafico (richiede pgfplots nel documento).
 e nella cartella indicata in [uscita] cruscotto (Piano di Qualifica):
   cruscotto_processo.tex   metriche di processo dello sprint N con l'esito
                            rispetto alle soglie di [metriche];
   cruscotto_prodotto.tex   metriche di prodotto, con l'indice di Gulpease dei
-                           documenti compilati in output/ (serve pdftotext).
+                           documenti compilati in output/ (serve pdftotext);
   cruscotto_andamento.tex  grafici dell'andamento sprint per sprint delle metriche
-                           non cumulative, con i dati in cruscotto_andamento.csv.
+                           di processo, con i dati in cruscotto_andamento.csv.
 L'RSI confronta i requisiti dell'Analisi dei Requisiti nel ramo di [requisiti]
 all'inizio e alla fine dello sprint: aggiornare il ramo con git fetch prima di
 lanciare lo script.
-Le metriche che il registro e GitHub non permettono di ricavare risultano N.D.
+Le metriche che i dati non permettono di ricavare risultano N.D.
 I file si possono rigenerare quante volte serve: vengono sovrascritti.
 
-Requisiti: Python 3.11+, connessione a Internet (il foglio del registro deve
-essere visibile a chi ha il link) e GitHub CLI (`gh`) autenticato con lo scope
-"read:project" (gh auth refresh -s read:project). Per il Gulpease serve
+Requisiti: Python 3.11+, connessione a Internet (il foglio deve essere visibile
+a chi ha il link) e GitHub CLI (`gh`) autenticato. Per il Gulpease serve
 pdftotext (Poppler); se manca, la metrica risulta N.D.
 
 Uso, dalla radice del repository:
@@ -67,27 +80,6 @@ PERCORSO_CSV = "chapter/generati"
 # Stesso percorso per i file del cruscotto, visti dal Piano di Qualifica
 PERCORSO_CSV_QUALIFICA = "chapter/generati"
 
-QUERY = """
-query($org: String!, $num: Int!, $dopo: String,
-      $sprint: String!, $prev: String!, $rendicontare: String!) {
-  organization(login: $org) {
-    projectV2(number: $num) {
-      items(first: 100, after: $dopo) {
-        pageInfo { hasNextPage endCursor }
-        nodes {
-          content { ... on Issue { number closedAt stateReason repository { name } } }
-          sprint: fieldValueByName(name: $sprint) { ... on ProjectV2ItemFieldIterationValue { title } }
-          prev: fieldValueByName(name: $prev) { ... on ProjectV2ItemFieldNumberValue { number } }
-          rendicontare: fieldValueByName(name: $rendicontare) {
-            ... on ProjectV2ItemFieldSingleSelectValue { name }
-          }
-        }
-      }
-    }
-  }
-}
-"""
-
 # ============================ LETTURA DATI ============================
 
 def trova_gh():
@@ -106,11 +98,11 @@ def leggi_scheda(foglio, scheda, colonne):
         with urllib.request.urlopen(indirizzo, timeout=30) as risposta:
             # Se il foglio non è condiviso, Google risponde con la pagina di accesso (HTML)
             if risposta.headers.get_content_type() != "text/csv":
-                sys.exit("Il registro delle ore non è leggibile: il foglio deve essere visibile "
+                sys.exit("Il foglio delle ore non è leggibile: il foglio deve essere visibile "
                          "a chiunque abbia il link.")
             testo = risposta.read().decode("utf-8-sig")
     except OSError as e:
-        sys.exit(f"Errore nella lettura del registro delle ore: {e}")
+        sys.exit(f"Errore nella lettura del foglio delle ore: {e}")
     lettore = csv.DictReader(io.StringIO(testo, newline=""))
     mancanti = [c for c in colonne.values() if c not in (lettore.fieldnames or [])]
     if mancanti:
@@ -135,13 +127,27 @@ def leggi_sprint(conf):
         sys.exit(f"Date degli sprint non valide nel foglio delle ore: {e}")
 
 
+def sprint_del(giorno, sprint):
+    """Numero dello sprint in cui cade un giorno, None se non cade in nessuno."""
+    return next((k for k, (inizio, fine) in sprint.items() if inizio <= giorno <= fine), None)
+
+
+def riferimento(testo, repository):
+    """Riferimento a un'issue in forma unica: "Poc#22" -> "PoC#22", "131" -> "#131".
+    None se il testo non indica una sola issue di uno dei repository di [repository]."""
+    trovato = re.fullmatch(r"([A-Za-z]*)\s*#?\s*([0-9]+)", testo)
+    prefissi = {p.rstrip("#").lower(): p for p in repository}
+    if not trovato or trovato[1].lower() not in prefissi:
+        return None
+    return f"{prefissi[trovato[1].lower()]}{int(trovato[2])}"
+
+
 def leggi_registro(conf, sprint, avvisi):
-    """Righe valide del registro delle ore ([registro]), con i minuti convertiti in ore, lo
-    sprint ricavato dalla data e il numero dell'issue (None se manca). Le righe non valide
-    sono ignorate e segnalate in avvisi."""
+    """Righe valide del registro delle ore ([registro]), con i minuti svolti, lo sprint ricavato
+    dalla data e il riferimento all'issue (None se manca). Le righe non valide sono ignorate e
+    segnalate in avvisi."""
     reg = conf["registro"]
     colonne = {k: reg[k] for k in ("data", "persona", "ruolo", "minuti", "descrizione", "issue")}
-    login = {nome: l for l, nome in conf["membri"].items()}  # nome -> login
     righe = []
     for n, r in leggi_scheda(reg["foglio"], reg["scheda"], colonne):
         rif = f"registro, riga {n} ({r['issue'] or 'senza issue'} {r['descrizione']})"
@@ -149,56 +155,85 @@ def leggi_registro(conf, sprint, avvisi):
             giorno = date.fromisoformat(r["data"])
         except ValueError:
             avvisi.append(f"{rif}: data mancante o non valida ('{r['data']}'), ignorata"); continue
-        s = next((k for k, (inizio, fine) in sprint.items() if inizio <= giorno <= fine), None)
+        s = sprint_del(giorno, sprint)
         if s is None:
             avvisi.append(f"{rif}: la data {giorno} non cade in nessuno sprint, ignorata")
-        elif r["persona"] not in login:
-            avvisi.append(f"{rif}: persona '{r['persona']}' non presente in [membri], ignorata")
+        elif r["persona"] not in conf["gruppo"]["membri"]:
+            avvisi.append(f"{rif}: persona '{r['persona']}' non presente in [gruppo], ignorata")
         elif r["ruolo"] not in conf["ruoli"]:
             avvisi.append(f"{rif}: ruolo '{r['ruolo']}' non presente in [ruoli], ignorata")
         elif not re.fullmatch(r"[0-9]+", r["minuti"]) or int(r["minuti"]) == 0:
             avvisi.append(f"{rif}: minuti mancanti o non validi ('{r['minuti']}'), ignorata")
         else:
-            numero = re.search(r"[0-9]+$", r["issue"])  # "#131", "131" o "PoC#17"
-            righe.append({"riga": n, "sprint": s, "membro": login[r["persona"]],
-                          "ruolo": r["ruolo"], "ore": int(r["minuti"]) / 60,
-                          "descrizione": r["descrizione"],
-                          "issue": int(numero.group()) if numero else None})
+            issue = riferimento(r["issue"], conf["repository"])
+            if r["issue"] and not issue:
+                avvisi.append(f"{rif}: issue non riconosciuta, ore contate solo nel consuntivo")
+            righe.append({"riga": n, "sprint": s, "membro": r["persona"],
+                          "ruolo": r["ruolo"], "minuti": int(r["minuti"]),
+                          "verifica": r["descrizione"].lower().startswith("verifica:"),
+                          "issue": issue})
     return righe
 
 
-def leggi_issue(conf):
-    """Issue del GitHub Project assegnate a uno sprint, con le ore preventivate (None se
-    mancano) e la data di chiusura (solo se completate, non per quelle "not planned")."""
-    p, campi = conf["project"], conf["campi"]
-    comando = [trova_gh(), "api", "graphql", "-f", f"query={QUERY}",
-               "-F", f"org={p['organizzazione']}", "-F", f"num={p['numero']}",
-               "-F", f"sprint={campi['sprint']}", "-F", f"prev={campi['ore_preventivate']}",
-               "-F", f"rendicontare={campi['rendicontare']}"]
-    issue, dopo = [], None
-    while True:
-        r = subprocess.run(comando + (["-F", f"dopo={dopo}"] if dopo else []),
+def leggi_pianificazione(conf, sprint, avvisi):
+    """Issue della scheda Pianificazione ([pianificazione]): riferimento -> date, sprint della
+    scadenza e minuti preventivati per ruolo e in totale. Le righe senza issue o senza date valide
+    sono ignorate e segnalate in avvisi, come le issue senza preventivo (che contano solo nel TCR)."""
+    pian = conf["pianificazione"]
+    colonne = {k: pian[k] for k in ("issue", "inizio", "scadenza")} | {r: r for r in conf["ruoli"]}
+    issue = {}
+    for n, r in leggi_scheda(conf["registro"]["foglio"], pian["scheda"], colonne):
+        dove = f"pianificazione, riga {n} ({r['issue'] or 'senza issue'})"
+        rif = riferimento(r["issue"], conf["repository"])
+        if rif is None or rif in issue:
+            avvisi.append(f"{dove}: issue {'già presente' if rif else 'mancante o non riconosciuta'}, ignorata")
+            continue
+        try:
+            inizio, scadenza = date.fromisoformat(r["inizio"]), date.fromisoformat(r["scadenza"])
+        except ValueError:
+            avvisi.append(f"{dove}: inizio previsto o scadenza mancanti o non validi, ignorata")
+            continue
+        s = sprint_del(scadenza, sprint)
+        if s is None or inizio > scadenza:
+            avvisi.append(f"{dove}: " + ("la scadenza non cade in nessuno sprint" if s is None
+                                         else "l'inizio previsto è dopo la scadenza") + ", ignorata")
+            continue
+        minuti = {}
+        for ruolo in conf["ruoli"]:
+            valore = r[ruolo]
+            if valore and not re.fullmatch(r"[0-9]+", valore):
+                avvisi.append(f"{dove}: minuti di {ruolo} non validi ('{valore}', serve un numero intero), "
+                              "contati come 0")
+                valore = ""
+            minuti[ruolo] = int(valore or 0)
+        if not any(minuti.values()):
+            avvisi.append(f"{dove}: minuti preventivati mancanti, esclusa da SPI, CPI e confronto con il preventivo")
+        issue[rif] = {"sprint": s, "inizio": inizio, "scadenza": scadenza,
+                      "minuti": minuti, "prev": sum(minuti.values())}
+    return issue
+
+
+def aggiungi_chiusure(issue, conf, avvisi):
+    """Legge da GitHub la data di chiusura delle issue pianificate ("chiusa", None se ancora
+    aperte) e toglie dalla pianificazione quelle annullate ("not planned") o duplicate."""
+    stato = {}
+    for prefisso, repository in conf["repository"].items():
+        r = subprocess.run([trova_gh(), "issue", "list", "--repo", repository, "--state", "all",
+                            "--limit", "1000", "--json", "number,state,stateReason,closedAt"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0:
-            sys.exit(f"Errore nella lettura del Project:\n{r.stderr}")
-        elementi = json.loads(r.stdout)["data"]["organization"]["projectV2"]["items"]
-        for nodo in elementi["nodes"]:
-            cont, sprint = nodo["content"], nodo["sprint"]
-            if not cont or "number" not in cont or not sprint:  # bozze, pull request, senza sprint
-                continue
-            repo = cont["repository"]["name"]
-            issue.append({
-                "numero": cont["number"],
-                "rif": f"{'' if p['repository'].endswith('/' + repo) else repo}#{cont['number']}",
-                "sprint": int(sprint["title"].split()[-1]),  # "Sprint 3" -> 3
-                "prev": (nodo["prev"] or {}).get("number"),
-                "rendicontare": (nodo["rendicontare"] or {}).get("name"),
-                "chiusa": (date.fromisoformat(cont["closedAt"][:10])
-                           if cont["closedAt"] and cont["stateReason"] == "COMPLETED" else None),
-            })
-        if not elementi["pageInfo"]["hasNextPage"]:
-            return issue
-        dopo = elementi["pageInfo"]["endCursor"]
+            sys.exit(f"Errore nella lettura delle issue di {repository}:\n{r.stderr}")
+        stato |= {f"{prefisso}{x['number']}": x for x in json.loads(r.stdout)}
+    for rif in list(issue):
+        x = stato.get(rif)
+        if x is None:
+            avvisi.append(f"pianificazione, {rif}: issue non trovata su GitHub, considerata aperta")
+        elif x["stateReason"] in ("NOT_PLANNED", "DUPLICATE"):
+            avvisi.append(f"pianificazione, {rif}: issue annullata o duplicata su GitHub, ignorata")
+            del issue[rif]
+            continue
+        issue[rif]["chiusa"] = (date.fromisoformat(x["closedAt"][:10])
+                                if x and x["state"] == "CLOSED" else None)
 
 
 def leggi_pull_request(repository):
@@ -208,7 +243,7 @@ def leggi_pull_request(repository):
                         "--json", "number,author,createdAt,mergedAt,reviews"],
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
-        sys.exit(f"Errore nella lettura delle pull request:\n{r.stderr}")
+        sys.exit(f"Errore nella lettura delle pull request di {repository}:\n{r.stderr}")
     pr = []
     for p in json.loads(r.stdout):
         autore = (p.get("author") or {}).get("login")
@@ -281,14 +316,30 @@ def num(x):
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def ore(minuti):
+    """Minuti mostrati in ore: 90 -> "1,50"."""
+    return num(minuti / 60)
+
+
+def costo(minuti, tariffa):
+    """Costo in euro di un tempo in minuti, data la tariffa oraria."""
+    return minuti * tariffa / 60
+
+
 def euro(x):
     # Il simbolo è scritto sempre in Latin Modern (come nel preventivo), qualunque
     # sia il font del documento: con il font T1 predefinito \texteuro ha una forma diversa.
-    return num(x) + " {\\fontfamily{lmr}\\selectfont\\texteuro}"
+    return num(x) + "~{\\fontfamily{lmr}\\selectfont\\texteuro}"
 
 
 def perc(x):
     return num(100 * x) + "\\%"
+
+
+def segno(x, formato=num):
+    """Scostamento con il segno esplicito: "+1,50", "$-$1,50", "0,00"."""
+    x = round(x, 4)
+    return ("+" if x > 0 else "$-$" if x < 0 else "") + formato(abs(x))
 
 
 def intervalli(numeri):
@@ -313,8 +364,11 @@ def tex(s):
     return s
 
 
-def tabella(colonne, intestazione, righe, didascalia, etichetta, legenda=""):
+def tabella(colonne, intestazione, righe, didascalia, etichetta, legenda="", stretta=False):
+    """Tabella con la didascalia sotto (stile del Piano di Progetto). stretta: meno spazio tra
+    le colonne, per le tabelle con molti importi."""
     t = ["\\begin{center}", "\t\\renewcommand{\\arraystretch}{1.3}", "\t\\small",
+         *(["\t\\setlength{\\tabcolsep}{3pt}"] if stretta else []),
          f"\t\\begin{{tabular}}{{{colonne}}}", "\t\t\\hline", "\t\t\\rowcolor[gray]{0.88}",
          "\t\t" + " & ".join(grassetto(h) for h in intestazione) + " \\\\", "\t\t\\hline"]
     t += ["\t\t" + " & ".join(r) + " \\\\ \\hline" for r in righe]
@@ -358,11 +412,12 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
 
     conf = tomllib.loads((QUI / "pianificazione.toml").read_text(encoding="utf-8"))
-    RUOLI = [(nome, r["sigla"], r["tariffa"], r["ore_totali"]) for nome, r in conf["ruoli"].items()]
+    # Ruoli: nome, sigla, tariffa oraria e minuti totali del Preventivo (in ore nella configurazione)
+    RUOLI = [(nome, r["sigla"], r["tariffa"], r["ore_totali"] * 60) for nome, r in conf["ruoli"].items()]
     SIGLA = {r: s for r, s, _, _ in RUOLI}
     TARIFFA = {r: t for r, _, t, _ in RUOLI}
-    MEMBRI = conf["membri"]  # login -> nome
-    ORE_MEMBRO = conf["impegno"]["ore_per_membro"]
+    MEMBRI = conf["gruppo"]["membri"]
+    ORE_MEMBRO = conf["gruppo"]["ore_per_membro"]
     LEGENDA = ", ".join(f"{s} = {r}" for r, s, _, _ in RUOLI)
     uscita = Path(a.uscita or conf["uscita"]["cartella"])
     uscita.mkdir(parents=True, exist_ok=True)
@@ -373,93 +428,151 @@ def main():
     ULTIMO = max(SPRINT)
     INIZIO_PROGETTO, FINE_PROGETTO = SPRINT[min(SPRINT)][0], SPRINT[ULTIMO][1]
 
-    # --- Raccolta delle ore dal registro: (sprint, login, ruolo) -> ore
+    # --- Tempo svolto secondo il registro: (sprint, membro, ruolo) -> minuti
     avvisi = []
-    ore = defaultdict(float)
-    attivita = []  # righe del registro dello sprint N
+    minuti = defaultdict(int)
     REGISTRO = leggi_registro(conf, SPRINT, avvisi)
     for r in REGISTRO:
-        ore[(r["sprint"], r["membro"], r["ruolo"])] += r["ore"]
-        if r["sprint"] == N:
-            attivita.append((r["issue"], r["descrizione"], r["membro"], r["ruolo"], r["ore"]))
+        minuti[(r["sprint"], r["membro"], r["ruolo"])] += r["minuti"]
+    attivita = [r for r in REGISTRO if r["sprint"] == N]
+
+    # --- Issue pianificate e righe del registro confrontabili con il loro preventivo
+    ISSUE = leggi_pianificazione(conf, SPRINT, avvisi)
+    aggiungi_chiusure(ISSUE, conf, avvisi)
+    STIMATE = {rif: i for rif, i in ISSUE.items() if i["prev"]}
+    CONFRONTABILI = [r for r in REGISTRO if r["issue"] in STIMATE and not r["verifica"]]
+    senza_stima = [r for r in REGISTRO if r["sprint"] <= N and r["issue"] not in STIMATE
+                   and not r["verifica"]]
+    if senza_stima:
+        avvisi.append(f"registro, {ore(sum(r['minuti'] for r in senza_stima))} ore senza issue o con issue senza "
+                      "preventivo, escluse dal CPI e dal confronto con il preventivo: righe "
+                      f"{intervalli([r['riga'] for r in senza_stima])}")
 
     def cumulate(fino_a, m=None, r=None):
-        return sum(h for (s, mm, rr), h in ore.items()
+        return sum(x for (s, mm, rr), x in minuti.items()
                    if s <= fino_a and (m is None or mm == m) and (r is None or rr == r))
 
     parti = ["% FILE GENERATO DA .github/scripts/ore/ore.py: non modificare a mano."]
 
-    totale_sprint = sum(x[4] for x in attivita)
+    totale_sprint = sum(r["minuti"] for r in attivita)
 
     # 1. Ore e costi dello sprint per membro e ruolo
-    righe, tot_ruolo = [], defaultdict(float)
-    for m, nome in MEMBRI.items():
-        riga, tot = [nome], 0
+    righe, tot_ruolo = [], defaultdict(int)
+    for m in MEMBRI:
+        riga, tot, speso = [m], 0, 0
         for r, *_ in RUOLI:
-            h = ore[(N, m, r)]
-            riga.append(num(h) if h else "--"); tot += h; tot_ruolo[r] += h
-        riga.append(grassetto(num(tot))); righe.append(riga)
-    righe.append([grassetto("Ore")] + [grassetto(num(tot_ruolo[r])) for r, *_ in RUOLI]
-                 + [grassetto(num(sum(tot_ruolo.values())))])
-    righe.append([grassetto("Costo")] + [euro(tot_ruolo[r] * TARIFFA[r]) for r, *_ in RUOLI]
-                 + [grassetto(euro(sum(tot_ruolo[r] * TARIFFA[r] for r in tot_ruolo)))])
+            x = minuti[(N, m, r)]
+            riga.append(ore(x) if x else "--"); tot += x; speso += costo(x, TARIFFA[r]); tot_ruolo[r] += x
+        righe.append(riga + [grassetto(ore(tot)), euro(speso)])
+    righe.append([grassetto("Ore")] + [grassetto(ore(tot_ruolo[r])) for r, *_ in RUOLI]
+                 + [grassetto(ore(sum(tot_ruolo.values()))), ""])
+    righe.append([grassetto("Costo")] + [euro(costo(tot_ruolo[r], TARIFFA[r])) for r, *_ in RUOLI]
+                 + ["", grassetto(euro(sum(costo(tot_ruolo[r], TARIFFA[r]) for r in tot_ruolo)))])
     parti += ["\\subparagraph{Ore dello sprint}",
-              tabella("|l|r|r|r|r|r|r|r|", ["Membro"] + [s for _, s, _, _ in RUOLI] + ["Totale"], righe,
-                      f"Ore e costi per membro e ruolo nello Sprint {N}", f"tab:sprint_{N}_ore", LEGENDA)]
+              tabella("|l|r|r|r|r|r|r|r|r|", ["Membro"] + [s for _, s, _, _ in RUOLI] + ["Totale", "Costo"],
+                      righe, f"Ore e costi per membro e ruolo nello Sprint {N}", f"tab:sprint_{N}_ore",
+                      LEGENDA, stretta=True)]
 
-    # 2. Avanzamento rispetto al preventivo, per ruolo
+    # 2. Preventivo e consuntivo per ruolo, con il totale dall'inizio del progetto. Il preventivo
+    # è la somma dei minuti stimati per le issue: quello di un'issue a cavallo di più sprint è
+    # ripartito in proporzione ai giorni di calendario tra inizio previsto e scadenza.
+    def quota(i, giorno):
+        """Parte dei giorni previsti per l'issue i trascorsa alla fine del giorno dato (0-1)."""
+        durata = (i["scadenza"] - i["inizio"]).days + 1
+        return min(max((giorno - i["inizio"]).days + 1, 0), durata) / durata
+
+    def previste(r, fino_a):
+        return (sum(i["minuti"][r] * quota(i, SPRINT[fino_a][1]) for i in STIMATE.values())
+                if fino_a in SPRINT else 0)
+
+    def svolte(r, fino_a):
+        return sum(x["minuti"] for x in CONFRONTABILI if x["ruolo"] == r and x["sprint"] <= fino_a)
+
+    def confronto(valori_ruolo, riga):
+        """Righe di una tabella di confronto: valori_ruolo dà i minuti (previsti, svolti) di un
+        ruolo, riga ne ricava le celle a partire da minuti e costi."""
+        righe, tot = [], [0, 0, 0, 0]
+        for r, _, t, _ in RUOLI:
+            p, e = valori_ruolo(r)
+            valori = (p, e, costo(p, t), costo(e, t))
+            righe.append([r] + riga(*valori))
+            tot = [a + b for a, b in zip(tot, valori)]
+        return righe + [[grassetto("Totale")] + [grassetto(c) for c in riga(*tot)]]
+
+    escluse = totale_sprint - sum(r["minuti"] for r in CONFRONTABILI if r["sprint"] == N)
+    prev, eff = (sum(f(r, N) for r, *_ in RUOLI) for f in (previste, svolte))
+    scost_costo = sum(costo(svolte(r, N) - previste(r, N), t) for r, _, t, _ in RUOLI)
+    parti += [
+        "\\subparagraph{Preventivo e consuntivo per ruolo}",
+        f"La Tabella~\\ref{{tab:sprint_{N}_confronto}} confronta le ore stimate per le \\textit{{issue}} pianificate "
+        "con quelle svolte sulle stesse \\textit{issue}. Le stime delle \\textit{issue} che ricadono in più sprint "
+        "sono ripartite in proporzione ai giorni. Uno scostamento positivo indica che sono state svolte più ore "
+        "del previsto; uno negativo può indicare un risparmio oppure attività non ancora concluse."
+        + (f" Il confronto non comprende {ore(escluse)} ore dello sprint per cui non è prevista una stima, "
+           "come quelle di verifica." if escluse else ""),
+        tabella("|l|r|r|r|r|r|r|", ["Ruolo", "Ore prev.", "Ore svolte", "Scost. ore", "Costo prev.",
+                                    "Costo eff.", "Scost. costo"],
+                confronto(lambda r: (previste(r, N) - previste(r, N - 1), svolte(r, N) - svolte(r, N - 1)),
+                          lambda p, e, cp, ce: [ore(p), ore(e), segno(e - p, ore), euro(cp), euro(ce),
+                                                segno(ce - cp, euro)]),
+                f"Preventivo e consuntivo per ruolo nello Sprint {N}", f"tab:sprint_{N}_confronto", stretta=True),
+        f"Dall'inizio del progetto lo scostamento complessivo è di {segno(eff - prev, ore)} ore"
+        + (f" ({segno((eff - prev) / prev, perc)})" if prev else "") + f", pari a {segno(scost_costo, euro)}."]
+
+    # 3. Avanzamento rispetto al preventivo della candidatura, per ruolo
     righe = []
     for r, s, t, o in RUOLI:
         usate = cumulate(N, r=r)
-        righe.append([r, num(o), num(usate), num(o - usate), perc(usate / o), euro((o - usate) * t)])
+        righe.append([r, ore(o), ore(usate), ore(o - usate), perc(usate / o), euro(costo(o - usate, t))])
     tot_prev = sum(o for *_, o in RUOLI)
     tot_usate = cumulate(N)
-    costo_residuo = sum((o - cumulate(N, r=r)) * t for r, _, t, o in RUOLI)
-    righe.append([grassetto("Totale"), grassetto(num(tot_prev)), grassetto(num(tot_usate)),
-                  grassetto(num(tot_prev - tot_usate)), grassetto(perc(tot_usate / tot_prev)),
+    costo_residuo = sum(costo(o - cumulate(N, r=r), t) for r, _, t, o in RUOLI)
+    righe.append([grassetto("Totale"), grassetto(ore(tot_prev)), grassetto(ore(tot_usate)),
+                  grassetto(ore(tot_prev - tot_usate)), grassetto(perc(tot_usate / tot_prev)),
                   grassetto(euro(costo_residuo))])
     parti += ["\\subparagraph{Avanzamento rispetto al preventivo}",
               tabella("|l|r|r|r|r|r|", ["Ruolo", "Ore prev.", "Ore consumate", "Ore residue",
                                         "\\% consumata", "Costo residuo"], righe,
-                      f"Avanzamento per ruolo al termine dello Sprint {N}", f"tab:sprint_{N}_avanzamento")]
+                      f"Avanzamento per ruolo al termine dello Sprint {N}", f"tab:sprint_{N}_avanzamento",
+                      stretta=True)]
 
-    # Tendenza: tempo trascorso contro ore consumate, proiezione lineare
+    # Tendenza: durata trascorsa contro tempo consumato, proiezione lineare
     giorni_tot = (FINE_PROGETTO - INIZIO_PROGETTO).days + 1
     quota_tempo = ((SPRINT[N][1] - INIZIO_PROGETTO).days + 1) / giorni_tot
     proiezione = tot_usate / quota_tempo
     parti += [
         f"Al termine dello Sprint {N} è trascorso il {perc(quota_tempo)} della durata del progetto "
-        f"e sono state consumate {num(tot_usate)} ore, pari al {perc(tot_usate / tot_prev)} del preventivo. "
+        f"e sono state consumate {ore(tot_usate)} ore, pari al {perc(tot_usate / tot_prev)} del preventivo. "
         f"Mantenendo il ritmo attuale, al termine del progetto il gruppo avrebbe svolto circa "
-        f"{num(proiezione)} ore sulle {num(tot_prev)} preventivate"
+        f"{ore(proiezione)} ore sulle {ore(tot_prev)} preventivate"
         + (", con un ritardo da recuperare negli sprint successivi." if proiezione < tot_prev
            else ", con il rischio di superare il preventivo.")]
 
-    # 3. Ore svolte da ciascun membro dall'inizio del progetto e residuo sulle 95
-    righe, col = [], defaultdict(float)
-    for m, nome in MEMBRI.items():
-        riga, tot = [nome], 0
+    # 4. Ore svolte da ciascun membro dall'inizio del progetto e residuo sulle 95
+    righe, col = [], defaultdict(int)
+    for m in MEMBRI:
+        riga, tot = [m], 0
         for r, *_ in RUOLI:
-            h = cumulate(N, m, r)
-            riga.append(num(h) if h else "--"); tot += h; col[r] += h
-        riga += [grassetto(num(tot)), num(ORE_MEMBRO - tot)]; righe.append(riga)
-    righe.append([grassetto("Totale")] + [grassetto(num(col[r])) for r, *_ in RUOLI]
-                 + [grassetto(num(tot_usate)), grassetto(num(ORE_MEMBRO * len(MEMBRI) - tot_usate))])
+            x = cumulate(N, m, r)
+            riga.append(ore(x) if x else "--"); tot += x; col[r] += x
+        riga += [grassetto(ore(tot)), ore(ORE_MEMBRO * 60 - tot)]; righe.append(riga)
+    righe.append([grassetto("Totale")] + [grassetto(ore(col[r])) for r, *_ in RUOLI]
+                 + [grassetto(ore(tot_usate)), grassetto(ore(ORE_MEMBRO * 60 * len(MEMBRI) - tot_usate))])
     parti += ["\\subparagraph{Ore per membro}",
               tabella("|l|r|r|r|r|r|r|r|r|", ["Membro"] + [s for _, s, _, _ in RUOLI] + ["Svolte", "Residue"],
                       righe, f"Ore svolte per membro e ruolo dall'inizio del progetto e ore residue "
                       f"sulle {ORE_MEMBRO} individuali, al termine dello Sprint {N}",
                       f"tab:sprint_{N}_ore_membro", LEGENDA)]
 
-    # 4. Burndown di progetto
+    # 5. Burndown di progetto: dati salvati in minuti, il grafico li divide per 60 per mostrare le ore
     csv = ["sprint,residue,ideale,proiezione"]
     media = tot_usate / N
     for s in range(0, ULTIMO + 1):
         g = 0 if s == 0 else (SPRINT[s][1] - INIZIO_PROGETTO).days + 1
         ideale = tot_prev * (1 - g / giorni_tot)
-        residue = f"{tot_prev - cumulate(s):.2f}" if s <= N else "nan"
-        proj = f"{max(tot_prev - media * s, 0):.2f}" if s >= N else "nan"
-        csv.append(f"{s},{residue},{ideale:.2f},{proj}")
+        residue = f"{tot_prev - cumulate(s)}" if s <= N else "nan"
+        proj = f"{max(tot_prev - media * s, 0):.0f}" if s >= N else "nan"
+        csv.append(f"{s},{residue},{ideale:.0f},{proj}")
     (uscita / f"sprint_{N}_burndown.csv").write_text("\n".join(csv) + "\n", encoding="utf-8")
     f = f"{PERCORSO_CSV}/sprint_{N}_burndown.csv"
     parti += ["\\subparagraph{Burndown}",
@@ -467,22 +580,22 @@ def main():
               "\\begin{axis}[width=0.9\\textwidth, height=6.5cm, xlabel={Sprint}, ylabel={Ore residue},"
               f" xmin=0, xmax={ULTIMO}, ymin=0, xtick={{0,...,{ULTIMO}}}, grid=major, legend pos=north east,"
               " unbounded coords=jump]\n"
-              f"\\addplot[thick, blue, mark=*] table[x=sprint, y=residue, col sep=comma] {{{f}}};\n"
-              f"\\addplot[dashed, gray] table[x=sprint, y=ideale, col sep=comma] {{{f}}};\n"
-              f"\\addplot[dotted, thick, orange] table[x=sprint, y=proiezione, col sep=comma] {{{f}}};\n"
+              f"\\addplot[thick, blue, mark=*] table[x=sprint, y expr=\\thisrow{{residue}}/60, col sep=comma] {{{f}}};\n"
+              f"\\addplot[dashed, gray] table[x=sprint, y expr=\\thisrow{{ideale}}/60, col sep=comma] {{{f}}};\n"
+              f"\\addplot[dotted, thick, orange] table[x=sprint, y expr=\\thisrow{{proiezione}}/60, col sep=comma] {{{f}}};\n"
               "\\legend{Effettivo, Ideale, Proiezione}\n\\end{axis}\n\\end{tikzpicture}\n"
               f"\\captionof{{figure}}{{Ore residue del progetto al termine dello Sprint {N}}}\n"
               f"\\label{{fig:sprint_{N}_burndown}}\n\\end{{center}}"]
 
     (uscita / f"sprint_{N}_consuntivo.tex").write_text("\n\n".join(parti) + "\n", encoding="utf-8")
 
-    print(f"Sprint {N}: {len(attivita)} attività, {num(totale_sprint)} ore nello sprint, "
-          f"{num(tot_usate)} ore dall'inizio del progetto. File scritti in {uscita}")
+    print(f"Sprint {N}: {len(attivita)} attività, {ore(totale_sprint)} ore nello sprint, "
+          f"{ore(tot_usate)} ore dall'inizio del progetto. File scritti in {uscita}")
 
     # ===================== CRUSCOTTO DEL PIANO DI QUALIFICA =====================
     # Metriche di processo e di prodotto al termine dello sprint N, con l'esito
     # rispetto alle soglie di [metriche] (le stesse del Piano di Qualifica), e
-    # andamento sprint per sprint delle metriche non cumulative.
+    # andamento sprint per sprint delle metriche di processo.
     # Ogni metrica di [metriche] ha un "id" che dice allo script come calcolarla:
     # i codici (MPC-n, MPD-n) si possono rinumerare senza toccare il codice.
     METRICHE = conf["metriche"]
@@ -490,60 +603,47 @@ def main():
     uscita_q = Path(a.uscita or conf["uscita"]["cruscotto"])
     uscita_q.mkdir(parents=True, exist_ok=True)
 
-    # Issue pianificate negli sprint, dal Project (anche quelle senza ore svolte)
-    ISSUE = [i for i in leggi_issue(conf) if i["sprint"] <= N]
-    senza_scelta = [i["rif"] for i in ISSUE if not i["rendicontare"]]
-    ISSUE = [i for i in ISSUE if i["rendicontare"] == conf["campi"]["rendicontare_si"]]
-    senza_prev = [i["rif"] for i in ISSUE if not i["prev"]]
-    completata = lambda i, entro: i["chiusa"] is not None and i["chiusa"] <= entro
-    # Righe del registro confrontabili con un preventivo, le sole che contano nel CPI
-    PREVENTIVATE = {i["numero"] for i in ISSUE if i["prev"]}
-    escluse = [r for r in REGISTRO if r["sprint"] <= N and r["issue"] not in PREVENTIVATE]
-    if senza_scelta:
-        avvisi.append(f"Project, issue senza scelta in '{conf['campi']['rendicontare']}', escluse da SPI, "
-                      f"CPI e TCR: {', '.join(senza_scelta)}")
-    if senza_prev:
-        avvisi.append(f"Project, issue senza '{conf['campi']['ore_preventivate']}', escluse da SPI e CPI: "
-                      f"{', '.join(senza_prev)}")
-    if escluse:
-        avvisi.append(f"registro, {num(sum(r['ore'] for r in escluse))} ore senza issue o con issue senza "
-                      f"preventivo, escluse dal CPI: righe {intervalli([r['riga'] for r in escluse])}")
-    PR = leggi_pull_request(conf["project"]["repository"])
+    PR = [p for repository in conf["repository"].values() for p in leggi_pull_request(repository)]
+
+    def chiusa_entro(i, giorno):
+        return i["chiusa"] is not None and i["chiusa"] <= giorno
 
     def misura(s):
         """Valori delle metriche di processo al termine dello sprint s (id -> valore o None)."""
         inizio, fine = SPRINT[s]
         v = {}
-        # SPI e CPI, cumulati dall'inizio del progetto:
-        # PV = ore preventivate delle issue pianificate fino allo sprint s,
-        # EV = ore preventivate di quelle completate entro la fine dello sprint s,
-        # AC = ore svolte fino allo sprint s sulle issue con un preventivo.
-        fino_a_s = [i for i in ISSUE if i["sprint"] <= s]
-        pv = sum(i["prev"] or 0 for i in fino_a_s)
-        ev = sum(i["prev"] or 0 for i in fino_a_s if completata(i, fine))
-        ac = sum(r["ore"] for r in REGISTRO if r["sprint"] <= s and r["issue"] in PREVENTIVATE)
+        # SPI e CPI, cumulati dall'inizio del progetto sulle issue con scadenza entro lo sprint s:
+        # PV = minuti preventivati, EV = minuti preventivati di quelle chiuse entro la fine dello
+        # sprint s, AC = minuti svolti su quelle issue fino allo sprint s, esclusa la verifica.
+        in_scadenza = {rif: i for rif, i in STIMATE.items() if i["sprint"] <= s}
+        pv = sum(i["prev"] for i in in_scadenza.values())
+        ev = sum(i["prev"] for i in in_scadenza.values() if chiusa_entro(i, fine))
+        ac = sum(r["minuti"] for r in CONFRONTABILI if r["sprint"] <= s and r["issue"] in in_scadenza)
         v["spi"] = ev / pv if pv else None
         v["cpi"] = ev / ac if ac else None
         # RSI: requisiti dell'Analisi dei Requisiti invariati nello sprint s
         v["rsi"] = stabilita_requisiti(conf["requisiti"], inizio, fine)
-        # TCR: issue dello sprint s completate entro la sua fine (non cumulativo)
-        dello_sprint = [i for i in ISSUE if i["sprint"] == s]
-        v["tcr"] = (sum(completata(i, fine) for i in dello_sprint) / len(dello_sprint)
+        # TCR: issue dello sprint s chiuse entro la loro scadenza (non cumulativo)
+        dello_sprint = [i for i in ISSUE.values() if i["sprint"] == s]
+        v["tcr"] = (sum(chiusa_entro(i, i["scadenza"]) for i in dello_sprint) / len(dello_sprint)
                     if dello_sprint else None)
         # PRRT e RC: pull request unite in main durante lo sprint s
         pr = [p for p in PR if inizio <= p["unita"].date() <= fine]
         v["prrt"] = (sum((p["unita"] - p["aperta"]).total_seconds() for p in pr) / 86400 / len(pr)
                      if pr else None)
         v["rc"] = sum(p["approvata"] for p in pr) / len(pr) if pr else None
+        v["qmcr"] = conformita(v)
         return v
 
     def conformita(v):
-        """QMCR: metriche misurate (escluso il QMCR stesso) che rispettano la soglia accettabile."""
-        misurate = [k for k, x in v.items() if x is not None and k != "qmcr" and k in CODICE]
+        """QMCR: metriche di processo misurate (escluso il QMCR stesso) che rispettano la soglia
+        accettabile. Quelle di prodotto non contano: il Gulpease è noto solo per l'ultimo sprint."""
+        misurate = [k for k, x in v.items() if x is not None and CODICE.get(k, "").startswith("MPC")]
         return (sum(esito(v[k], METRICHE[CODICE[k]]) in ("O", "A") for k in misurate) / len(misurate)
                 if misurate else None)
 
-    valori = misura(N)
+    storia = {s: misura(s) for s in range(1, N + 1)}
+    valori = dict(storia[N])
 
     # Indice di Gulpease medio dei documenti compilati in output/ (solo per lo sprint N:
     # i PDF sono quelli attuali, non quelli di fine sprint)
@@ -556,7 +656,6 @@ def main():
     # Requisiti soddisfatti e altre metriche non ricavabili dai dati: N.D.
     for m in METRICHE.values():
         valori.setdefault(m["id"], None)
-    valori["qmcr"] = conformita(valori)
 
     def formatta(m, x):
         if x is None:
@@ -588,15 +687,8 @@ def main():
         + ([f"Indice di Gulpease dei singoli documenti: {dettaglio}."] if dettaglio else [])) + "\n",
         encoding="utf-8")
 
-    # Andamento sprint per sprint delle metriche non cumulative ("storico = true" in [metriche]).
-    # Il QMCR degli sprint precedenti considera solo le metriche di processo.
+    # Andamento sprint per sprint delle metriche con "storico = true" in [metriche]
     storiche = [(c, m) for c, m in METRICHE.items() if m.get("storico")]
-    storia = {}
-    for s in range(1, N + 1):
-        v = valori if s == N else misura(s)
-        if s != N:
-            v["qmcr"] = conformita(v)
-        storia[s] = v
     csv = ["sprint," + ",".join(m["id"] for _, m in storiche)]
     for s in range(1, N + 1):
         riga = []
@@ -608,7 +700,7 @@ def main():
 
     f = f"{PERCORSO_CSV_QUALIFICA}/cruscotto_andamento.csv"
     asse = (f"xmin=1, xmax={max(N, 2)}, xtick={{1,...,{max(N, 2)}}}, xlabel={{Sprint}}, grid=major, "
-            "unbounded coords=jump, width=0.9\\textwidth, height=6cm")
+            "unbounded coords=jump, width=0.75\\textwidth, height=6cm")
     colori = ["blue", "red", "teal", "orange", "violet"]
 
     def grafico(elenco, opzioni, didascalia, etichetta, soglie=()):
@@ -629,9 +721,16 @@ def main():
     # una serie vuota sfaserebbe colori e legenda del grafico.
     con_dati = [(c, m) for c, m in storiche
                 if any(storia[s].get(m["id"]) is not None for s in storia)]
+    indici_ev = [(c, m) for c, m in con_dati if not m.get("unita")]
     percentuali = [(c, m) for c, m in con_dati if m.get("unita") == "%"]
     giorni = [(c, m) for c, m in con_dati if m.get("unita") == "giorni"]
     parti_a = [intestazione]
+    if indici_ev:
+        parti_a.append(grafico(indici_ev, "ymin=0, ylabel={Valore}, yticklabel style={/pgf/number format/.cd, "
+                               "use comma, fixed}",
+                               f"Andamento delle metriche di processo cumulative (Sprint 1--{N})",
+                               "fig:cruscotto-cumulative",
+                               [(x, "Soglia accettabile") for x in sorted({m["accettabile"] for _, m in indici_ev})]))
     if percentuali:
         parti_a.append(grafico(percentuali, "ymin=0, ymax=105, ylabel={Valore (\\%)}",
                                f"Andamento delle metriche di processo non cumulative (Sprint 1--{N})",

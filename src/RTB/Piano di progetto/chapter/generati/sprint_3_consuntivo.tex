@@ -5,48 +5,77 @@
 \begin{center}
 	\renewcommand{\arraystretch}{1.3}
 	\small
-	\begin{tabular}{|l|r|r|r|r|r|r|r|}
+	\setlength{\tabcolsep}{3pt}
+	\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
 		\hline
 		\rowcolor[gray]{0.88}
-		\textbf{Membro} & \textbf{Re} & \textbf{Am} & \textbf{An} & \textbf{Pg} & \textbf{Pr} & \textbf{Ve} & \textbf{Totale} \\
+		\textbf{Membro} & \textbf{Re} & \textbf{Am} & \textbf{An} & \textbf{Pg} & \textbf{Pr} & \textbf{Ve} & \textbf{Totale} & \textbf{Costo} \\
 		\hline
-		Michele Tosato & 4,00 & 3,00 & -- & -- & -- & 2,25 & \textbf{9,25} \\ \hline
-		Francesco Cirigliano & 1,75 & 2,00 & -- & -- & -- & 3,50 & \textbf{7,25} \\ \hline
-		Andrea Guerra & 0,33 & -- & -- & -- & -- & 6,50 & \textbf{6,83} \\ \hline
-		Gabriele Maria D'Amico & 5,50 & -- & -- & -- & -- & 4,00 & \textbf{9,50} \\ \hline
-		Davide Menegaldo & -- & -- & -- & -- & -- & 6,17 & \textbf{6,17} \\ \hline
-		Giacomo Lazzarotto & 5,00 & -- & -- & -- & -- & 7,50 & \textbf{12,50} \\ \hline
-		\textbf{Ore} & \textbf{16,58} & \textbf{5,00} & \textbf{0,00} & \textbf{0,00} & \textbf{0,00} & \textbf{29,92} & \textbf{51,50} \\ \hline
-		\textbf{Costo} & 497,40 {\fontfamily{lmr}\selectfont\texteuro} & 100,00 {\fontfamily{lmr}\selectfont\texteuro} & 0,00 {\fontfamily{lmr}\selectfont\texteuro} & 0,00 {\fontfamily{lmr}\selectfont\texteuro} & 0,00 {\fontfamily{lmr}\selectfont\texteuro} & 448,80 {\fontfamily{lmr}\selectfont\texteuro} & \textbf{1.046,20 {\fontfamily{lmr}\selectfont\texteuro}} \\ \hline
+		Michele Tosato & 3,00 & 3,00 & -- & -- & -- & 1,75 & \textbf{7,75} & 176,25~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Francesco Cirigliano & 1,75 & 2,00 & -- & -- & -- & 3,50 & \textbf{7,25} & 145,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Andrea Guerra & 0,33 & -- & -- & -- & -- & 6,50 & \textbf{6,83} & 107,50~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Gabriele Maria D'Amico & 5,50 & -- & -- & -- & -- & 4,00 & \textbf{9,50} & 225,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Davide Menegaldo & -- & -- & -- & -- & -- & 6,17 & \textbf{6,17} & 92,50~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Giacomo Lazzarotto & 4,00 & -- & -- & -- & -- & 7,00 & \textbf{11,00} & 225,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		\textbf{Ore} & \textbf{14,58} & \textbf{5,00} & \textbf{0,00} & \textbf{0,00} & \textbf{0,00} & \textbf{28,92} & \textbf{48,50} &  \\ \hline
+		\textbf{Costo} & 437,50~{\fontfamily{lmr}\selectfont\texteuro} & 100,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 433,75~{\fontfamily{lmr}\selectfont\texteuro} &  & \textbf{971,25~{\fontfamily{lmr}\selectfont\texteuro}} \\ \hline
 	\end{tabular}
 	\\[2pt]{\footnotesize Re = Responsabile, Am = Amministratore, An = Analista, Pg = Progettista, Pr = Programmatore, Ve = Verificatore}
 	\captionof{table}{Ore e costi per membro e ruolo nello Sprint 3}
 	\label{tab:sprint_3_ore}
 \end{center}
 
+\subparagraph{Preventivo e consuntivo per ruolo}
+
+La Tabella~\ref{tab:sprint_3_confronto} confronta le ore stimate per le \textit{issue} pianificate con quelle svolte sulle stesse \textit{issue}. Le stime delle \textit{issue} che ricadono in più sprint sono ripartite in proporzione ai giorni. Uno scostamento positivo indica che sono state svolte più ore del previsto; uno negativo può indicare un risparmio oppure attività non ancora concluse. Il confronto non comprende 8,67 ore dello sprint per cui non è prevista una stima, come quelle di verifica.
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\small
+	\setlength{\tabcolsep}{3pt}
+	\begin{tabular}{|l|r|r|r|r|r|r|}
+		\hline
+		\rowcolor[gray]{0.88}
+		\textbf{Ruolo} & \textbf{Ore prev.} & \textbf{Ore svolte} & \textbf{Scost. ore} & \textbf{Costo prev.} & \textbf{Costo eff.} & \textbf{Scost. costo} \\
+		\hline
+		Responsabile & 13,73 & 14,58 & +0,85 & 412,00~{\fontfamily{lmr}\selectfont\texteuro} & 437,50~{\fontfamily{lmr}\selectfont\texteuro} & +25,50~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Amministratore & 6,83 & 5,00 & $-$1,83 & 136,67~{\fontfamily{lmr}\selectfont\texteuro} & 100,00~{\fontfamily{lmr}\selectfont\texteuro} & $-$36,67~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Analista & 0,00 & 0,00 & 0,00 & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Progettista & 0,00 & 0,00 & 0,00 & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Programmatore & 0,00 & 0,00 & 0,00 & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} & 0,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Verificatore & 20,00 & 20,25 & +0,25 & 300,00~{\fontfamily{lmr}\selectfont\texteuro} & 303,75~{\fontfamily{lmr}\selectfont\texteuro} & +3,75~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		\textbf{Totale} & \textbf{40,57} & \textbf{39,83} & \textbf{$-$0,73} & \textbf{848,67~{\fontfamily{lmr}\selectfont\texteuro}} & \textbf{841,25~{\fontfamily{lmr}\selectfont\texteuro}} & \textbf{$-$7,42~{\fontfamily{lmr}\selectfont\texteuro}} \\ \hline
+	\end{tabular}
+	\captionof{table}{Preventivo e consuntivo per ruolo nello Sprint 3}
+	\label{tab:sprint_3_confronto}
+\end{center}
+
+Dall'inizio del progetto lo scostamento complessivo è di $-$4,50 ore ($-$5,04\%), pari a $-$101,25~{\fontfamily{lmr}\selectfont\texteuro}.
+
 \subparagraph{Avanzamento rispetto al preventivo}
 
 \begin{center}
 	\renewcommand{\arraystretch}{1.3}
 	\small
+	\setlength{\tabcolsep}{3pt}
 	\begin{tabular}{|l|r|r|r|r|r|}
 		\hline
 		\rowcolor[gray]{0.88}
 		\textbf{Ruolo} & \textbf{Ore prev.} & \textbf{Ore consumate} & \textbf{Ore residue} & \textbf{\% consumata} & \textbf{Costo residuo} \\
 		\hline
-		Responsabile & 54,00 & 22,74 & 31,26 & 42,11\% & 937,80 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		Amministratore & 42,00 & 29,83 & 12,17 & 71,02\% & 243,40 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		Analista & 78,00 & 29,00 & 49,00 & 37,18\% & 1.225,00 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		Progettista & 96,00 & 0,00 & 96,00 & 0,00\% & 2.400,00 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		Programmatore & 162,00 & 0,00 & 162,00 & 0,00\% & 2.430,00 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		Verificatore & 138,00 & 44,92 & 93,08 & 32,55\% & 1.396,20 {\fontfamily{lmr}\selectfont\texteuro} \\ \hline
-		\textbf{Totale} & \textbf{570,00} & \textbf{126,49} & \textbf{443,51} & \textbf{22,19\%} & \textbf{8.632,40 {\fontfamily{lmr}\selectfont\texteuro}} \\ \hline
+		Responsabile & 54,00 & 15,25 & 38,75 & 28,24\% & 1.162,50~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Amministratore & 42,00 & 28,83 & 13,17 & 68,65\% & 263,33~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Analista & 78,00 & 20,50 & 57,50 & 26,28\% & 1.437,50~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Progettista & 96,00 & 0,00 & 96,00 & 0,00\% & 2.400,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Programmatore & 162,00 & 0,00 & 162,00 & 0,00\% & 2.430,00~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		Verificatore & 138,00 & 42,42 & 95,58 & 30,74\% & 1.433,75~{\fontfamily{lmr}\selectfont\texteuro} \\ \hline
+		\textbf{Totale} & \textbf{570,00} & \textbf{107,00} & \textbf{463,00} & \textbf{18,77\%} & \textbf{9.127,08~{\fontfamily{lmr}\selectfont\texteuro}} \\ \hline
 	\end{tabular}
 	\captionof{table}{Avanzamento per ruolo al termine dello Sprint 3}
 	\label{tab:sprint_3_avanzamento}
 \end{center}
 
-Al termine dello Sprint 3 è trascorso il 29,41\% della durata del progetto e sono state consumate 126,49 ore, pari al 22,19\% del preventivo. Mantenendo il ritmo attuale, al termine del progetto il gruppo avrebbe svolto circa 430,07 ore sulle 570,00 preventivate, con un ritardo da recuperare negli sprint successivi.
+Al termine dello Sprint 3 è trascorso il 29,41\% della durata del progetto e sono state consumate 107,00 ore, pari al 18,77\% del preventivo. Mantenendo il ritmo attuale, al termine del progetto il gruppo avrebbe svolto circa 363,80 ore sulle 570,00 preventivate, con un ritardo da recuperare negli sprint successivi.
 
 \subparagraph{Ore per membro}
 
@@ -58,13 +87,13 @@ Al termine dello Sprint 3 è trascorso il 29,41\% della durata del progetto e so
 		\rowcolor[gray]{0.88}
 		\textbf{Membro} & \textbf{Re} & \textbf{Am} & \textbf{An} & \textbf{Pg} & \textbf{Pr} & \textbf{Ve} & \textbf{Svolte} & \textbf{Residue} \\
 		\hline
-		Michele Tosato & 4,33 & 3,83 & 26,00 & -- & -- & 3,25 & \textbf{37,41} & 57,59 \\ \hline
-		Francesco Cirigliano & 2,75 & 14,50 & 3,00 & -- & -- & 4,50 & \textbf{24,75} & 70,25 \\ \hline
-		Andrea Guerra & 0,33 & -- & -- & -- & -- & 15,25 & \textbf{15,58} & 79,42 \\ \hline
-		Gabriele Maria D'Amico & 7,50 & 5,50 & -- & -- & -- & 4,00 & \textbf{17,00} & 78,00 \\ \hline
-		Davide Menegaldo & 1,83 & -- & -- & -- & -- & 6,17 & \textbf{8,00} & 87,00 \\ \hline
-		Giacomo Lazzarotto & 6,00 & 6,00 & -- & -- & -- & 11,75 & \textbf{23,75} & 71,25 \\ \hline
-		\textbf{Totale} & \textbf{22,74} & \textbf{29,83} & \textbf{29,00} & \textbf{0,00} & \textbf{0,00} & \textbf{44,92} & \textbf{126,49} & \textbf{443,51} \\ \hline
+		Michele Tosato & 3,00 & 3,83 & 17,50 & -- & -- & 2,75 & \textbf{27,08} & 67,92 \\ \hline
+		Francesco Cirigliano & 1,75 & 13,50 & 3,00 & -- & -- & 4,00 & \textbf{22,25} & 72,75 \\ \hline
+		Andrea Guerra & 0,33 & -- & -- & -- & -- & 14,25 & \textbf{14,58} & 80,42 \\ \hline
+		Gabriele Maria D'Amico & 5,50 & 5,50 & -- & -- & -- & 4,00 & \textbf{15,00} & 80,00 \\ \hline
+		Davide Menegaldo & 0,67 & -- & -- & -- & -- & 6,42 & \textbf{7,08} & 87,92 \\ \hline
+		Giacomo Lazzarotto & 4,00 & 6,00 & -- & -- & -- & 11,00 & \textbf{21,00} & 74,00 \\ \hline
+		\textbf{Totale} & \textbf{15,25} & \textbf{28,83} & \textbf{20,50} & \textbf{0,00} & \textbf{0,00} & \textbf{42,42} & \textbf{107,00} & \textbf{463,00} \\ \hline
 	\end{tabular}
 	\\[2pt]{\footnotesize Re = Responsabile, Am = Amministratore, An = Analista, Pg = Progettista, Pr = Programmatore, Ve = Verificatore}
 	\captionof{table}{Ore svolte per membro e ruolo dall'inizio del progetto e ore residue sulle 95 individuali, al termine dello Sprint 3}
@@ -76,9 +105,9 @@ Al termine dello Sprint 3 è trascorso il 29,41\% della durata del progetto e so
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[width=0.9\textwidth, height=6.5cm, xlabel={Sprint}, ylabel={Ore residue}, xmin=0, xmax=10, ymin=0, xtick={0,...,10}, grid=major, legend pos=north east, unbounded coords=jump]
-\addplot[thick, blue, mark=*] table[x=sprint, y=residue, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
-\addplot[dashed, gray] table[x=sprint, y=ideale, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
-\addplot[dotted, thick, orange] table[x=sprint, y=proiezione, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
+\addplot[thick, blue, mark=*] table[x=sprint, y expr=\thisrow{residue}/60, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
+\addplot[dashed, gray] table[x=sprint, y expr=\thisrow{ideale}/60, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
+\addplot[dotted, thick, orange] table[x=sprint, y expr=\thisrow{proiezione}/60, col sep=comma] {chapter/generati/sprint_3_burndown.csv};
 \legend{Effettivo, Ideale, Proiezione}
 \end{axis}
 \end{tikzpicture}
