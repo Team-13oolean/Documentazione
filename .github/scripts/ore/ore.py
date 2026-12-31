@@ -10,10 +10,12 @@ Da dove arrivano i dati:
     righe non valide sono ignorate e segnalate.
   - Foglio Google, scheda "Pianificazione": una riga per issue, con inizio
     previsto, scadenza e minuti preventivati per ruolo. L'issue appartiene allo
-    sprint in cui cade la sua scadenza.
+    sprint in cui cade la sua scadenza. Se manca l'inizio previsto vale la data
+    di creazione dell'issue; se manca la scadenza vale la fine dello sprint in
+    cui l'issue è stata creata.
   - Foglio Google, scheda "Parametri": date degli sprint.
-  - GitHub: solo la data di chiusura delle issue e le pull request, per i
-    repository indicati in [repository].
+  - GitHub: solo le date di creazione e chiusura delle issue e le pull request,
+    per i repository indicati in [repository].
 Le issue si scrivono #22 (Documentazione) o PoC#22 (PoC), senza distinzione tra
 maiuscole e minuscole.
 
@@ -175,10 +177,37 @@ def leggi_registro(conf, sprint, avvisi):
     return righe
 
 
-def leggi_pianificazione(conf, sprint, avvisi):
+def leggi_issue(conf):
+    """Issue dei repository di [repository] su GitHub: riferimento -> stato e date."""
+    stato = {}
+    for prefisso, repository in conf["repository"].items():
+        r = subprocess.run([trova_gh(), "issue", "list", "--repo", repository, "--state", "all",
+                            "--limit", "1000", "--json", "number,state,stateReason,createdAt,closedAt"],
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode != 0:
+            sys.exit(f"Errore nella lettura delle issue di {repository}:\n{r.stderr}")
+        stato |= {f"{prefisso}{x['number']}": x for x in json.loads(r.stdout)}
+    return stato
+
+
+def completa_date(inizio, scadenza, creata, sprint):
+    """Date di un'issue pianificata, con quelle mancanti (None) ricavate dal giorno di creazione:
+    l'inizio è la creazione, la scadenza la fine dello sprint in cui cade. L'inizio ricavato non
+    supera la scadenza (issue creata a lavoro finito) e, se l'inizio indicato è successivo alla
+    creazione, la scadenza è la fine dello sprint dell'inizio. None dove non si può ricavare."""
+    if scadenza is None:
+        s = sprint_del(max(creata, inizio or creata), sprint)
+        scadenza = sprint[s][1] if s is not None else None
+    if inizio is None:
+        inizio = min(creata, scadenza or creata)
+    return inizio, scadenza
+
+
+def leggi_pianificazione(conf, sprint, stato, avvisi):
     """Issue della scheda Pianificazione ([pianificazione]): riferimento -> date, sprint della
-    scadenza e minuti preventivati per ruolo e in totale. Le righe senza issue o senza date valide
-    sono ignorate e segnalate in avvisi, come le issue senza preventivo (che contano solo nel TCR)."""
+    scadenza e minuti preventivati per ruolo e in totale. Le date mancanti sono ricavate dalla
+    creazione dell'issue su GitHub (stato) e segnalate in avvisi. Le righe senza issue o con date non
+    valide sono ignorate e segnalate, come le issue senza preventivo (che contano solo nel TCR)."""
     pian = conf["pianificazione"]
     colonne = {k: pian[k] for k in ("issue", "inizio", "scadenza")} | {r: r for r in conf["ruoli"]}
     issue = {}
@@ -189,10 +218,22 @@ def leggi_pianificazione(conf, sprint, avvisi):
             avvisi.append(f"{dove}: issue {'già presente' if rif else 'mancante o non riconosciuta'}, ignorata")
             continue
         try:
-            inizio, scadenza = date.fromisoformat(r["inizio"]), date.fromisoformat(r["scadenza"])
+            inizio, scadenza = (date.fromisoformat(r[k]) if r[k] else None for k in ("inizio", "scadenza"))
         except ValueError:
-            avvisi.append(f"{dove}: inizio previsto o scadenza mancanti o non validi, ignorata")
+            avvisi.append(f"{dove}: inizio previsto o scadenza non validi, ignorata")
             continue
+        mancanti = [nome for nome, x in (("inizio previsto", inizio), ("scadenza", scadenza)) if x is None]
+        if mancanti:
+            if rif not in stato:
+                avvisi.append(f"{dove}: {' e '.join(mancanti)} mancanti e issue non trovata su GitHub, ignorata")
+                continue
+            creata = date.fromisoformat(stato[rif]["createdAt"][:10])
+            inizio, scadenza = completa_date(inizio, scadenza, creata, sprint)
+            if scadenza is None:
+                avvisi.append(f"{dove}: scadenza mancante e issue creata fuori dagli sprint ({creata}), ignorata")
+                continue
+            avvisi.append(f"{dove}: manca {' e '.join(mancanti)}, issue considerata "
+                          f"dal {inizio} al {scadenza} (creata il {creata})")
         s = sprint_del(scadenza, sprint)
         if s is None or inizio > scadenza:
             avvisi.append(f"{dove}: " + ("la scadenza non cade in nessuno sprint" if s is None
@@ -213,17 +254,9 @@ def leggi_pianificazione(conf, sprint, avvisi):
     return issue
 
 
-def aggiungi_chiusure(issue, conf, avvisi):
-    """Legge da GitHub la data di chiusura delle issue pianificate ("chiusa", None se ancora
+def aggiungi_chiusure(issue, stato, avvisi):
+    """Aggiunge alle issue pianificate la data di chiusura su GitHub ("chiusa", None se ancora
     aperte) e toglie dalla pianificazione quelle annullate ("not planned") o duplicate."""
-    stato = {}
-    for prefisso, repository in conf["repository"].items():
-        r = subprocess.run([trova_gh(), "issue", "list", "--repo", repository, "--state", "all",
-                            "--limit", "1000", "--json", "number,state,stateReason,closedAt"],
-                           capture_output=True, text=True, encoding="utf-8")
-        if r.returncode != 0:
-            sys.exit(f"Errore nella lettura delle issue di {repository}:\n{r.stderr}")
-        stato |= {f"{prefisso}{x['number']}": x for x in json.loads(r.stdout)}
     for rif in list(issue):
         x = stato.get(rif)
         if x is None:
@@ -437,8 +470,9 @@ def main():
     attivita = [r for r in REGISTRO if r["sprint"] == N]
 
     # --- Issue pianificate e righe del registro confrontabili con il loro preventivo
-    ISSUE = leggi_pianificazione(conf, SPRINT, avvisi)
-    aggiungi_chiusure(ISSUE, conf, avvisi)
+    STATO = leggi_issue(conf)
+    ISSUE = leggi_pianificazione(conf, SPRINT, STATO, avvisi)
+    aggiungi_chiusure(ISSUE, STATO, avvisi)
     STIMATE = {rif: i for rif, i in ISSUE.items() if i["prev"]}
     CONFRONTABILI = [r for r in REGISTRO if r["issue"] in STIMATE and not r["verifica"]]
     senza_stima = [r for r in REGISTRO if r["sprint"] <= N and r["issue"] not in STIMATE

@@ -36,8 +36,9 @@ issue = "Issue"                # #22 o PoC#22, vuoto se l'attività non ne ha un
 [pianificazione]
 scheda = 1898312532
 issue = "Issue"                # #22 o PoC#22
-inizio = "Inizio previsto"     # AAAA-MM-GG
-scadenza = "Scadenza"          # AAAA-MM-GG: determina lo sprint
+inizio = "Inizio previsto"     # AAAA-MM-GG; se manca: creazione dell'issue
+scadenza = "Scadenza"          # AAAA-MM-GG: determina lo sprint; se manca: fine
+                               # dello sprint in cui l'issue è stata creata
 
 # Scheda "Parametri": le date degli sprint
 [calendario]
