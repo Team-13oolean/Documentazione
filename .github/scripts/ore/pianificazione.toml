@@ -31,14 +31,11 @@ minuti = "Minuti"              # numero intero
 descrizione = "Descrizione"    # inizia con "Verifica:" per le ore di verifica
 issue = "Issue"                # #22 o PoC#22, vuoto se l'attività non ne ha una
 
-# Scheda "Pianificazione": le issue con date e minuti preventivati. I minuti
+# Scheda "Pianificazione": le issue con i minuti preventivati. I minuti
 # (numeri interi) sono nelle colonne con il nome dei ruoli, come in [ruoli].
 [pianificazione]
 scheda = 1898312532
 issue = "Issue"                # #22 o PoC#22
-inizio = "Inizio previsto"     # AAAA-MM-GG; se manca: creazione dell'issue
-scadenza = "Scadenza"          # AAAA-MM-GG: determina lo sprint; se manca: fine
-                               # dello sprint in cui l'issue è stata creata
 
 # Scheda "Parametri": le date degli sprint
 [calendario]
@@ -47,7 +44,15 @@ sprint = "Sprint"              # numero dello sprint
 inizio = "Inizio"              # AAAA-MM-GG
 fine = "Fine"
 
-# Repository da cui leggere la chiusura delle issue e le pull request:
+# Campi delle issue su GitHub (quelli dell'issue, non del Project). Se mancano le
+# date valgono inizio e fine dello sprint scritto nell'issue; se manca anche lo
+# sprint, quelli dello sprint in cui l'issue è stata creata.
+[issue]
+inizio = "Start date"
+scadenza = "Target date"       # determina lo sprint
+sprint = "Sprint"              # conta solo il numero: Sprint4 o Sprint 4
+
+# Repository da cui leggere le issue e le pull request:
 # prefisso usato nel foglio per le loro issue = nome su GitHub
 [repository]
 "#" = "Team-13oolean/Documentazione"

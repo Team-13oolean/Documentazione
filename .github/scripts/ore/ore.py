@@ -8,14 +8,18 @@ Da dove arrivano i dati:
     un ruolo, con i minuti svolti. Appartiene allo sprint in cui cade la sua
     data. Tutte le righe contano nei consuntivi, anche quelle senza issue; le
     righe non valide sono ignorate e segnalate.
-  - Foglio Google, scheda "Pianificazione": una riga per issue, con inizio
-    previsto, scadenza e minuti preventivati per ruolo. L'issue appartiene allo
-    sprint in cui cade la sua scadenza. Se manca l'inizio previsto vale la data
-    di creazione dell'issue; se manca la scadenza vale la fine dello sprint in
-    cui l'issue è stata creata.
+  - Foglio Google, scheda "Pianificazione": una riga per issue, con i minuti
+    preventivati per ruolo.
   - Foglio Google, scheda "Parametri": date degli sprint.
-  - GitHub: solo le date di creazione e chiusura delle issue e le pull request,
-    per i repository indicati in [repository].
+  - GitHub, per i repository indicati in [repository]: date e sprint delle issue
+    (campi indicati in [issue], non quelli del Project) e pull request.
+    Inizio e scadenza di un'issue sono, in ordine di priorità:
+      1. le date scritte nell'issue;
+      2. l'inizio e la fine dello sprint scritto nell'issue;
+      3. l'inizio e la fine dello sprint in cui l'issue è stata creata.
+    L'issue appartiene allo sprint in cui cade la sua scadenza. I campi sono
+    visibili solo ai membri dell'organizzazione, quindi gh deve usare l'account
+    di un membro.
 Le issue si scrivono #22 (Documentazione) o PoC#22 (PoC), senza distinzione tra
 maiuscole e minuscole.
 
@@ -178,38 +182,66 @@ def leggi_registro(conf, sprint, avvisi):
 
 
 def leggi_issue(conf):
-    """Issue dei repository di [repository] su GitHub: riferimento -> stato e date."""
+    """Issue dei repository di [repository] su GitHub: riferimento -> stato, date di creazione e
+    chiusura e valori dei campi ("campi": nome -> valore)."""
+    query = """query($owner: String!, $name: String!, $endCursor: String) {
+      repository(owner: $owner, name: $name) { issues(first: 100, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { number state stateReason createdAt closedAt issueFieldValues(first: 25) { nodes {
+          ... on IssueFieldDateValue { value field { ... on IssueFieldDate { name } } }
+          ... on IssueFieldSingleSelectValue { value field { ... on IssueFieldSingleSelect { name } } }
+        } } } } } }"""
     stato = {}
     for prefisso, repository in conf["repository"].items():
-        r = subprocess.run([trova_gh(), "issue", "list", "--repo", repository, "--state", "all",
-                            "--limit", "1000", "--json", "number,state,stateReason,createdAt,closedAt"],
+        owner, nome = repository.split("/")
+        r = subprocess.run([trova_gh(), "api", "graphql", "--paginate", "-f", f"query={query}",
+                            "-f", f"owner={owner}", "-f", f"name={nome}",
+                            "--jq", ".data.repository.issues.nodes[]"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0:
             sys.exit(f"Errore nella lettura delle issue di {repository}:\n{r.stderr}")
-        stato |= {f"{prefisso}{x['number']}": x for x in json.loads(r.stdout)}
+        for x in map(json.loads, r.stdout.splitlines()):
+            x["campi"] = {v["field"]["name"]: v["value"]
+                          for v in x.pop("issueFieldValues")["nodes"] if v.get("field")}
+            stato[f"{prefisso}{x['number']}"] = x
+    # Senza i campi tutte le date verrebbero ricavate dalla creazione, con indici sbagliati
+    if not any(x["campi"].get(campo) for x in stato.values() for campo in conf["issue"].values()):
+        sys.exit("Nessuna issue ha date o sprint: i campi sono visibili solo ai membri "
+                 "dell'organizzazione, controllare l'account con gh auth status.")
     return stato
 
 
-def completa_date(inizio, scadenza, creata, sprint):
-    """Date di un'issue pianificata, con quelle mancanti (None) ricavate dal giorno di creazione:
-    l'inizio è la creazione, la scadenza la fine dello sprint in cui cade. L'inizio ricavato non
-    supera la scadenza (issue creata a lavoro finito) e, se l'inizio indicato è successivo alla
-    creazione, la scadenza è la fine dello sprint dell'inizio. None dove non si può ricavare."""
-    if scadenza is None:
-        s = sprint_del(max(creata, inizio or creata), sprint)
-        scadenza = sprint[s][1] if s is not None else None
-    if inizio is None:
-        inizio = min(creata, scadenza or creata)
-    return inizio, scadenza
+def date_issue(x, conf, sprint):
+    """Inizio e scadenza di un'issue di leggi_issue e True se sono serviti i dati di creazione.
+    Le date mancanti sono quelle dello sprint scritto nell'issue o, se manca, dello sprint in cui è
+    stata creata. Se così l'inizio supera la scadenza, vale lo sprint della data presente.
+    Le date che non si possono ricavare sono None."""
+    inizio, scadenza = (date.fromisoformat(v) if (v := x["campi"].get(conf["issue"][k])) else None
+                        for k in ("inizio", "scadenza"))
+    if inizio and scadenza:
+        return inizio, scadenza, False
+    numero = re.search(r"[0-9]+", x["campi"].get(conf["issue"]["sprint"]) or "")
+    s = int(numero[0]) if numero else None
+    da_creazione = s not in sprint
+    if da_creazione:
+        s = sprint_del(date.fromisoformat(x["createdAt"][:10]), sprint)
+    presente = inizio or scadenza
+    if presente and (s is None or (inizio and inizio > sprint[s][1])
+                     or (scadenza and scadenza < sprint[s][0])):
+        s = sprint_del(presente, sprint)
+    if s is None:
+        return inizio, scadenza, da_creazione
+    return inizio or sprint[s][0], scadenza or sprint[s][1], da_creazione
 
 
 def leggi_pianificazione(conf, sprint, stato, avvisi):
-    """Issue della scheda Pianificazione ([pianificazione]): riferimento -> date, sprint della
-    scadenza e minuti preventivati per ruolo e in totale. Le date mancanti sono ricavate dalla
-    creazione dell'issue su GitHub (stato) e segnalate in avvisi. Le righe senza issue o con date non
-    valide sono ignorate e segnalate, come le issue senza preventivo (che contano solo nel TCR)."""
+    """Issue della scheda Pianificazione ([pianificazione]): riferimento -> date (lette da GitHub,
+    stato), sprint della scadenza e minuti preventivati per ruolo e in totale. Le righe senza issue o
+    con un'issue di cui non si ricavano le date sono ignorate e segnalate in avvisi. Sono segnalate
+    anche le issue con le date ricavate dalla creazione e quelle senza preventivo (che contano solo
+    nel TCR)."""
     pian = conf["pianificazione"]
-    colonne = {k: pian[k] for k in ("issue", "inizio", "scadenza")} | {r: r for r in conf["ruoli"]}
+    colonne = {"issue": pian["issue"]} | {r: r for r in conf["ruoli"]}
     issue = {}
     for n, r in leggi_scheda(conf["registro"]["foglio"], pian["scheda"], colonne):
         dove = f"pianificazione, riga {n} ({r['issue'] or 'senza issue'})"
@@ -217,28 +249,20 @@ def leggi_pianificazione(conf, sprint, stato, avvisi):
         if rif is None or rif in issue:
             avvisi.append(f"{dove}: issue {'già presente' if rif else 'mancante o non riconosciuta'}, ignorata")
             continue
-        try:
-            inizio, scadenza = (date.fromisoformat(r[k]) if r[k] else None for k in ("inizio", "scadenza"))
-        except ValueError:
-            avvisi.append(f"{dove}: inizio previsto o scadenza non validi, ignorata")
+        if rif not in stato:
+            avvisi.append(f"{dove}: issue non trovata su GitHub, ignorata")
             continue
-        mancanti = [nome for nome, x in (("inizio previsto", inizio), ("scadenza", scadenza)) if x is None]
-        if mancanti:
-            if rif not in stato:
-                avvisi.append(f"{dove}: {' e '.join(mancanti)} mancanti e issue non trovata su GitHub, ignorata")
-                continue
-            creata = date.fromisoformat(stato[rif]["createdAt"][:10])
-            inizio, scadenza = completa_date(inizio, scadenza, creata, sprint)
-            if scadenza is None:
-                avvisi.append(f"{dove}: scadenza mancante e issue creata fuori dagli sprint ({creata}), ignorata")
-                continue
-            avvisi.append(f"{dove}: manca {' e '.join(mancanti)}, issue considerata "
-                          f"dal {inizio} al {scadenza} (creata il {creata})")
-        s = sprint_del(scadenza, sprint)
-        if s is None or inizio > scadenza:
-            avvisi.append(f"{dove}: " + ("la scadenza non cade in nessuno sprint" if s is None
-                                         else "l'inizio previsto è dopo la scadenza") + ", ignorata")
+        inizio, scadenza, da_creazione = date_issue(stato[rif], conf, sprint)
+        s = sprint_del(scadenza, sprint) if scadenza else None
+        if s is None or inizio is None or inizio > scadenza:
+            avvisi.append(f"{dove}: " + ("date e sprint mancanti e issue creata fuori dagli sprint"
+                                         if scadenza is None or inizio is None
+                                         else "la scadenza non cade in nessuno sprint" if s is None
+                                         else "l'inizio è dopo la scadenza") + ", ignorata")
             continue
+        if da_creazione:
+            avvisi.append(f"{dove}: date e sprint da compilare nell'issue, considerata dal {inizio} al "
+                          f"{scadenza} in base alla creazione ({stato[rif]['createdAt'][:10]})")
         minuti = {}
         for ruolo in conf["ruoli"]:
             valore = r[ruolo]
@@ -258,15 +282,13 @@ def aggiungi_chiusure(issue, stato, avvisi):
     """Aggiunge alle issue pianificate la data di chiusura su GitHub ("chiusa", None se ancora
     aperte) e toglie dalla pianificazione quelle annullate ("not planned") o duplicate."""
     for rif in list(issue):
-        x = stato.get(rif)
-        if x is None:
-            avvisi.append(f"pianificazione, {rif}: issue non trovata su GitHub, considerata aperta")
-        elif x["stateReason"] in ("NOT_PLANNED", "DUPLICATE"):
+        x = stato[rif]
+        if x["stateReason"] in ("NOT_PLANNED", "DUPLICATE"):
             avvisi.append(f"pianificazione, {rif}: issue annullata o duplicata su GitHub, ignorata")
             del issue[rif]
             continue
         issue[rif]["chiusa"] = (date.fromisoformat(x["closedAt"][:10])
-                                if x and x["state"] == "CLOSED" else None)
+                                if x["state"] == "CLOSED" else None)
 
 
 def leggi_pull_request(repository):
