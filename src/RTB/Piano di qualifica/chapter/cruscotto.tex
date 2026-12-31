@@ -55,36 +55,59 @@ Le metriche per le quali non sono previste soglie quantitative vengono
 monitorate riportandone il valore rilevato, senza assegnare una classificazione
 non pertinente.
 
-\subsection{Andamento delle metriche}
+\subsection{Andamento delle metriche}\label{sec:andamento-metriche}
 
 Le metriche MPC-1 e MPC-2 sono cumulative: il valore dell'ultimo sprint riassume
-l'andamento dall'inizio del progetto. Le altre metriche di processo sono invece
-calcolate sul singolo sprint, per cui il loro andamento è riportato sprint per
-sprint nelle Figure~\ref{fig:cruscotto-andamento} e~\ref{fig:cruscotto-prrt}.
+la situazione dall'inizio del progetto, mentre la
+Figura~\ref{fig:cruscotto-cumulative} mostra se il gruppo sta recuperando o
+accumulando ritardo. Le altre metriche di processo sono invece calcolate sul
+singolo sprint e il loro andamento è riportato nelle
+Figure~\ref{fig:cruscotto-andamento} e~\ref{fig:cruscotto-prrt}.
+
+Le ore preventivate e le scadenze provengono dalla pianificazione delle
+\textit{issue}, le ore svolte dal registro delle ore e le date di completamento
+dalla chiusura delle \textit{issue} su GitHub. Una parte delle stime degli
+sprint 4 e 5 è stata inserita quando le attività erano già iniziate o concluse:
+i valori di MPC-1 e MPC-2 dello Sprint 4 vanno quindi letti con cautela.
 
 % Grafici generati dallo script delle ore (.github/scripts/ore/ore.py)
 \IfFileExists{chapter/generati/cruscotto_andamento.tex}{\input{chapter/generati/cruscotto_andamento}}{}
 
+Lo \textit{Schedule Performance Index} (MPC-1) e il \textit{Cost Performance Index}
+(MPC-2) sono molto bassi negli sprint 1 e 2 e risalgono dallo Sprint 3, fino a
+0,85 e 1,01 nello Sprint 4. Parte del ritardo iniziale è soltanto apparente:
+alcune \textit{issue} sono state create o chiuse su GitHub quando il lavoro era
+già concluso, per cui il loro valore viene conteggiato solo dallo sprint in cui
+risultano chiuse.
+
 Il \textit{Task Completion Rate} (MPC-4) resta inferiore alla soglia in tutti gli
-sprint e cala dal 50\% dello Sprint 1 al 28\% dello Sprint 3. Oltre al ritardo
-effettivo di alcune attività, incide la chiusura tardiva delle \textit{issue}:
-molte attività concluse sono state chiuse solo nello Sprint 3.
+sprint: scende dal 44\% dello Sprint 1 all'11\% dello Sprint 3 e risale al 38\%
+nello Sprint 4. Negli sprint 1 e 2 incide soprattutto la chiusura tardiva delle
+\textit{issue}: molte attività concluse sono state chiuse solo nello Sprint 3 o
+nello Sprint 4. Nello Sprint 3 il ritardo è invece in buona parte effettivo,
+perché la verifica del \textit{Piano di Qualifica} si è conclusa nello sprint
+successivo.
 
 La \textit{Review Coverage} (MPC-6) è dell'80\% nello Sprint 1, a causa di due
 \textit{Pull Request} di configurazione unite senza approvazione. Dallo Sprint 2,
 con l'introduzione delle regole di approvazione obbligatoria, tutte le
 \textit{Pull Request} sono state verificate da un membro diverso dall'autore.
 
-Il \textit{PR Resolution Time} (MPC-5) rientra nella soglia accettabile in tutti
-gli sprint, con il valore ottimale raggiunto nello Sprint 2.
+Il \textit{PR Resolution Time} (MPC-5) rientra nella soglia accettabile nei primi
+tre sprint, con il valore ottimale raggiunto nello Sprint 2, e la supera di poco
+nello Sprint 4 (3,15 giorni). Pesano alcune \textit{Pull Request} di documentazione
+aperte nello Sprint 3 e integrate solo in quello successivo, due delle quali sono
+rimaste aperte per 7 e 11 giorni.
 
 Il \textit{Requirements Stability Index} (MPC-3) non è disponibile negli sprint
 1--3, perché l'\textit{Analisi dei Requisiti} è stata integrata nel ramo
 principale solo nello Sprint 3 e manca quindi una versione con cui confrontarla.
+Nello Sprint 4 è pari al 100\%: le correzioni apportate al documento non hanno
+modificato i requisiti individuati.
 
-Il \textit{Quality Metrics Compliance Rate} (MPC-7) cresce dal 20\% al 50\%, ma
-resta inferiore alla soglia: le metriche ancora fuori soglia sono quelle legate
-all'avanzamento delle attività (MPC-1, MPC-2 e MPC-4).
+Il \textit{Quality Metrics Compliance Rate} (MPC-7) cresce dal 20\% dello Sprint 1
+al 50\% dello Sprint 4, ma resta inferiore alla soglia: le metriche ancora fuori
+soglia sono MPC-1, MPC-4 e MPC-5.
 
 \subsection{Andamento delle ore}
 
@@ -128,17 +151,18 @@ permette di individuare tempestivamente eventuali scostamenti rispetto agli
 obiettivi prefissati e di valutare l'andamento delle attività nel corso delle
 sprint.
 
-Dai valori rilevati negli sprint 1--3 emergono le seguenti considerazioni:
+Dai valori rilevati negli sprint 1--4 emergono le seguenti considerazioni:
 
 \begin{itemize}
-    \item \textbf{Schedule Performance Index e Cost Performance Index:} i valori
-    cumulati al termine dello Sprint 3 (0,67 e 0,76) sono inferiori alla soglia.
-    Le attività completate valgono meno di quelle pianificate e il loro valore
-    stimato è inferiore alle ore effettivamente consumate. Negli sprint 1 e 2 i
-    due indici risultano ancora più bassi, perché la maggior parte delle
-    \textit{issue} è stata chiusa solo nello Sprint 3;
+    \item \textbf{Schedule Performance Index:} il valore cumulato al termine dello
+    Sprint 4 (0,85) è di poco inferiore alla soglia di 0,90. Il gruppo ha
+    recuperato gran parte del ritardo iniziale, ma alcune attività previste entro
+    lo sprint non sono ancora state completate;
+    \item \textbf{Cost Performance Index:} il valore cumulato al termine dello
+    Sprint 4 (1,01) è ottimale. Le ore impiegate sono in linea con quelle stimate
+    per le attività completate;
     \item \textbf{Metriche non cumulative:} l'andamento sprint per sprint è
-    commentato nella sezione precedente;
+    commentato nella Sezione~\ref{sec:andamento-metriche};
     \item \textbf{Andamento delle ore:} le ore consumate sono inferiori a quelle
     previste dall'andamento ideale, come mostrato dal consuntivo riportato nel
     \textit{Piano di Progetto}.
@@ -153,7 +177,9 @@ Sezione~\ref{sec:miglioramento}.
 % =====================================================================
 % A OGNI FINE SPRINT
 %
-% - rigenerare le tabelle con lo script delle ore, dalla radice del
+% - controllare che nel foglio delle ore siano compilati il registro e la
+%   scheda Pianificazione e che le issue abbiano le date o lo sprint;
+% - rigenerare tabelle e grafici con lo script delle ore, dalla radice del
 %   repository: python .github/scripts/ore/ore.py N (N = sprint concluso);
 % - aggiornare le considerazioni con i nuovi valori.
 %
