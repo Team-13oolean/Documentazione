@@ -38,8 +38,6 @@ corrispondenti livelli di test, eseguiti risalendo dal codice al prodotto comple
 
 I test di sistema e di accettazione sono descritti nelle apposite sottosezioni di
 questa sezione.
-Test di unità e di integrazione saranno definiti dopo la realizzazione del \emph{PoC}, insieme
-alla Specifica Tecnica.
 
 \subsection{Analisi statica e dinamica}
 
@@ -48,19 +46,19 @@ La verifica si compone di due tipi di analisi complementari.
 \paragraph{Analisi statica.}
 Controlla gli artefatti senza eseguirli e si divide in due attività distinte.
 \begin{itemize}
+  \item \textbf{Controlli automatici}: eseguiti dalla pipeline di CI a ogni Pull Request,
+        senza intervento umano. Verificano le regole che si possono automatizzare, tra cui
+        stile e formattazione, la compilazione e i possibili errori individuabili senza
+        eseguire il codice o il documento. Il loro superamento è condizione necessaria, ma
+        non sostitutiva, della revisione manuale.
+        % TODO: elencare le automazioni effettivamente attive per la documentazione
+        % (es. compilazione e marcatura del glossario) e, dopo il PoC, per il codice:
+        % strumenti scelti, aspetti verificati e soglie che bloccano il merge.
   \item \textbf{Revisione manuale}: svolta dal verificatore durante la revisione della
-        Pull Request, su documentazione e codice. Per i documenti controlla coerenza di
-        stile, correttezza formale e coerenza dei contenuti, come previsto dalle Norme di
-        Progetto; per il codice controlla la correttezza della logica, la leggibilità e la
+        Pull Request, limitata a ciò che non si può automatizzare. Per i documenti
+        controlla correttezza e coerenza dei contenuti e rispetto delle Norme di Progetto;
+        per il codice controlla la correttezza della logica, le scelte di progetto e la
         pertinenza delle modifiche rispetto alla issue.
-  \item \textbf{Analisi statica automatica del codice}: eseguita dalla pipeline di CI a ogni
-        Pull Request, senza intervento umano. Segnala le violazioni delle regole di stile e
-        formattazione, i possibili errori e gli altri problemi individuabili senza eseguire
-        il codice. Il superamento di questi controlli è condizione necessaria, ma non
-        sostitutiva, della revisione manuale.
-        % TODO (dopo il PoC): indicare gli strumenti scelti e, per ciascuno, quali aspetti
-        % del codice verifica (es. stile e formattazione, complessità, duplicazioni,
-        % vulnerabilità delle dipendenze), insieme alle soglie che bloccano il merge.
 \end{itemize}
 
 \paragraph{Analisi dinamica.}
@@ -87,20 +85,144 @@ Ogni test riportato nelle tabelle di questo documento ha uno stato, indicato con
 \end{itemize}
 
 \subsection{Test di unità}
-% TODO: da completare dopo il PoC (tabella TU-n). Verranno definiti:
-% - l'elenco delle unità da testare, organizzato per componente architetturale della
-%   Specifica Tecnica;
-% - per ogni test: codice TU-n, descrizione, unità verificata e stato;
-% - le dipendenze da sostituire con mock o stub;
-% - la soglia di copertura del codice richiesta.
 
+I test di unità verificano il comportamento di ciascun modulo del PoC isolato dalle sue
+dipendenze, sostituite da mock o stub. Il PoC realizza il flusso che porta un ordine
+ricevuto via e-mail (PDF, anche scansionato) o come file audio fino a un ordine sul
+portale B2B simulato, attraverso i moduli di acquisizione, estrazione, interpretazione,
+validazione e integrazione, un nucleo comune e un modulo di monitoraggio. Trascrizione
+audio, OCR e segnalazione delle richieste che richiedono una revisione umana rientrano
+nel perimetro del PoC, mentre identificazione del mittente, gestione dei tenant e
+anonimizzazione dei dati ne sono escluse e non sono coperte da questi test.
+Gli stati delle richieste sono indicati con i nomi usati nel codice del nucleo comune.
+% TODO: aggiornare l'elenco quando la Specifica Tecnica definirà le unità reali
+% (classi e componenti) e se cambia il perimetro del PoC concordato con il responsabile.
+Ogni test è identificato dal codice \textbf{TU-n}; tra parentesi sono indicati i requisiti
+dell'Analisi dei Requisiti coperti.
+
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.10\textwidth}
+                  |p{0.52\textwidth}
+                  |>{\centering\arraybackslash}p{0.17\textwidth}
+                  |>{\centering\arraybackslash}p{0.08\textwidth}|}
+  \caption{Test di unità del PoC}
+  \label{tab:tu-poc}\\
+  \hline
+  \rowcolor[gray]{0.88}
+  \textbf{Codice} &
+  \centering\arraybackslash\textbf{Descrizione} &
+  \centering\arraybackslash\textbf{Modulo} &
+  \centering\arraybackslash\textbf{Stato} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor[gray]{0.88}
+  \textbf{Codice} &
+  \centering\arraybackslash\textbf{Descrizione} &
+  \centering\arraybackslash\textbf{Modulo} &
+  \centering\arraybackslash\textbf{Stato} \\
+  \hline
+  \endhead
+  TU-1 & Verifica che il salvataggio del risultato di un modulo lo associ alla richiesta corretta e ne aggiorni lo stato. & Nucleo comune & NI \\ \hline
+  TU-2 & Verifica che siano accettate solo le transizioni di stato previste e che ogni altra sia rifiutata: \texttt{RECEIVED} $\rightarrow$ \texttt{EXTRACTED} $\rightarrow$ \texttt{INTERPRETED} $\rightarrow$ \texttt{VALIDATED} $\rightarrow$ \texttt{FORWARDED}; da \texttt{RECEIVED}, \texttt{EXTRACTED} e \texttt{INTERPRETED} verso \texttt{FAILED} (stato finale); da \texttt{INTERPRETED} verso \texttt{NEEDS\_REVIEW}; da \texttt{VALIDATED} verso \texttt{FORWARDING\_FAILED}; da \texttt{FORWARDING\_FAILED} verso \texttt{VALIDATED} (nuovo tentativo di inoltro) e da lì verso \texttt{FORWARDED}. & Nucleo comune & NI \\ \hline
+  TU-3 & Verifica che la registrazione della richiesta e i passaggi a \texttt{EXTRACTED}, \texttt{INTERPRETED} e \texttt{VALIDATED} pubblichino ciascuno un evento con l'identificativo della richiesta, e che gli altri passaggi (\texttt{FAILED}, \texttt{NEEDS\_REVIEW}, \texttt{FORWARDED}, \texttt{FORWARDING\_FAILED}) non ne pubblichino. & Nucleo comune & NI \\ \hline
+  TU-4 & Verifica che il passaggio a \texttt{FAILED} registri il motivo nei log. (R56-F-O, R60-F-O) & Nucleo comune & NI \\ \hline
+  TU-5 & Verifica che lo scheduler individui le richieste rimaste a metà e ripubblichi l'evento del modulo successivo. (R2-P-O) & Nucleo comune & NI \\ \hline
+  TU-6 & Verifica che lo scheduler ignori le richieste in stato finale (\texttt{FORWARDED}, \texttt{FAILED}) e quelle in \texttt{NEEDS\_REVIEW}, che aspettano una persona e non devono essere riprese automaticamente. & Nucleo comune & NI \\ \hline
+  TU-7 & Verifica che, dopo il numero massimo di tentativi configurato, una richiesta non elaborabile passi a \texttt{FAILED}. (R32-F-O, R36-F-O, R58-F-O) & Nucleo comune & NI \\ \hline
+  TU-8 & Verifica che un'e-mail con allegato PDF generi una richiesta in stato \texttt{RECEIVED} con mittente, oggetto, testo e allegato. (R1-F-O, R2-F-O) & Acquisizione & NI \\ \hline
+  TU-9 & Verifica che un'e-mail già acquisita (stesso identificativo di messaggio) sia scartata come duplicata e registrata nei log. (R14-F-O) & Acquisizione & NI \\ \hline
+  TU-10 & Verifica che un'e-mail con allegato non supportato o non leggibile produca una richiesta \texttt{FAILED} con anomalia nei log. (R3-F-O) & Acquisizione & NI \\ \hline
+  TU-11 & Verifica che un errore di accesso alla casella sia registrato nei log e che il monitoraggio riprenda al ciclo successivo senza perdere le richieste già acquisite. (R7-F-O) & Acquisizione & NI \\ \hline
+  TU-12 & Verifica che il testo sia estratto da un PDF con testo selezionabile e che la richiesta passi a \texttt{EXTRACTED}. (R25-F-O) & Estrazione & NI \\ \hline
+  TU-13 & Verifica che un PDF corrotto o protetto produca una richiesta \texttt{FAILED} con motivo nei log. (R26-F-O) & Estrazione & NI \\ \hline
+  TU-14 & Verifica che da un PDF scansionato il testo sia estratto tramite OCR e la richiesta passi a \texttt{EXTRACTED}. (R25-F-O) & Estrazione & NI \\ \hline
+  TU-15 & Verifica che, con una risposta simulata valida dell'LLM, codici articolo, quantità e cliente siano interpretati e la richiesta passi a \texttt{INTERPRETED}. (R31-F-O, R35-F-O) & Interpretazione & NI \\ \hline
+  TU-16 & Verifica che una risposta dell'LLM non interpretabile (formato errato) sia gestita come errore, ritentata e poi portata a \texttt{FAILED}. (R36-F-O) & Interpretazione & NI \\ \hline
+  TU-17 & Verifica che una richiesta con intenzione non determinabile o non supportata produca una richiesta \texttt{FAILED} registrata nei log. (R33-F-O) & Interpretazione & NI \\ \hline
+  TU-18 & Verifica che un errore o un timeout del servizio LLM sia registrato nei log e l'elaborazione sia riprogrammata. (R32-F-O) & Interpretazione & NI \\ \hline
+  TU-19 & Verifica che endpoint e nome del modello LLM siano letti dalla configurazione e sostituibili senza modificare la logica del modulo. (R6-Q-O) & Interpretazione & NI \\ \hline
+  TU-20 & Verifica che un payload JSON conforme allo schema porti la richiesta a \texttt{VALIDATED}. (R37-F-O) & Validazione & NI \\ \hline
+  TU-21 & Verifica che un payload non conforme allo schema produca una richiesta \texttt{FAILED} e che i campi non conformi siano registrati nei log. (R39-F-O) & Validazione & NI \\ \hline
+  TU-22 & Verifica che la mancanza di dati obbligatori (codice articolo, quantità, cliente) sia rilevata e la richiesta non sia inoltrata. (R40-F-O, R56-F-O) & Validazione & NI \\ \hline
+  TU-23 & Verifica che un ordine \texttt{VALIDATED} generi la chiamata REST con il payload atteso dal portale B2B e, a risposta positiva, passi a \texttt{FORWARDED}. (R47-F-O, R49-F-O) & Integrazione & NI \\ \hline
+  TU-24 & Verifica che una risposta di errore del portale porti la richiesta a \texttt{FORWARDING\_FAILED} con motivo nei log. (R48-F-O) & Integrazione & NI \\ \hline
+  TU-25 & Verifica che un portale che non risponde (timeout) porti la richiesta a \texttt{FORWARDING\_FAILED}. (R48-F-O) & Integrazione & NI \\ \hline
+  TU-26 & Verifica che la pagina mostri l'elenco delle richieste con identificativo e stato. (R87-F-O) & Monitoraggio & NI \\ \hline
+  TU-27 & Verifica che il dettaglio di una richiesta mostri il JSON e, per le richieste in errore, il motivo. (R88-F-O) & Monitoraggio & NI \\ \hline
+  TU-28 & Verifica che un errore di caricamento dei dati dal backend sia segnalato all'utente. & Monitoraggio & NI \\ \hline
+  TU-29 & Verifica che il mock accetti un ordine conforme rispondendo con esito positivo e rifiuti un ordine non conforme. & Mock B2B & NI \\ \hline
+  TU-30 & Verifica che il mock possa simulare l'indisponibilità del portale, per consentire i test sui casi di errore. & Mock B2B & NI \\ \hline
+  TU-31 & Verifica che un file audio (messaggio vocale) generi una richiesta in stato \texttt{RECEIVED} con il file associato. (R4-F-O) & Acquisizione & NI \\ \hline
+  TU-32 & Verifica che il messaggio vocale sia trascritto in testo e la richiesta passi a \texttt{EXTRACTED}. (R20-F-O) & Estrazione & NI \\ \hline
+  TU-33 & Verifica che una trascrizione fallita o non intelligibile produca una richiesta \texttt{FAILED} con motivo nei log. (R21-F-O) & Estrazione & NI \\ \hline
+  TU-34 & Verifica che un errore dell'OCR produca una richiesta \texttt{FAILED} con motivo nei log. (R24-F-O) & Estrazione & NI \\ \hline
+  TU-35 & Verifica che un testo estratto con OCR con confidenza inferiore alla soglia parametrizzabile produca una richiesta \texttt{FAILED} con l'elemento non estratto nei log. (R29-F-O, R30-F-O) & Estrazione & NI \\ \hline
+  TU-36 & Verifica che lo scheduler riprenda le richieste in \texttt{FORWARDING\_FAILED}, le riporti a \texttt{VALIDATED} per un nuovo tentativo di inoltro, entro il numero massimo di tentativi, e che l'inoltro riuscito le porti a \texttt{FORWARDED}. (R48-F-O) & Nucleo comune & NI \\ \hline
+  TU-37 & Verifica che una richiesta \texttt{INTERPRETED} con dati incompleti o dubbi passi a \texttt{NEEDS\_REVIEW} salvando l'esito della validazione, senza pubblicare eventi e senza essere inoltrata. (R93-F-Op) & Nucleo comune & NI \\ \hline
+  TU-38 & Verifica che il passaggio a \texttt{NEEDS\_REVIEW} sia rifiutato per una richiesta che non è \texttt{INTERPRETED}, in particolare per una richiesta \texttt{FAILED}, che è uno stato finale. (R93-F-Op) & Nucleo comune & NI \\ \hline
+  TU-39 & Verifica che la pagina mostri l'elenco delle richieste in \texttt{NEEDS\_REVIEW}. (R94-F-Op) & Monitoraggio & NI \\ \hline
+  TU-40 & Verifica che per ogni richiesta in \texttt{NEEDS\_REVIEW} siano mostrati il motivo dell'anomalia e l'elemento segnalato. (R95-F-Op) & Monitoraggio & NI \\ \hline
+  TU-41 & Verifica che i dati di una richiesta in \texttt{NEEDS\_REVIEW} possano essere corretti o completati e che la modifica sia salvata e registrata nello storico. (R96-F-Op) & Nucleo comune & NI \\ \hline
+  TU-42 & Verifica che una richiesta in \texttt{NEEDS\_REVIEW} possa essere approvata e che l'approvazione ne avvii l'inoltro automatico. (R97-F-Op) & Nucleo comune & NI \\ \hline
+  TU-43 & Verifica che approvazione e correzione siano rifiutate per una richiesta che non è in \texttt{NEEDS\_REVIEW}. (R96-F-Op, R97-F-Op) & Nucleo comune & NI \\ \hline
+\end{longtable}
+\normalsize
+\renewcommand{\arraystretch}{1}
 \subsection{Test di integrazione}
-% TODO: da completare dopo il PoC (tabella TI-n). Verranno definiti:
-% - le interazioni tra moduli da verificare (canali di ingresso, pipeline di
-%   elaborazione, servizio LLM, database, API REST di destinazione, posta in uscita),
-%   a partire dalla Specifica Tecnica;
-% - per ogni test: codice TI-n, descrizione, componenti coinvolti e stato;
-% - i servizi esterni da sostituire con mock.
+
+I test di integrazione verificano la comunicazione tra i moduli del PoC e con i servizi
+esterni (database PostgreSQL, server di posta di prova, servizio LLM, motori di
+trascrizione e OCR, Mock B2B), senza sostituire le dipendenze interne. Ogni test è
+identificato dal codice \textbf{TI-n}.
+% TODO: aggiornare dopo la Specifica Tecnica; i test TI-12, TI-14 e TI-15 coincidono con
+% flussi end-to-end del PoC e vanno collegati ai test di sistema corrispondenti.
+
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.10\textwidth}
+                  |p{0.52\textwidth}
+                  |>{\centering\arraybackslash}p{0.17\textwidth}
+                  |>{\centering\arraybackslash}p{0.08\textwidth}|}
+  \caption{Test di integrazione del PoC}
+  \label{tab:ti-poc}\\
+  \hline
+  \rowcolor[gray]{0.88}
+  \textbf{Codice} &
+  \centering\arraybackslash\textbf{Descrizione} &
+  \centering\arraybackslash\textbf{Moduli} &
+  \centering\arraybackslash\textbf{Stato} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor[gray]{0.88}
+  \textbf{Codice} &
+  \centering\arraybackslash\textbf{Descrizione} &
+  \centering\arraybackslash\textbf{Moduli} &
+  \centering\arraybackslash\textbf{Stato} \\
+  \hline
+  \endhead
+  TI-1 & Verifica che un'e-mail con PDF inviata a un server di posta di prova generi una richiesta salvata nel database con stato \texttt{RECEIVED} e che venga pubblicato il relativo evento. (R1-F-O) & Acquisizione, nucleo, database & NI \\ \hline
+  TI-2 & Verifica che stati, eventi e log siano salvati su un'istanza PostgreSQL reale (container di test) e restino disponibili dopo il riavvio del servizio. (R57-F-O) & Nucleo, PostgreSQL & NI \\ \hline
+  TI-3 & Verifica che l'evento della richiesta \texttt{RECEIVED} attivi l'estrazione e la porti a \texttt{EXTRACTED}. & Acquisizione, estrazione & NI \\ \hline
+  TI-4 & Verifica che una richiesta \texttt{EXTRACTED} sia interpretata e portata a \texttt{INTERPRETED}, con LLM sostituito da una risposta fissa. & Estrazione, interpretazione & NI \\ \hline
+  TI-5 & Verifica che, con un modello LLM locale reale raggiunto tramite interfaccia compatibile OpenAI, un ordine di prova sia interpretato correttamente. Test eseguito fuori dalla CI per tempi e risorse richiesti. (R5-V-O, R6-V-O) & Interpretazione, LLM locale & NI \\ \hline
+  TI-6 & Verifica che una richiesta \texttt{INTERPRETED} sia validata, inoltrata e ricevuta dal Mock B2B, e termini in \texttt{FORWARDED}. (R47-F-O, R49-F-O) & Interpretazione, validazione, integrazione, Mock B2B & NI \\ \hline
+  TI-7 & Verifica che, con il Mock B2B non disponibile, la richiesta termini in \texttt{FORWARDING\_FAILED} senza perdita dei dati. (R48-F-O) & Integrazione, Mock B2B & NI \\ \hline
+  TI-8 & Verifica che un PDF corrotto porti la richiesta a \texttt{FAILED}, che i moduli successivi non siano attivati e che il motivo sia nei log. (R26-F-O, R56-F-O) & Tutti i moduli & NI \\ \hline
+  TI-9 & Verifica che, interrotto il servizio dopo \texttt{EXTRACTED}, la richiesta venga ripresa al riavvio dallo scheduler fino a \texttt{FORWARDED}. (R2-P-O) & Nucleo, scheduler, moduli & NI \\ \hline
+  TI-10 & Verifica che la pagina Angular legga dal backend richieste in tutti gli stati e ne mostri elenco e dettaglio. (R87-F-O, R88-F-O) & Monitoraggio, nucleo & NI \\ \hline
+  TI-11 & Verifica che l'avvio con Docker Compose attivi tutti i servizi (backend, database, frontend, Mock B2B) e che comunichino tra loro. & Tutti i servizi & NI \\ \hline
+  TI-12 & Verifica il flusso completo: da un'e-mail con PDF d'ordine si ottiene l'ordine nel Mock B2B, lo stato \texttt{FORWARDED} e la sua visibilità nel monitoraggio. (R1-F-O, R49-F-O) & Tutti i moduli & NI \\ \hline
+  TI-13 & Verifica che, tornato disponibile il Mock B2B, lo scheduler riporti la richiesta da \texttt{FORWARDING\_FAILED} a \texttt{VALIDATED} e che l'inoltro la porti a \texttt{FORWARDED}. (R48-F-O) & Integrazione, Mock B2B, scheduler & NI \\ \hline
+  TI-14 & Verifica il flusso completo a partire da un file audio di un ordine: acquisizione, trascrizione, interpretazione, validazione e inoltro fino a \texttt{FORWARDED}. (R20-F-O, R49-F-O) & Tutti i moduli & NI \\ \hline
+  TI-15 & Verifica il flusso completo a partire da un'e-mail con PDF d'ordine scansionato: OCR, interpretazione, validazione e inoltro fino a \texttt{FORWARDED}. (R25-F-O, R49-F-O) & Tutti i moduli & NI \\ \hline
+  TI-16 & Verifica che i motori reali di trascrizione e di OCR producano testo utilizzabile da un audio e da un PDF scansionato di prova. Test eseguito fuori dalla CI per tempi e risorse richiesti. & Estrazione, motori di trascrizione e OCR & NI \\ \hline
+  TI-17 & Verifica che una richiesta \texttt{INTERPRETED} con dati incompleti o dubbi passi a \texttt{NEEDS\_REVIEW}, sia corretta e approvata e venga inoltrata al Mock B2B fino a \texttt{FORWARDED}. (R93-F-Op, R96-F-Op, R97-F-Op, R49-F-O) & Nucleo, monitoraggio, integrazione, Mock B2B & NI \\ \hline
+\end{longtable}
+\normalsize
+\renewcommand{\arraystretch}{1}
 
 \subsection{Test di sistema}
 
